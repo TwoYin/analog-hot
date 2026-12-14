@@ -1,0 +1,42 @@
+name: Sync Analog Hot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '40 1 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analog-hot-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name != 'schedule' || vars.SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+          persist-credentials: ${{ github.event_name != 'push' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - if: github.event_name != 'push'
+        run: node scripts/sync.mjs
+      - if: github.event_name != 'push'
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sync_date=$(node scripts/sync.mjs --print-date)
+          git commit -m "Sync $sync_date"
+          git push origin HEAD:main

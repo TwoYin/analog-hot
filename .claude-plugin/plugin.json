@@ -1,0 +1,8 @@
+{
+  "name": "analog-hot",
+  "version": "0.1.0",
+  "description": "模拟 IC 日报，查询精选、论文、工程实践与信源。",
+  "author": {
+    "name": "Analog Hot"
+  }
+}

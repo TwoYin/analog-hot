@@ -1,0 +1,12 @@
+{
+  "name": "analog-hot",
+  "owner": { "name": "Analog Hot" },
+  "description": "Analog Hot 模拟 IC 日报的 Claude Code 插件目录。",
+  "plugins": [
+    {
+      "name": "analog-hot",
+      "source": ".",
+      "description": "查询模拟与混合信号 IC 精选、论文、工程实践与信源。"
+    }
+  ]
+}

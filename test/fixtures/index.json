@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-06-20T01:00:00Z",
+  "days": [
+    {
+      "day": "2026-06-20",
+      "items": [
+        {
+          "id": "fixture-ldo",
+          "title": "Fixture LDO <b> Gain * [link] ![image](https://example.invalid/photo)",
+          "titleZh": "虚构 LDO <b> 增益 * [链接] ![图片](https://example.invalid/photo)",
+          "url": "https://www.xiaohongshu.com/discovery/item/0123456789abcdef01234567?xsec_token=fictional&xsec_source=test&shareRedId=fictional&share_id=fictional#fragment",
+          "source": "虚构电路周刊",
+          "author": "Example Author",
+          "section": "paper",
+          "topics": ["稳压器", "补偿"],
+          "directions": ["power"],
+          "pick": true,
+          "at": "2026-06-20T01:00:00Z"
+        },
+        {
+          "id": "fixture-untrusted",
+          "title": "虚构讲座",
+          "url": "javascript:alert(1)",
+          "source": "虚构教学组",
+          "section": "learn",
+          "pick": false,
+          "at": "2026-06-20T01:00:00Z"
+        }
+      ]
+    },
+    {
+      "day": "2026-06-13",
+      "items": [
+        {
+          "id": "fixture-adc",
+          "title": "虚构 ADC 工程实录",
+          "url": "https://example.invalid/adc",
+          "source": "虚构 ADC 团队",
+          "section": "ai",
+          "pick": true,
+          "at": "2026-06-12T18:00:00Z"
+        }
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "id": "fixture-old",
+      "title": "虚构参考源报告",
+      "url": "https://example.invalid/old",
+      "source": "虚构电路周刊",
+      "section": "industry",
+      "pick": true,
+      "at": "2026-05-30T12:00:00Z"
+    }
+  ],
+  "sourceGroups": [
+    {
+      "id": "fixture-group",
+      "title": "数据转换器",
+      "entries": [
+        {
+          "name": "虚构 ADC 实验室",
+          "summary": "虚构数据转换器讲座。",
+          "links": [["主页", "https://example.invalid/lab"], ["非法链接", "file:///fake"]]
+        }
+      ]
+    }
+  ],
+  "guides": {
+    "fixture-ldo": "虚构 LDO 导读",
+    "fixture-adc": "虚构 ADC 导读"
+  }
+}

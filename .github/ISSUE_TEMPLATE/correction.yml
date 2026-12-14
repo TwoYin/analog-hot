@@ -1,0 +1,26 @@
+name: 纠错或撤回
+description: 报告条目错误，或作为作者申请撤下自己的内容
+title: '[纠错或撤回] '
+body:
+  - type: dropdown
+    id: request
+    attributes:
+      label: 请求类型
+      options:
+        - 纠错
+        - 作者申请撤回
+    validations:
+      required: true
+  - type: input
+    id: article
+    attributes:
+      label: Analog Hot 条目链接
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 说明与期望处理
+      description: 请指出需修改的内容或要撤回的作品。只填写可公开的信息。
+    validations:
+      required: true

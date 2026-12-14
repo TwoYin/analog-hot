@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Analog Hot">
+  <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="#f3f0e8" stroke="#ddd8cc"/>
+  <path d="M27.5 56.6C18.6 55.2 12 47.6 12 37.6C12 28 18 22 22.5 14C24.6 19.6 27 22 30 23C30 15.2 35 9 41 5C41.6 14.2 52 22 52 37.6C52 47.2 45.6 54.8 36.5 56.5Z" fill="#bf5530"/>
+  <path d="M17 39.5H25M25 31V48M29.5 30V49M29.5 33H35V21M29.5 46H35V62" fill="none" stroke="#f3f0e8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
