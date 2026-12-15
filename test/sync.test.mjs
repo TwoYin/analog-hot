@@ -248,3 +248,26 @@ test('同步遵守 80 次请求上限和最多两个并发', async (t) => {
   assert.equal(result.requests, 80);
   assert.equal(result.skippedGuides, 12);
 });
+
+test('同一索引跨北京时间日期复跑，整棵文件树逐字节相同且无改动', async (t) => {
+  const root = await workspace(t, tmpdir());
+  async function snapshot() {
+    const entries = await readdir(root, { recursive: true, withFileTypes: true });
+    return new Map(await Promise.all(entries.filter((entry) => entry.isFile()).map(async (entry) => {
+      const path = join(entry.parentPath, entry.name);
+      return [path, await readFile(path)];
+    })));
+  }
+
+  // 北京时间从 6 月 26 日跨到 27 日，夹具中的精选会跨出两个滚动窗口的边界。
+  const firstTime = Date.parse('2026-06-26T06:47:00Z');
+  t.mock.timers.enable({ apis: ['Date'], now: firstTime });
+  const first = await run(root, mock());
+  assert.ok(first.changed > 0);
+  const files = await snapshot();
+
+  t.mock.timers.setTime(firstTime + 12 * 60 * 60 * 1000);
+  const second = await run(root, mock());
+  assert.equal(second.changed, 0);
+  assert.deepEqual(await snapshot(), files);
+});

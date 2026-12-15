@@ -6,4 +6,4 @@
 - `skills/analog-hot/` 是可独立复制的 Agent Skill。查询与同步共享其中的公开数据解析和安全过滤。
 - `npm test` 离线运行虚构夹具。需要更新公开数据时运行 `npm run sync`。
 - 数据以网站出口为准，按最新索引应用撤回。公开产物只取公开索引、公开单条导读和公开信源元数据。
-- GitHub Actions 的定时同步由仓库变量 `SYNC_ENABLED=true` 启用。手动触发可单独运行。
+- GitHub Actions 每天 UTC 01:40 同步，另有 UTC 03:17、06:47、13:23 三个备用时刻。数据没变就不提交。定时同步由仓库变量 `SYNC_ENABLED=true` 启用。手动触发可单独运行。

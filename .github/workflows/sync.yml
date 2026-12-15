@@ -5,7 +5,14 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
+    # 主时刻，网站发布后 40 分钟同步
     - cron: '40 1 * * *'
+    # 第一备用时刻
+    - cron: '17 3 * * *'
+    # 第二备用时刻
+    - cron: '47 6 * * *'
+    # 第三备用时刻
+    - cron: '23 13 * * *'
 
 permissions:
   contents: write
