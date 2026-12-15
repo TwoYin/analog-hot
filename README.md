@@ -13,57 +13,57 @@
 ## 最近精选
 
 <!-- picks:start -->
-- **让 Codex 在 Virtuoso 复现电流复用运放，跑完 55 nm 的 27 组 PVT** · 2026-12-12 · AI×模拟实践 · 小红书 · 作者工程实录 · [本站](<https://analoghot.cn/items/9a0322f07874.html>) · [原文](<https://www.xiaohongshu.com/explore/6b016d8b0000000023012438>)
+- **gpt-6-astra 设计 T28 五管 OTA 的两条流程用时对照** · 2026-12-15 · AI×模拟实践 · AInalog 团队 · 五管 OTA 对照实验 · [本站](<https://analoghot.cn/items/c3295f8e283f.html>) · [原文](<https://ainalog-dev.github.io/AInalog/workflow/index.html>)
 
-  小红书作者用 Virtuoso-bridge-lite 和 Analog Canvas 接入 Codex，将一款原用 180 nm 工艺的电流复用运放移到 55 nm。
+  AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载…
 
-- **Magic 用 Claude 改写电阻提取代码，解除器件四端限制** · 2026-12-12 · AI×模拟实践 · Magic 8.3.715 发布说明与作者代码提交 · [本站](<https://analoghot.cn/items/2749c095afc2.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.715>)
+- **GF180 带隙基准前仿达标，提取网表重跑后温漂超限** · 2026-12-15 · AI×模拟实践 · 2AM Logic · GF180 带隙仿真对照表及验收说明 · [本站](<https://analoghot.cn/items/b1b45eca032f.html>) · [原文](<https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md>)
 
-  Magic 维护者 RTimothyEdwards 在 8.3.715 的更新记录中说明，他用 Claude Opus 5.5 修改模拟版图寄生电阻提取模块 extresist。
+  2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
 
-- **张托肯用四个模型做闭环 VCO ADC，公布从初版到后仿的工程分工** · 2026-12-11 · AI×模拟实践 · 作者项目报告 · [本站](<https://analoghot.cn/items/4ccc29f556e7.html>) · [原文](<https://vco-dsm.tokenzhang.com/report.html>)
+- **一次 Spectre 批量优化跑了 5120 个点，目标函数却始终返回同一个值** · 2026-12-14 · AI×模拟实践 · Aspice · fasteval 作者复盘 · [本站](<https://analoghot.cn/items/c0045b952462.html>) · [原文](<https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb>)
 
-  张托肯公开一颗 SKY130A 二阶连续时间闭环 VCO ΔΣ ADC 的设计过程。
+  Jonathan Liu 复盘了约 40 台主机、约 20 组搜索的 Spectre 批量仿真。
 
-- **AI 协作模板让模拟电路设计跨对话续作** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/060e522204e4.html>) · [原文](<https://github.com/LouiShark/engineering-os-skeleton>)
+- **Codex 在 Virtuoso 复现电流复用运放** · 2026-12-12 · AI×模拟实践 · 小红书 · 作者工程实录 · [本站](<https://analoghot.cn/items/9a0322f07874.html>) · [原文](<https://www.xiaohongshu.com/explore/6b016d8b0000000023012438>)
 
-  面向 AI 辅助模拟电路设计的协作模板，解决换对话后规格、进度与验收标准断档的问题；它把实现与复核分给不同角色，交接时记录证据和下一步，收尾沉淀可复用经验。
+  作者想把原用 180 nm 工艺的电流复用运放迁到 55 nm，用 Virtuoso-bridge-lite 和 Analog Canvas 让 Codex 搭原理图与测试台。
+
+- **Magic 让电阻提取支持多端器件** · 2026-12-12 · AI×模拟实践 · Magic 8.3.715 发布说明与作者代码提交 · [本站](<https://analoghot.cn/items/2749c095afc2.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.715>)
+
+  Magic 的电阻提取曾用固定的栅、源、漏字段存端子，扩展到多端器件会受限。
+
+- **HOOP 用双环结构给 AI 芯片供电并自动均流** · 2026-12-12 · 论文前沿 · IEEE JSSC · [本站](<https://analoghot.cn/items/db657ea558fb.html>) · [原文](<https://doi.org/10.1109/jssc.2026.3758069>)
+
+  AI 芯片供电要覆盖大电流和快速变化的负载。
+
+- **轻混双向电源用双电感保持高压端电流连续** · 2026-12-12 · 论文前沿 · IEEE TCAS-II · [本站](<https://analoghot.cn/items/6d40542fc372.html>) · [原文](<https://doi.org/10.1109/tcsii.2026.3762762>)
+
+  轻混汽车的双向电源需要在两条电源母线之间传能。
+
+- **闭环振荡器 ADC 用后仿检查反馈失真** · 2026-12-11 · AI×模拟实践 · 作者项目报告 · [本站](<https://analoghot.cn/items/4ccc29f556e7.html>) · [原文](<https://vco-dsm.tokenzhang.com/report.html>)
+
+  这款模数转换器用振荡器做量化，借闭环抑制振荡器的非线性。
+
+- **换对话继续做运放，先交接规格和证据** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/060e522204e4.html>) · [原文](<https://github.com/LouiShark/engineering-os-skeleton>)
+
+  这套协作模板用运放算例说明怎样让新会话接手设计。
 
 - **电容-闪存学习芯片SPICE首稿：电路精度90%，失配下62%** · 2026-12-11 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/649c588652be.html>) · [原文](<https://github.com/leolion1993/Deep_Learning_From_Scratch/pull/3>)
 
   针对电容存权重、闪存单元做乘加的模拟学习芯片，该PR用ngspice和开源SkyWater 130 nm模型做了突触、神经元列和直连两层网络的晶体管级仿真并估算面积。
 
-- **用 Simulink 搭电路模型，核对不同搭法的结果** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/c99e603de54f.html>) · [原文](<https://github.com/LouiShark/powerful-matlab-simulink-skill>)
+- **给 Simulink 电路模型换画法，先核对结果** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/c99e603de54f.html>) · [原文](<https://github.com/LouiShark/powerful-matlab-simulink-skill>)
 
-  这套建模规则让 AI 用 Simulink（系统仿真工具）在架构阶段检查 ADC（模数转换器）的采样时序、PLL（锁相环）的环路响应。
+  这套 Simulink 建模规程用来检查电路架构换画法后，行为是否保持一致。
 
-- **Agent 搭 StrongARM 比较器：工程师选管尺寸和版图，六个仿真点通过** · 2026-12-10 · AI×模拟实践 · 知乎作者实录 · [本站](<https://analoghot.cn/items/2c2f71b2d0de.html>) · [原文](<https://zhuanlan.zhihu.com/p/2103848046878529509>)
+- **相干光接收机用双振荡器扩大载波恢复范围** · 2026-12-11 · 论文前沿 · IEEE JSSC · [本站](<https://analoghot.cn/items/102d1aa57461.html>) · [原文](<https://doi.org/10.1109/jssc.2026.3759135>)
 
-  Agent 参与搭建了 65 nm 工艺下的 1 GHz StrongARM 比较器：工程师从三套器件尺寸中选定方案，Agent 负责生成原理图并配置 Maestro。
-
-- **SABLE 用最差 PVT 角验收运放，11 个模型只有 4 个通过** · 2026-12-10 · AI×模拟实践 · SABLE 作者报告 · [本站](<https://analoghot.cn/items/84bd669f2e5c.html>) · [原文](<https://arxiv.org/abs/2607.03701>)
-
-  作者用 Virtuoso、Maestro 和 Spectre 测 20 GHz LC-VCO 和全差分两级运放。
-
-- **Moratuwa 团队公开 2.4 GHz 分数 N PLL，单独复核 LC VCO 的后仿调谐范围** · 2026-12-10 · 学习 · UNIC-CASS · 作者工程记录 · [本站](<https://analoghot.cn/items/7539b3217bbb.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/blob/dd4be9d800bd5c466d709e9b814459eb9a9308cf/README.md#pex_vco>)
-
-  团队在 IHP SG13G2 上实现带电荷泵和 ΔΣ 分频控制的分数 N PLL，为交叉耦合 LC VCO 自建 4 nH 片上电感的 EM 模型。
-
-- **异步 SAR ADC 晚一拍，ENOB 也可能正常。张托肯公开分块验证流程** · 2026-12-10 · AI×模拟实践 · GitHub 作者验证指南 · [本站](<https://analoghot.cn/items/530fda5a168f.html>) · [原文](<https://github.com/Arcadia-1/ams-skills>)
-
-  作者将 SAR ADC 拆成比较器、自举开关、CDAC、SAR 逻辑和顶层五套 Spectre X 测试台。
-
-- **SiliCAD 修完 65 nm 运放的 13 项 DRC 违规，再跑 12 个后仿测试台** · 2026-12-10 · AI×模拟实践 · SiliCAD · 作者项目演示 · [本站](<https://analoghot.cn/items/9e61fd47c65e.html>) · [原文](<https://silicad.github.io/>)
-
-  Demo 04 从现有运放版图入手。
-
-- **同一道两级 OTA 题，ALIA 接入 ngspice 反馈后从 2/15 到 15/15 通过** · 2026-12-10 · AI×模拟实践 · GitHub 作者实验记录 · [本站](<https://analoghot.cn/items/a76a3fb60d81.html>) · [原文](<https://github.com/m-nawito/ALIA#icm-2026-extension-the-two-stage-ota-task>)
-
-  Moustafa Nawito 在 GF180MCU 的两级 Miller 补偿 OTA 上对比一次生成和仿真反馈。
+  相干光接收机既要跟踪激光相位噪声，也要应对较大的中频偏移。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 18 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 27 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
