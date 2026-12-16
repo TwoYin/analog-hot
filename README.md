@@ -21,9 +21,17 @@
 
   2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
 
-- **一次 Spectre 批量优化跑了 5120 个点，目标函数却始终返回同一个值** · 2026-12-14 · AI×模拟实践 · Aspice · fasteval 作者复盘 · [本站](<https://analoghot.cn/items/c0045b952462.html>) · [原文](<https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb>)
+- **Clay 公开 840 轮双工艺仿真，保留 23 条主指标未达标的调参记录** · 2026-12-15 · AI×模拟实践 · Clay · 模拟电路训练集说明与数据清单 · [本站](<https://analoghot.cn/items/2b579e5a4dc8.html>) · [原文](<https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md>)
 
-  Jonathan Liu 复盘了约 40 台主机、约 20 组搜索的 Spectre 批量仿真。
+  Clay 项目组为模拟电路智能体训练公开了尺寸估算和调参数据。
+
+- **AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍** · 2026-12-14 · AI×模拟实践 · Microelectronics · 作者实验与 v1.1 工程记录 · [本站](<https://analoghot.cn/items/b2f8fdf6cdbd.html>) · [原文](<https://www.mdpi.com/3042-5344/2/4/18>)
+
+  爱荷华州立大学团队用 Claude Opus 5 读图、提取指标和生成尺寸优化代码。
+
+- **Spectre 批量优化目标字段写错，5120 点全记 −10000** · 2026-12-14 · AI×模拟实践 · Aspice · fasteval 作者复盘 · [本站](<https://analoghot.cn/items/c0045b952462.html>) · [原文](<https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb>)
+
+  作者复盘约 40 台主机、约 20 组搜索的 Spectre 批量仿真，排查优化结果失真问题。
 
 - **Codex 在 Virtuoso 复现电流复用运放** · 2026-12-12 · AI×模拟实践 · 小红书 · 作者工程实录 · [本站](<https://analoghot.cn/items/9a0322f07874.html>) · [原文](<https://www.xiaohongshu.com/explore/6b016d8b0000000023012438>)
 
@@ -52,18 +60,10 @@
 - **电容-闪存学习芯片SPICE首稿：电路精度90%，失配下62%** · 2026-12-11 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/649c588652be.html>) · [原文](<https://github.com/leolion1993/Deep_Learning_From_Scratch/pull/3>)
 
   针对电容存权重、闪存单元做乘加的模拟学习芯片，该PR用ngspice和开源SkyWater 130 nm模型做了突触、神经元列和直连两层网络的晶体管级仿真并估算面积。
-
-- **给 Simulink 电路模型换画法，先核对结果** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/c99e603de54f.html>) · [原文](<https://github.com/LouiShark/powerful-matlab-simulink-skill>)
-
-  这套 Simulink 建模规程用来检查电路架构换画法后，行为是否保持一致。
-
-- **相干光接收机用双振荡器扩大载波恢复范围** · 2026-12-11 · 论文前沿 · IEEE JSSC · [本站](<https://analoghot.cn/items/102d1aa57461.html>) · [原文](<https://doi.org/10.1109/jssc.2026.3759135>)
-
-  相干光接收机既要跟踪激光相位噪声，也要应对较大的中频偏移。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 27 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 23 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。

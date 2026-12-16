@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T01:00:01.445Z",
+  "generatedAt": "2026-12-16T01:00:08.585Z",
   "picks": [
     {
       "id": "c3295f8e283f",
@@ -47,9 +47,54 @@
       "guide": "2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。原理图和提取网表在 81 个对齐的电压与温度测试点上重跑。在 bjt_ss、125 °C、2.97 V 下，输出从 1.20185 V 升到 1.25187 V，超过 1.224 V 上限。两侧各自最差温度系数为 29.8447 和 90.2239 ppm/°C，分属不同工艺和供电条件，限值为 50 ppm/°C。旧版提取结果缺少体偏置核验，不能证明修订版原理图的性能，尚无硅片实测。"
     },
     {
+      "id": "2b579e5a4dc8",
+      "day": "2026-12-15",
+      "title": "Clay 公开 840 轮双工艺仿真，保留 23 条主指标未达标的调参记录",
+      "section": "ai",
+      "source": "Clay · 模拟电路训练集说明与数据清单",
+      "author": "bzr2915/clay 项目组",
+      "topics": [
+        "sim",
+        "adc",
+        "amp",
+        "clock"
+      ],
+      "directions": [
+        "eda",
+        "analog",
+        "clock",
+        "converters",
+        "device"
+      ],
+      "url": "https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md",
+      "siteUrl": "https://analoghot.cn/items/2b579e5a4dc8.html",
+      "pick": true,
+      "guide": "Clay 项目组为模拟电路智能体训练公开了尺寸估算和调参数据。规则控制器在 SKY130 和 GF180MCU 上对 35 种拓扑做 840 轮 ngspice 仿真，覆盖放大器、PLL、ADC、DAC 等，条件为 TT、27 °C。210 条轨迹中，187 条的最佳轮次进入主目标 ±5% 范围，23 条仍未达标。项目提供扫描网表、仿真输出和辅助指标警告。这些轨迹由规则生成，不能用作大模型成功率或全工艺角验证结论。"
+    },
+    {
+      "id": "b2f8fdf6cdbd",
+      "day": "2026-12-14",
+      "title": "AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍",
+      "section": "ai",
+      "source": "Microelectronics · 作者实验与 v1.1 工程记录",
+      "author": "Kelvin Tamakloe 等（爱荷华州立大学）",
+      "topics": [
+        "amp",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://www.mdpi.com/3042-5344/2/4/18",
+      "siteUrl": "https://analoghot.cn/items/b2f8fdf6cdbd.html",
+      "pick": true,
+      "guide": "爱荷华州立大学团队用 Claude Opus 5 读图、提取指标和生成尺寸优化代码。六款放大器在两种工艺下共 12 组仿真，8 组能工作，无一复现全部指标。两级运放优化增益、增益带宽积和相位裕度时，功耗最高达原文的 33 倍。保留前两项目标、把相位裕度换成功耗后，相位裕度降至 12.4°。"
+    },
+    {
       "id": "c0045b952462",
       "day": "2026-12-14",
-      "title": "一次 Spectre 批量优化跑了 5120 个点，目标函数却始终返回同一个值",
+      "title": "Spectre 批量优化目标字段写错，5120 点全记 −10000",
       "section": "ai",
       "source": "Aspice · fasteval 作者复盘",
       "author": "Jonathan Liu",
@@ -62,7 +107,7 @@
       "url": "https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb",
       "siteUrl": "https://analoghot.cn/items/c0045b952462.html",
       "pick": true,
-      "guide": "Jonathan Liu 复盘了约 40 台主机、约 20 组搜索的 Spectre 批量仿真。一次 CMA-ES 搜索指定 FoM_dB，模板却只输出 FoM_raw，5120 个点都记成了 −10000。另一个缓冲器测试台落入零电流状态，相位裕度返回 NaN，优化器漏掉了至少 65° 的约束，最后给出 30°。作者建议先用小批量实点核对目标字段、返回值和约束。代码提交有 Claude 共同署名，未说明哪个电路由模型设计。"
+      "guide": "作者复盘约 40 台主机、约 20 组搜索的 Spectre 批量仿真，排查优化结果失真问题。一次 CMA-ES 搜索指定 FoM_dB，但模板只输出 FoM_raw，5120 个采样点全被记为 −10000；另一缓冲器测试台陷入零电流状态，相位裕度返回 NaN，优化器遗漏至少 65° 的约束，最终只给出 30°。建议先用小批量真实点核对目标字段、返回值与约束，再放量跑。局限：代码提交有 Claude 共同署名，但未说明哪个电路由模型设计，结论适用范围不明。"
     },
     {
       "id": "9a0322f07874",
@@ -422,28 +467,26 @@
       "guide": "ALIA 用大模型给 GF180MCU 工艺的两级运放定尺寸。两组各跑 15 次，模型一次给尺寸时达标 2 次，按 ngspice（电路仿真器）反馈改尺寸时达标 15 次。须同时满足直流增益≥70 dB、增益带宽积（速度指标）≥3 MHz、相位裕度（稳定余量）≥60°、指定电流≤100 µA。结果限于这道固定电路的仿真题。"
     },
     {
-      "id": "767a2a0b128c",
+      "id": "6f4f2c0c6bb8",
       "day": "2026-12-10",
-      "title": "aspice：LLM 代理做模拟 CMOS 版图与签核",
+      "title": "温度传感器用代码布线，改一段就检查一段",
+      "originalTitle": "温度传感器版图：Claude 辅助通过 DRC/LVS 检查",
       "section": "ai",
-      "source": "GitHub repository README",
-      "author": "JonathanLiu1401",
+      "source": "Analogicus · 作者工程文档",
+      "author": "Carsten Wulff",
       "topics": [
         "layout",
-        "adc",
         "sim",
-        "device",
         "eda"
       ],
       "directions": [
         "device",
-        "converters",
         "eda"
       ],
-      "url": "https://github.com/JonathanLiu1401/Aspice",
-      "siteUrl": "https://analoghot.cn/items/767a2a0b128c.html",
+      "url": "https://analogicus.com/lelo_temp_sky130a/layout_flow.html",
+      "siteUrl": "https://analoghot.cn/items/6f4f2c0c6bb8.html",
       "pick": true,
-      "guide": "aspice 是让 LLM 代理在 Cadence Virtuoso 设计模拟 CMOS 的研究代码库，目标是可读原理图、可交付版图和寄生提取后仍达标。它用 AGENTS.md 约束流程：先 opcheck.py 验证 Razavi 工作区，再由 PDK pcell 在金属网格生成版图，verify.py 做 DRC、LVS、Quantus 和 pre/post 对比；同一 BSIM4 卡在 Spectre 与 ngspice 约差 0.05%，但同偏置 PTM-45nm 不等于 gpdk045。局限是基准仓库另置、PTM 卡非代工厂 PDK，且 ADC 只是 block 不带 bond pads。"
+      "guide": "这个温度传感器项目展示了怎样用代码维护模拟版图。作者从 xschem 原理图用 cicpy 生成版图，让走线随端子和通道位置重算。每接好一条网就用 Magic、KLayout 和 Netgen 做规则与连接检查。换工艺要按自己的规则重查。"
     },
     {
       "id": "1d990e2ee71d",
@@ -895,7 +938,7 @@
       "id": "2f39086c5a31",
       "day": "2026-12-04",
       "title": "让模型调运放前，先给每轮仿真设上限",
-      "originalTitle": "让大模型在真实 ngspice 回路中调运放，并限制每轮仿真预算",
+      "originalTitle": "LLM 经 LangGraph 在 ngspice 回路调 PTM 180 nm 运放并限预算",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "x12liu",
@@ -1043,138 +1086,111 @@
       "siteUrl": "https://analoghot.cn/items/3f986462b13c.html",
       "pick": true,
       "guide": "随机快闪时间数字转换器（把时差转成码）的量程会随工艺变化。作者把延迟线闭合成环，用振荡频率估算每级延迟，再结合相位插值细分时间。原型实测输入量程为 332.6 ps，约可调两倍。现有摘要未给跨工艺角的量程分布。"
-    },
+    }
+  ],
+  "items": [
     {
-      "id": "6ba9164e7778",
-      "day": "2026-12-02",
-      "title": "同步降压电源已有功率级，闭环还没稳压",
-      "originalTitle": "gf180-buck：AI 智能体基于 gf180mcu 开源 PDK 设计的同步降压转换器项目",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
+      "id": "007cebeea1b4",
+      "day": "2026-12-16",
+      "title": "Calibration-Free Inductorless FIR-Embedded Harmonic-Mixer-Based Fractional-N PLL With Wide-Bandwidth Low-Spur Auxiliary Loop",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Yuyang Zhu, Haoming Zhang, Yongjun He, Huanyu Ren, Zunsong Yang, Fumiya Sakuma 等",
       "topics": [
-        "power",
-        "device",
-        "layout",
-        "sim"
+        "clock",
+        "rf"
       ],
       "directions": [
-        "power",
-        "device",
-        "eda"
+        "rf",
+        "clock"
       ],
-      "url": "https://github.com/2AMLogic/gf180-buck/blob/928698b43960f60eba17532906ec412a003f1e8e/README.md",
-      "siteUrl": "https://analoghot.cn/items/6ba9164e7778.html",
-      "pick": true,
-      "guide": "这个同步降压电源把功率开关、驱动和控制器放在片内，电感和输出电容外接。项目已有功率级版图和仿真记录，开关级闭环仿真仍维持不了目标输出。后仿和硅测尚无结果。"
+      "url": "https://doi.org/10.1109/jssc.2026.3755699",
+      "siteUrl": "https://analoghot.cn/items/007cebeea1b4.html",
+      "pick": false
     },
     {
-      "id": "49371ef5ccd9",
-      "day": "2026-12-02",
-      "title": "Codex 扫运放参数，剩余失效项由工程师收敛",
-      "originalTitle": "兔二思让 Codex 扫 96 组运放参数，最后 17 项靠人工调参收敛",
-      "section": "ai",
-      "source": "知乎作者实录",
-      "author": "兔二思",
+      "id": "b82d6b032346",
+      "day": "2026-12-16",
+      "title": "A 180-to-240 Gb/s Analog-Intensive PAM-4 Transmitter With Transformer-Based Clock Network in 65-nm CMOS",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Ziyi Lin, Haikun Jia, Wei Deng, Shitu He, Aozhe Bai, Chang Liu 等",
       "topics": [
-        "amp",
-        "sim"
+        "rf",
+        "wireline"
       ],
       "directions": [
-        "analog",
-        "eda"
+        "wireline",
+        "rf"
       ],
-      "url": "https://zhuanlan.zhihu.com/p/2026980101007384993",
-      "siteUrl": "https://analoghot.cn/items/49371ef5ccd9.html",
-      "pick": true,
-      "guide": "兔二思拿典型工艺角的运放参数，在 45 组工艺、电压和温度条件下各验 8 项指标。360 项检查起初有 33 项失败，Codex 扫过 96 组参数后仍有 17 项失败。兔二思手调两个参数后，全部检查通过。结果来自这个运放的仿真。"
+      "url": "https://doi.org/10.1109/jssc.2026.3760940",
+      "siteUrl": "https://analoghot.cn/items/b82d6b032346.html",
+      "pick": false
     },
     {
-      "id": "540105b89e4c",
-      "day": "2026-12-02",
-      "title": "用瞬态频谱验收 Gilbert 混频器",
-      "originalTitle": "给 IHP Gilbert 混频器做测试台，用瞬态和 FFT 核对大信号指标",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
+      "id": "dd1b75904737",
+      "day": "2026-12-16",
+      "title": "A 0.5-W 24–28-GHz Power Amplifier in 45-nm SOI CMOS",
+      "section": "paper",
+      "source": "IEEE TMTT",
+      "author": "Zhize Ma, Yufei Liu, Saeed Mohammadi",
       "topics": [
         "amp",
         "rf",
-        "sim",
         "device"
       ],
       "directions": [
         "rf",
         "analog",
-        "device",
-        "eda"
+        "device"
       ],
-      "url": "https://github.com/2AMLogic/sg13g2-mixer/blob/17d6b431f4a4b4ca84f564df3c4e39b36b19124e/README.md",
-      "siteUrl": "https://analoghot.cn/items/540105b89e4c.html",
-      "pick": true,
-      "guide": "这个双平衡混频器把接收信号降到较低频率。ngspice 缺少周期稳态分析，作者用规定时间窗的瞬态和频谱测试台检查转换增益、噪声与本振隔离。结果随测试窗、频谱设置和本振驱动条件变化。"
+      "url": "https://doi.org/10.1109/tmtt.2026.3757980",
+      "siteUrl": "https://analoghot.cn/items/dd1b75904737.html",
+      "pick": false
     },
     {
-      "id": "eeddb67d3c0e",
-      "day": "2026-12-02",
-      "title": "模数转换器用量化残差顺手生成真随机数",
-      "originalTitle": "A Concurrent TRNG in an NS-SAR ADC Using Integrated Quantization Error and Self-Dither Whitening",
+      "id": "1a0058ba7b01",
+      "day": "2026-12-16",
+      "title": "A 6.5-nW WBAN Wake-Up Receiver Featuring a Spatial-Folding Envelope Detector Achieving −73/−69.7/−67.4-dBm Sensitivity for 433/910/2410-MHz ISM Bands",
       "section": "paper",
       "source": "IEEE JSSC",
-      "author": "Jeonghun Lee, Namsu Gill, Jeongwook Han, Ryunyeong Kim, Tae-Hyun Kim, Jeetaeck Seo 等",
+      "author": "Yuxiang Zhu, Haijun Shao, Rui P. Martins, Pui-In Mak",
       "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3756482",
-      "siteUrl": "https://analoghot.cn/items/eeddb67d3c0e.html",
-      "pick": true,
-      "guide": "有噪声整形（把噪声移到带外）的转换器可复用量化残差（取整剩余误差）产生随机数。电路累积残差后增加一次比较，并复用原电路的抖动改善比特均匀性。65-nm CMOS 原型的随机功能能耗为 0.16 pJ/bit。只读到摘要，测试均为作者样片结果。"
-    },
-    {
-      "id": "0e5fabe78192",
-      "day": "2026-12-02",
-      "title": "宽带功放怎样在两种电源调制方式间取舍",
-      "originalTitle": "Efficient and High-Speed Supply Modulation for Wideband RF Power Amplifiers",
-      "section": "learn",
-      "source": "澳门大学 IME",
-      "author": "nikipun Pun Ian Kei",
-      "topics": [
-        "amp",
         "rf"
       ],
       "directions": [
-        "analog",
         "rf"
       ],
-      "url": "https://ime.um.edu.mo/news_events/state-key-laboratory-of-analog-and-mixed-signal-vlsi-institute-of-microelectronics-university-of-macau-distinguished-lecture-efficient-and-high-speed-supply-modulation-for-wideband-rf-power/",
-      "siteUrl": "https://analoghot.cn/items/0e5fabe78192.html",
-      "pick": true,
-      "guide": "澳门大学这场讲座讨论宽带射频功放如何随信号功率调整供电。包络跟踪关注供电跟随速度和线性级效率，符号功率跟踪关注按符号功率快速调节供电时的转换效率与输出纹波。讲座简介给出了比较维度，具体性能要结合讲稿或电路数据。"
+      "url": "https://doi.org/10.1109/jssc.2026.3760239",
+      "siteUrl": "https://analoghot.cn/items/1a0058ba7b01.html",
+      "pick": false
     },
     {
-      "id": "814e186372a9",
-      "day": "2026-12-02",
-      "title": "存储接口接收机用辅助反馈补偿通道损耗",
-      "originalTitle": "A 32-Gb/s Single-Ended NRZ Receiver Employing 3-Tap Feedback-Assisted FFE for High-Speed Memory Interfaces",
+      "id": "c13e805fdf27",
+      "day": "2026-12-16",
+      "title": "IEEE Journal of Solid-State Circuits Publication Information",
       "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Jinwoo Park, Taehwan Kim, Changmin Sim, Seungwoo Park, Seongcheol Kim, Hwaseok Shin 等",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3759273",
-      "siteUrl": "https://analoghot.cn/items/814e186372a9.html",
-      "pick": true,
-      "guide": "高速存储接口的单端接收机要压低信号之间的相互干扰。均衡器分别用反馈抵消信号之后的拖尾、用前馈（直接加权）修正信号之前的拖尾。原型以 32 Gb/s 接收不归零信号（位内不回零），补偿了 16.8 dB 通道损耗。现有摘要未给损耗的参考频点。"
-    }
-  ],
-  "items": [
+      "source": "IEEE JSSC",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3751871",
+      "siteUrl": "https://analoghot.cn/items/c13e805fdf27.html",
+      "pick": false
+    },
+    {
+      "id": "2acbfae29132",
+      "day": "2026-12-16",
+      "title": "IEEE Journal of Solid-State Circuits Information for Authors",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3751873",
+      "siteUrl": "https://analoghot.cn/items/2acbfae29132.html",
+      "pick": false
+    },
     {
       "id": "c3295f8e283f",
       "day": "2026-12-15",
@@ -1216,6 +1232,30 @@
       ],
       "url": "https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md",
       "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
+      "pick": true
+    },
+    {
+      "id": "2b579e5a4dc8",
+      "day": "2026-12-15",
+      "title": "Clay 公开 840 轮双工艺仿真，保留 23 条主指标未达标的调参记录",
+      "section": "ai",
+      "source": "Clay · 模拟电路训练集说明与数据清单",
+      "author": "bzr2915/clay 项目组",
+      "topics": [
+        "sim",
+        "adc",
+        "amp",
+        "clock"
+      ],
+      "directions": [
+        "eda",
+        "analog",
+        "clock",
+        "converters",
+        "device"
+      ],
+      "url": "https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md",
+      "siteUrl": "https://analoghot.cn/items/2b579e5a4dc8.html",
       "pick": true
     },
     {
@@ -1306,6 +1346,36 @@
       "pick": false
     },
     {
+      "id": "abe6038fefc7",
+      "day": "2026-12-15",
+      "title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Junbin Long, Saitao Zhang, Zhong Sun",
+      "topics": [],
+      "directions": [],
+      "url": "https://arxiv.org/abs/2612.22502",
+      "siteUrl": "https://analoghot.cn/items/abe6038fefc7.html",
+      "pick": false
+    },
+    {
+      "id": "f52e3f8d1793",
+      "day": "2026-12-15",
+      "title": "Why VACASK Kills NGspice",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/why-vacask-kills-ngspice.html",
+      "siteUrl": "https://analoghot.cn/items/f52e3f8d1793.html",
+      "pick": false
+    },
+    {
       "id": "465878d82459",
       "day": "2026-12-15",
       "title": "A Series/Parallel-Resonance Dual-Mode CMOS Oscillator Enabling PN–Power Scaling",
@@ -1338,9 +1408,41 @@
       "pick": false
     },
     {
+      "id": "141a2aba350f",
+      "day": "2026-12-15",
+      "title": "Caught, by Luck - Heap Out-of-Bounds Write Vulnerability. Thank You Claude",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/caught-by-luck-heap-out-of-bounds-write.html",
+      "siteUrl": "https://analoghot.cn/items/141a2aba350f.html",
+      "pick": false
+    },
+    {
+      "id": "b2f8fdf6cdbd",
+      "day": "2026-12-14",
+      "title": "AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍",
+      "section": "ai",
+      "source": "Microelectronics · 作者实验与 v1.1 工程记录",
+      "author": "Kelvin Tamakloe 等（爱荷华州立大学）",
+      "topics": [
+        "amp",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://www.mdpi.com/3042-5344/2/4/18",
+      "siteUrl": "https://analoghot.cn/items/b2f8fdf6cdbd.html",
+      "pick": true
+    },
+    {
       "id": "c0045b952462",
       "day": "2026-12-14",
-      "title": "一次 Spectre 批量优化跑了 5120 个点，目标函数却始终返回同一个值",
+      "title": "Spectre 批量优化目标字段写错，5120 点全记 −10000",
       "section": "ai",
       "source": "Aspice · fasteval 作者复盘",
       "author": "Jonathan Liu",
@@ -1470,6 +1572,24 @@
       "url": "https://doi.org/10.1109/tcsii.2026.3762762",
       "siteUrl": "https://analoghot.cn/items/6d40542fc372.html",
       "pick": true
+    },
+    {
+      "id": "3c25a0c65be6",
+      "day": "2026-12-12",
+      "title": "Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Mingzhen Li",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.19545",
+      "siteUrl": "https://analoghot.cn/items/3c25a0c65be6.html",
+      "pick": false
     },
     {
       "id": "badd54f858e2",
@@ -1624,6 +1744,24 @@
       ],
       "url": "https://doi.org/10.1109/jssc.2026.3758226",
       "siteUrl": "https://analoghot.cn/items/a217ba39412f.html",
+      "pick": false
+    },
+    {
+      "id": "ce617943be9b",
+      "day": "2026-12-11",
+      "title": "TRACE: LLM-Orchestrated Bayesian Optimization for Analog Circuit Sizing",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Yunfan Zhang",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.19229",
+      "siteUrl": "https://analoghot.cn/items/ce617943be9b.html",
       "pick": false
     },
     {
@@ -1887,29 +2025,6 @@
       "pick": true
     },
     {
-      "id": "767a2a0b128c",
-      "day": "2026-12-10",
-      "title": "aspice：LLM 代理做模拟 CMOS 版图与签核",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "JonathanLiu1401",
-      "topics": [
-        "layout",
-        "adc",
-        "sim",
-        "device",
-        "eda"
-      ],
-      "directions": [
-        "device",
-        "converters",
-        "eda"
-      ],
-      "url": "https://github.com/JonathanLiu1401/Aspice",
-      "siteUrl": "https://analoghot.cn/items/767a2a0b128c.html",
-      "pick": true
-    },
-    {
       "id": "c3268ca4b3fc",
       "day": "2026-12-10",
       "title": "高速电链路怎样用眼高比较均衡效果",
@@ -1968,7 +2083,7 @@
       ],
       "url": "https://analogicus.com/lelo_temp_sky130a/layout_flow.html",
       "siteUrl": "https://analoghot.cn/items/6f4f2c0c6bb8.html",
-      "pick": false
+      "pick": true
     },
     {
       "id": "08989b2d4722",
@@ -2776,6 +2891,19 @@
       "pick": false
     },
     {
+      "id": "70aaef57acd7",
+      "day": "2026-12-09",
+      "title": "Separating Signal from Shortcuts: Negative Controls for Learning Dose-Response from Brain MRI After Glioblastoma Radiotherapy",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Arnav Shenoy",
+      "topics": [],
+      "directions": [],
+      "url": "https://arxiv.org/abs/2612.14068",
+      "siteUrl": "https://analoghot.cn/items/70aaef57acd7.html",
+      "pick": false
+    },
+    {
       "id": "94bfbf26213a",
       "day": "2026-12-08",
       "title": "用飞跨电容让高速比较器兼顾噪声和延迟",
@@ -3360,7 +3488,7 @@
       "id": "2f39086c5a31",
       "day": "2026-12-04",
       "title": "让模型调运放前，先给每轮仿真设上限",
-      "originalTitle": "让大模型在真实 ngspice 回路中调运放，并限制每轮仿真预算",
+      "originalTitle": "LLM 经 LangGraph 在 ngspice 回路调 PTM 180 nm 运放并限预算",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "x12liu",
@@ -3603,7 +3731,7 @@
       "id": "61585315720f",
       "day": "2026-12-04",
       "title": "仪表放大器要补偿失调，才能覆盖全增益档",
-      "originalTitle": "Claude 和 Gemini 参与仪表放大器设计，扫到极端角时共模抑制只剩 34 dB",
+      "originalTitle": "Claude 与 Gemini 辅助设计仪表放大器，极端角共模抑制比跌至 34.06 dB",
       "section": "ai",
       "source": "作者工程日志",
       "author": "Kean Malik Aji Santoso 团队",
@@ -3737,7 +3865,7 @@
       "title": "运放后仿跑通，仍要对照原始原理图做版图比对",
       "originalTitle": "PANDA 复盘三级 OTA 后仿，区分版图匹配结果与原始电路的 LVS 检查",
       "section": "ai",
-      "source": "GitHub",
+      "source": "GitHub 作者验证记录",
       "author": "Haoyi Zhang、Weijian Fan、Xiaohan Gao、Bingyang Liu、Runsheng Wang、Yibo Lin",
       "topics": [
         "amp",
@@ -4602,6 +4730,46 @@
       "pick": false
     },
     {
+      "id": "49371ef5ccd9",
+      "day": "2026-12-02",
+      "title": "Codex 扫运放参数，剩余失效项由工程师收敛",
+      "originalTitle": "兔二思让 Codex 扫 96 组运放参数，最后 17 项靠人工调参收敛",
+      "section": "ai",
+      "source": "知乎作者实录",
+      "author": "兔二思",
+      "topics": [
+        "amp",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://zhuanlan.zhihu.com/p/2026980101007384993",
+      "siteUrl": "https://analoghot.cn/items/49371ef5ccd9.html",
+      "pick": true
+    },
+    {
+      "id": "0e5fabe78192",
+      "day": "2026-12-02",
+      "title": "宽带功放怎样在两种电源调制方式间取舍",
+      "originalTitle": "Efficient and High-Speed Supply Modulation for Wideband RF Power Amplifiers",
+      "section": "learn",
+      "source": "澳门大学 IME",
+      "author": "nikipun Pun Ian Kei",
+      "topics": [
+        "amp",
+        "rf"
+      ],
+      "directions": [
+        "analog",
+        "rf"
+      ],
+      "url": "https://ime.um.edu.mo/news_events/state-key-laboratory-of-analog-and-mixed-signal-vlsi-institute-of-microelectronics-university-of-macau-distinguished-lecture-efficient-and-high-speed-supply-modulation-for-wideband-rf-power/",
+      "siteUrl": "https://analoghot.cn/items/0e5fabe78192.html",
+      "pick": true
+    },
+    {
       "id": "6ba9164e7778",
       "day": "2026-12-02",
       "title": "同步降压电源已有功率级，闭环还没稳压",
@@ -4622,26 +4790,6 @@
       ],
       "url": "https://github.com/2AMLogic/gf180-buck/blob/928698b43960f60eba17532906ec412a003f1e8e/README.md",
       "siteUrl": "https://analoghot.cn/items/6ba9164e7778.html",
-      "pick": true
-    },
-    {
-      "id": "49371ef5ccd9",
-      "day": "2026-12-02",
-      "title": "Codex 扫运放参数，剩余失效项由工程师收敛",
-      "originalTitle": "兔二思让 Codex 扫 96 组运放参数，最后 17 项靠人工调参收敛",
-      "section": "ai",
-      "source": "知乎作者实录",
-      "author": "兔二思",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda"
-      ],
-      "url": "https://zhuanlan.zhihu.com/p/2026980101007384993",
-      "siteUrl": "https://analoghot.cn/items/49371ef5ccd9.html",
       "pick": true
     },
     {
@@ -4669,44 +4817,6 @@
       "pick": true
     },
     {
-      "id": "eeddb67d3c0e",
-      "day": "2026-12-02",
-      "title": "模数转换器用量化残差顺手生成真随机数",
-      "originalTitle": "A Concurrent TRNG in an NS-SAR ADC Using Integrated Quantization Error and Self-Dither Whitening",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Jeonghun Lee, Namsu Gill, Jeongwook Han, Ryunyeong Kim, Tae-Hyun Kim, Jeetaeck Seo 等",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3756482",
-      "siteUrl": "https://analoghot.cn/items/eeddb67d3c0e.html",
-      "pick": true
-    },
-    {
-      "id": "0e5fabe78192",
-      "day": "2026-12-02",
-      "title": "宽带功放怎样在两种电源调制方式间取舍",
-      "originalTitle": "Efficient and High-Speed Supply Modulation for Wideband RF Power Amplifiers",
-      "section": "learn",
-      "source": "澳门大学 IME",
-      "author": "nikipun Pun Ian Kei",
-      "topics": [
-        "amp",
-        "rf"
-      ],
-      "directions": [
-        "analog",
-        "rf"
-      ],
-      "url": "https://ime.um.edu.mo/news_events/state-key-laboratory-of-analog-and-mixed-signal-vlsi-institute-of-microelectronics-university-of-macau-distinguished-lecture-efficient-and-high-speed-supply-modulation-for-wideband-rf-power/",
-      "siteUrl": "https://analoghot.cn/items/0e5fabe78192.html",
-      "pick": true
-    },
-    {
       "id": "814e186372a9",
       "day": "2026-12-02",
       "title": "存储接口接收机用辅助反馈补偿通道损耗",
@@ -4722,6 +4832,24 @@
       ],
       "url": "https://doi.org/10.1109/lssc.2026.3759273",
       "siteUrl": "https://analoghot.cn/items/814e186372a9.html",
+      "pick": true
+    },
+    {
+      "id": "eeddb67d3c0e",
+      "day": "2026-12-02",
+      "title": "模数转换器用量化残差顺手生成真随机数",
+      "originalTitle": "A Concurrent TRNG in an NS-SAR ADC Using Integrated Quantization Error and Self-Dither Whitening",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Jeonghun Lee, Namsu Gill, Jeongwook Han, Ryunyeong Kim, Tae-Hyun Kim, Jeetaeck Seo 等",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3756482",
+      "siteUrl": "https://analoghot.cn/items/eeddb67d3c0e.html",
       "pick": true
     },
     {
@@ -6265,21 +6393,6 @@
       ],
       "url": "https://doi.org/10.1109/tcsii.2026.3754012",
       "siteUrl": "https://analoghot.cn/items/4418911b7c20.html",
-      "pick": false
-    },
-    {
-      "id": "87ef5e3cd9ef",
-      "day": "2026-11-16",
-      "title": "Razavi-Bench 用 50 道题检查模型能否读懂模拟电路",
-      "section": "ai",
-      "source": "Razavi-Bench 作者预印本",
-      "author": "Zhishuai Zhang、Oscar Toomey、Taekwang Jang",
-      "topics": [],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://arxiv.org/abs/2611.20935",
-      "siteUrl": "https://analoghot.cn/items/87ef5e3cd9ef.html",
       "pick": false
     }
   ],
