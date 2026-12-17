@@ -17,9 +17,17 @@
 
   AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载…
 
+- **AI 画出的 77 份版图通过标称仿真，加入失配后只剩 39 份** · 2026-12-15 · AI×模拟实践 · AMS-LayoutBench · 作者预印本 · [本站](<https://analoghot.cn/items/12fd75f90933.html>) · [原文](<https://arxiv.org/abs/2612.24915>)
+
+  Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务各试三次。
+
 - **GF180 带隙基准前仿达标，提取网表重跑后温漂超限** · 2026-12-15 · AI×模拟实践 · 2AM Logic · GF180 带隙仿真对照表及验收说明 · [本站](<https://analoghot.cn/items/b1b45eca032f.html>) · [原文](<https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md>)
 
   2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
+
+- **模拟电路仿真没过，先保留拓扑调参数，60 个起点多修好 20 个** · 2026-12-15 · AI×模拟实践 · AnalogTriage · 作者预印本及开源实验 · [本站](<https://analoghot.cn/items/eecda98e4c49.html>) · [原文](<https://arxiv.org/abs/2612.23942>)
+
+  Yundeng Li 团队让大模型智能体根据仿真检查结果选择调整器件参数、局部修改网表或重构拓扑。
 
 - **Clay 公开 840 轮双工艺仿真，保留 23 条主指标未达标的调参记录** · 2026-12-15 · AI×模拟实践 · Clay · 模拟电路训练集说明与数据清单 · [本站](<https://analoghot.cn/items/2b579e5a4dc8.html>) · [原文](<https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md>)
 
@@ -52,18 +60,10 @@
 - **闭环振荡器 ADC 用后仿检查反馈失真** · 2026-12-11 · AI×模拟实践 · 作者项目报告 · [本站](<https://analoghot.cn/items/4ccc29f556e7.html>) · [原文](<https://vco-dsm.tokenzhang.com/report.html>)
 
   这款模数转换器用振荡器做量化，借闭环抑制振荡器的非线性。
-
-- **换对话继续做运放，先交接规格和证据** · 2026-12-11 · AI×模拟实践 · GitHub · 作者工程记录 · [本站](<https://analoghot.cn/items/060e522204e4.html>) · [原文](<https://github.com/LouiShark/engineering-os-skeleton>)
-
-  这套协作模板用运放算例说明怎样让新会话接手设计。
-
-- **电容-闪存学习芯片SPICE首稿：电路精度90%，失配下62%** · 2026-12-11 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/649c588652be.html>) · [原文](<https://github.com/leolion1993/Deep_Learning_From_Scratch/pull/3>)
-
-  针对电容存权重、闪存单元做乘加的模拟学习芯片，该PR用ngspice和开源SkyWater 130 nm模型做了突触、神经元列和直连两层网络的晶体管级仿真并估算面积。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 23 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 17 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
