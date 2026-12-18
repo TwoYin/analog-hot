@@ -25,13 +25,13 @@
 
   2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
 
-- **模拟电路仿真没过，先保留拓扑调参数，60 个起点多修好 20 个** · 2026-12-15 · AI×模拟实践 · AnalogTriage · 作者预印本及开源实验 · [本站](<https://analoghot.cn/items/eecda98e4c49.html>) · [原文](<https://arxiv.org/abs/2612.23942>)
+- **Clay 模拟电路训练集：840 轮仿真轨迹可重建** · 2026-12-15 · AI×模拟实践 · Clay · 模拟电路训练集说明与数据清单 · [本站](<https://analoghot.cn/items/2b579e5a4dc8.html>) · [原文](<https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md>)
 
-  Yundeng Li 团队让大模型智能体根据仿真检查结果选择调整器件参数、局部修改网表或重构拓扑。
+  Clay 给出面向两类任务的模拟电路数据：按规格与 gm/Id 估宽，以及依据仿真反馈选下一参数；覆盖 SKY130/GF180MCU、35 个拓扑、840 轮与 210 条轨迹，…
 
-- **Clay 公开 840 轮双工艺仿真，保留 23 条主指标未达标的调参记录** · 2026-12-15 · AI×模拟实践 · Clay · 模拟电路训练集说明与数据清单 · [本站](<https://analoghot.cn/items/2b579e5a4dc8.html>) · [原文](<https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md>)
+- **仿真未通过时，固定拓扑调参60例多修好20例** · 2026-12-15 · AI×模拟实践 · AnalogTriage · 作者预印本及开源实验 · [本站](<https://analoghot.cn/items/eecda98e4c49.html>) · [原文](<https://arxiv.org/abs/2612.23942>)
 
-  Clay 项目组为模拟电路智能体训练公开了尺寸估算和调参数据。
+  Yundeng Li团队针对模拟电路仿真检查失败，让大模型智能体在调整器件参数、局部修改网表和重构拓扑间选择，覆盖电流镜、共源级、差分对和同相放大器。
 
 - **AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍** · 2026-12-14 · AI×模拟实践 · Microelectronics · 作者实验与 v1.1 工程记录 · [本站](<https://analoghot.cn/items/b2f8fdf6cdbd.html>) · [原文](<https://www.mdpi.com/3042-5344/2/4/18>)
 
@@ -49,6 +49,10 @@
 
   Magic 的电阻提取曾用固定的栅、源、漏字段存端子，扩展到多端器件会受限。
 
+- **用 ngspice 瞬态仿真揭示建立时间、τ 与串扰的模拟根源** · 2026-12-12 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/4f3df03dd768.html>) · [原文](<https://github.com/SiliconBeast/Chiplore/pull/21>)
+
+  新增三个基于 ngspice 瞬态仿真的课程，向数字设计师展示建立时间、锁存器 τ、振铃与串扰背后的模拟行为。
+
 - **HOOP 用双环结构给 AI 芯片供电并自动均流** · 2026-12-12 · 论文前沿 · IEEE JSSC · [本站](<https://analoghot.cn/items/db657ea558fb.html>) · [原文](<https://doi.org/10.1109/jssc.2026.3758069>)
 
   AI 芯片供电要覆盖大电流和快速变化的负载。
@@ -56,14 +60,10 @@
 - **轻混双向电源用双电感保持高压端电流连续** · 2026-12-12 · 论文前沿 · IEEE TCAS-II · [本站](<https://analoghot.cn/items/6d40542fc372.html>) · [原文](<https://doi.org/10.1109/tcsii.2026.3762762>)
 
   轻混汽车的双向电源需要在两条电源母线之间传能。
-
-- **闭环振荡器 ADC 用后仿检查反馈失真** · 2026-12-11 · AI×模拟实践 · 作者项目报告 · [本站](<https://analoghot.cn/items/4ccc29f556e7.html>) · [原文](<https://vco-dsm.tokenzhang.com/report.html>)
-
-  这款模数转换器用振荡器做量化，借闭环抑制振荡器的非线性。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 17 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 12 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
