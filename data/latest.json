@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:00:10.310Z",
+  "generatedAt": "2026-12-19T01:00:08.990Z",
   "picks": [
     {
       "id": "c3295f8e283f",
@@ -837,6 +837,26 @@
       "guide": "Auto-EDA 是开源工作流，解决硬件研究者无法回答加速器面积、时序、DRC 等物理设计问题：AI 编码代理驱动 Yosys、OpenROAD、KLayout，读日志按 13 条硬规则修复布线拥塞并自动重跑。复现 Eyeriss 加速器于 45 nm，布线后 0 DRC 违规、211.62 MHz（目标 200 MHz），按 (65/45)² 缩放后核心面积 12.23 mm²，比原 65 nm 芯片 −0.18%。局限：FreePDK45 是无工厂量产的学术 PDK，\"0 DRC\" 仅覆盖 OpenROAD 详细布线检查，未跑完整 KLayout DRC 和 LVS，签核非商业流片级别。"
     },
     {
+      "id": "82adab1fa487",
+      "day": "2026-12-06",
+      "title": "Claude_IP：双语言数字IP统一验证并覆盖FPGA与四款ASIC PDK",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "ptracton",
+      "topics": [
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/ptracton/Claude_IP",
+      "siteUrl": "https://analoghot.cn/items/82adab1fa487.html",
+      "pick": true,
+      "guide": "Claude_IP 是一组面向 FPGA 与 ASIC 的数字 IP，解决同一设计跨多种总线、仿真器和 PDK 重复适配与验证的问题。timer、sram、bus_matrix 及 IP/common 组件均提供 SystemVerilog 与 VHDL-2008，并用同一 12-step 流程完成仿真、lint、UVM、formal、综合、STA 和功耗检查。sram 旁带信号改造后的回归为 2844/2844 PASS，公共组件标准主机回归为 725/725 PASS；但 SAED90 有已接受的时序违例且门级仿真失败，部分标准主机 FPGA/xsim 复跑也仍未完成。"
+    },
+    {
       "id": "b67baf629f3e",
       "day": "2026-12-06",
       "title": "CircuitFormer 按文字需求生成模拟电路拓扑",
@@ -854,71 +874,26 @@
       "siteUrl": "https://analoghot.cn/items/b67baf629f3e.html",
       "pick": true,
       "guide": "CircuitFormer 把常见子电路当成可复用片段，按文字描述拼出模拟电路网表。作者在 CircuitBench 的 100 道电路题上用模型评审功能，报告通过率为 83%。这项评分针对题库和网表，实际工况下的增益、噪声仍需仿真验收。"
-    },
-    {
-      "id": "5abef5e9bbfd",
-      "day": "2026-12-05",
-      "title": "模数转换器联仿加回归，抓住通道选错",
-      "originalTitle": "Claude 参与补齐 ATmega169P ADC 联仿，提交用回归锁定通道译码",
-      "section": "ai",
-      "source": "GitHub · 作者提交",
-      "author": "w1ne",
-      "topics": [
-        "adc",
-        "sim"
-      ],
-      "directions": [
-        "converters",
-        "analog",
-        "eda"
-      ],
-      "url": "https://github.com/w1ne/labwired-core/commit/3b4b669eaf24d6209c4e29385c9c77006ac60053",
-      "siteUrl": "https://analoghot.cn/items/5abef5e9bbfd.html",
-      "pick": true,
-      "guide": "LabWired 在固件和模拟电路联仿中补齐 ATmega169P 的模数转换器。提交按芯片引脚和寄存器修正通道译码，验证固件能从所选通道读到分压和二极管电路的结果，并对保留的参考电压设置加了回归。变更验证的是仿真器行为。"
-    },
-    {
-      "id": "c41bba9fec79",
-      "day": "2026-12-05",
-      "title": "双输出无线取电复用接收线圈给高压端补能",
-      "originalTitle": "A Dual-Output Resonant Current-Mode Wireless Power Receiver With Shared-Inductor Energy Replenishing",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Kai Cui, Yan Lu",
-      "topics": [
-        "power",
-        "rf"
-      ],
-      "directions": [
-        "power",
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3753717",
-      "siteUrl": "https://analoghot.cn/items/c41bba9fec79.html",
-      "pick": true,
-      "guide": "无线取电接收器要在负载切换时维持两路供电。它在每轮谐振储能后复用接收线圈，把低压侧储能转到高压输出。采用共享电感补能后，原型的峰值输出功率覆盖范围扩大到原来的 2.27 倍，最大输出功率为 65.2 mW。只读到摘要，验证用的是分立器件电路板。"
-    },
-    {
-      "id": "e4699469610d",
-      "day": "2026-12-05",
-      "title": "降压电源按剩余电荷延长脉冲，减轻突加载掉压",
-      "originalTitle": "A Fast Transient Response Buck Converter Featuring Unified One-Cycle Residue Charge Balance Control",
-      "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Yukan Du, Zheyuan Fei, Zhetao Ding, Shengdao Ren, Tong Zhou, Shihan Huang 等",
-      "topics": [
-        "power"
-      ],
-      "directions": [
-        "power"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3760322",
-      "siteUrl": "https://analoghot.cn/items/e4699469610d.html",
-      "pick": true,
-      "guide": "负载电流突增时，降压电源容易掉压。作者用电容电流估算剩余待补电荷，自动延长导通脉冲。原型在 0.4 到 3.4 A 的负载跳变中电压下探 38 mV，比传统恒定导通时间控制低 57%。只读到摘要，缺少其他负载条件下的对照。"
     }
   ],
   "items": [
+    {
+      "id": "fa1b60ca929a",
+      "day": "2026-12-19",
+      "title": "Do we have something like a cds.lib approach to let people have a work directory from which they can launch Xschem and manage the libraries that show up when it launches?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/do-we-have-something-like-cdslib.html",
+      "siteUrl": "https://analoghot.cn/items/fa1b60ca929a.html",
+      "pick": false
+    },
     {
       "id": "5994447c2896",
       "day": "2026-12-18",
@@ -934,6 +909,25 @@
       ],
       "url": "https://doi.org/10.1109/jssc.2026.3762887",
       "siteUrl": "https://analoghot.cn/items/5994447c2896.html",
+      "pick": false
+    },
+    {
+      "id": "93565c274f50",
+      "day": "2026-12-18",
+      "title": "Power Amplifier Distortion Compensation in OFDM ISAC via Cross-Frame Response Transfer",
+      "section": "paper",
+      "source": "arXiv eess.SP",
+      "author": "Yubo Zhang, Zhichu Ren, Cunhua Pan, Hong Ren, Jiangzhou Wang",
+      "topics": [
+        "amp",
+        "rf"
+      ],
+      "directions": [
+        "rf",
+        "analog"
+      ],
+      "url": "https://arxiv.org/abs/2612.28390",
+      "siteUrl": "https://analoghot.cn/items/93565c274f50.html",
       "pick": false
     },
     {
@@ -968,6 +962,23 @@
       ],
       "url": "https://doi.org/10.1109/tcsii.2026.3765189",
       "siteUrl": "https://analoghot.cn/items/9e6d2acc3a4f.html",
+      "pick": false
+    },
+    {
+      "id": "167c4b628148",
+      "day": "2026-12-18",
+      "title": "HyperBeam: Codebook-based beamforming for NextG networks",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Drake Lovelady, Zaid Aljerme, Benjamin Scott, Tajana Rosing, Flavio Ponzina",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://arxiv.org/abs/2612.29033",
+      "siteUrl": "https://analoghot.cn/items/167c4b628148.html",
       "pick": false
     },
     {
@@ -3254,6 +3265,25 @@
       "pick": true
     },
     {
+      "id": "82adab1fa487",
+      "day": "2026-12-06",
+      "title": "Claude_IP：双语言数字IP统一验证并覆盖FPGA与四款ASIC PDK",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "ptracton",
+      "topics": [
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/ptracton/Claude_IP",
+      "siteUrl": "https://analoghot.cn/items/82adab1fa487.html",
+      "pick": true
+    },
+    {
       "id": "b67baf629f3e",
       "day": "2026-12-06",
       "title": "CircuitFormer 按文字需求生成模拟电路拓扑",
@@ -3286,6 +3316,20 @@
       "pick": false
     },
     {
+      "id": "b52c81fdee7f",
+      "day": "2026-12-05",
+      "title": "Xschem 查找若生成网表，会丢失重做记录",
+      "originalTitle": "Known Issue - If You Dare Use \"Find in Design\" :)",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/known-issue-if-you-dare-use-find-in.html",
+      "siteUrl": "https://analoghot.cn/items/b52c81fdee7f.html",
+      "pick": false
+    },
+    {
       "id": "5abef5e9bbfd",
       "day": "2026-12-05",
       "title": "模数转换器联仿加回归，抓住通道选错",
@@ -3307,24 +3351,22 @@
       "pick": true
     },
     {
-      "id": "c41bba9fec79",
+      "id": "f41b1ad9d446",
       "day": "2026-12-05",
-      "title": "双输出无线取电复用接收线圈给高压端补能",
-      "originalTitle": "A Dual-Output Resonant Current-Mode Wireless Power Receiver With Shared-Inductor Energy Replenishing",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Kai Cui, Yan Lu",
+      "title": "HACSA 用 ngspice 批量找模拟电路尺寸",
+      "originalTitle": "HACSA-ngspice",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
       "topics": [
-        "power",
-        "rf"
+        "sim"
       ],
       "directions": [
-        "power",
-        "rf"
+        "eda"
       ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3753717",
-      "siteUrl": "https://analoghot.cn/items/c41bba9fec79.html",
-      "pick": true
+      "url": "https://github.com/HY-iElab/HACSA-ngspice",
+      "siteUrl": "https://analoghot.cn/items/f41b1ad9d446.html",
+      "pick": false
     },
     {
       "id": "e4699469610d",
@@ -3343,6 +3385,20 @@
       "url": "https://doi.org/10.1109/lssc.2026.3760322",
       "siteUrl": "https://analoghot.cn/items/e4699469610d.html",
       "pick": true
+    },
+    {
+      "id": "be14292c8cc6",
+      "day": "2026-12-05",
+      "title": "大电流全桥降压用混合倍流整流消除环流",
+      "originalTitle": "A 120 A 48 V-to-1 V Full-Bridge Converter With a Hybrid Current-Doubler Rectifier Eliminating Circulating Current",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Zeguo Liu, Zhiren Luo, Yichao Ji, Ji Jin, Zikang Wang, Weiyi Tang 等",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3754803",
+      "siteUrl": "https://analoghot.cn/items/be14292c8cc6.html",
+      "pick": false
     },
     {
       "id": "f8bf8520f098",
@@ -3381,20 +3437,6 @@
       "pick": false
     },
     {
-      "id": "be14292c8cc6",
-      "day": "2026-12-05",
-      "title": "大电流全桥降压用混合倍流整流消除环流",
-      "originalTitle": "A 120 A 48 V-to-1 V Full-Bridge Converter With a Hybrid Current-Doubler Rectifier Eliminating Circulating Current",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Zeguo Liu, Zhiren Luo, Yichao Ji, Ji Jin, Zikang Wang, Weiyi Tang 等",
-      "topics": [],
-      "directions": [],
-      "url": "https://doi.org/10.1109/jssc.2026.3754803",
-      "siteUrl": "https://analoghot.cn/items/be14292c8cc6.html",
-      "pick": false
-    },
-    {
       "id": "649b3f1947ce",
       "day": "2026-12-05",
       "title": "三维闪存通过感测节点耦合加快写入",
@@ -3409,36 +3451,24 @@
       "pick": false
     },
     {
-      "id": "f41b1ad9d446",
+      "id": "c41bba9fec79",
       "day": "2026-12-05",
-      "title": "HACSA 用 ngspice 批量找模拟电路尺寸",
-      "originalTitle": "HACSA-ngspice",
-      "section": "ai",
-      "source": "GitHub 主题检索",
-      "author": "",
+      "title": "双输出无线取电复用接收线圈给高压端补能",
+      "originalTitle": "A Dual-Output Resonant Current-Mode Wireless Power Receiver With Shared-Inductor Energy Replenishing",
+      "section": "paper",
+      "source": "IEEE TCAS-I",
+      "author": "Kai Cui, Yan Lu",
       "topics": [
-        "sim"
+        "power",
+        "rf"
       ],
       "directions": [
-        "eda"
+        "power",
+        "rf"
       ],
-      "url": "https://github.com/HY-iElab/HACSA-ngspice",
-      "siteUrl": "https://analoghot.cn/items/f41b1ad9d446.html",
-      "pick": false
-    },
-    {
-      "id": "b52c81fdee7f",
-      "day": "2026-12-05",
-      "title": "Xschem 查找若生成网表，会丢失重做记录",
-      "originalTitle": "Known Issue - If You Dare Use \"Find in Design\" :)",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [],
-      "directions": [],
-      "url": "https://xschem.blogspot.com/2026/12/known-issue-if-you-dare-use-find-in.html",
-      "siteUrl": "https://analoghot.cn/items/b52c81fdee7f.html",
-      "pick": false
+      "url": "https://doi.org/10.1109/tcsi.2026.3753717",
+      "siteUrl": "https://analoghot.cn/items/c41bba9fec79.html",
+      "pick": true
     },
     {
       "id": "c1369fb19311",
@@ -3541,9 +3571,9 @@
       "id": "9c769a222a08",
       "day": "2026-12-04",
       "title": "射频收发机把解调留给板上微控制器",
-      "originalTitle": "Matt Venn 用 Claude Code 设计 GF180 收发机，解调交给板上微控制器",
+      "originalTitle": "Matt Venn 让 Claude 给 GF180 收发机做故障注入测试，补跑后仍有 1 项漏检",
       "section": "ai",
-      "source": "GitHub",
+      "source": "GitHub · 作者工程与验证记录",
       "author": "Matt Venn",
       "topics": [
         "rf",
@@ -5767,13 +5797,12 @@
     {
       "id": "16c8ce5ea7f8",
       "day": "2026-11-23",
-      "title": "sky130-sigma-delta-adc：AI 智能体在 SkyWater sky130 开放 PDK 上设计的开关电容 delta-sigma ADC",
+      "title": "SKY130 开关电容 ΔΣ ADC，行为模型与晶体管仿真在五个角偏差超过 3 dB",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "2AM Logic",
       "topics": [
         "adc",
-        "device",
         "sim"
       ],
       "directions": [
@@ -6143,193 +6172,6 @@
       ],
       "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/releases/tag/v.0.4.0",
       "siteUrl": "https://analoghot.cn/items/c64da8899b14.html",
-      "pick": false
-    },
-    {
-      "id": "83b60beece08",
-      "day": "2026-11-19",
-      "title": "CRAFT: Analog Circuit Design by Reasoning LLM Agents from Pre-Computed Lookup Tables",
-      "section": "paper",
-      "source": "arXiv 主题检索",
-      "author": "Hyunjun Park",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda"
-      ],
-      "url": "https://arxiv.org/abs/2611.25908",
-      "siteUrl": "https://analoghot.cn/items/83b60beece08.html",
-      "pick": false
-    },
-    {
-      "id": "82ab9cbe638d",
-      "day": "2026-11-19",
-      "title": "Towards Automated Design of Sigma-Delta Converters When Human Expertise Meets AI in Analog Circuit Design",
-      "section": "learn",
-      "source": "澳门大学 IME",
-      "author": "nikipun Pun Ian Kei",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "analog",
-        "converters"
-      ],
-      "url": "https://ime.um.edu.mo/news_events/state-key-laboratory-of-analog-and-mixed-signal-vlsi-institute-of-microelectronics-university-of-macau-distinguished-lecture-towards-automated-design-of-sigma-delta-converters-when-human-exp/",
-      "siteUrl": "https://analoghot.cn/items/82ab9cbe638d.html",
-      "pick": false
-    },
-    {
-      "id": "15943f6512ec",
-      "day": "2026-11-19",
-      "title": "magic 8.3.705",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.705",
-      "siteUrl": "https://analoghot.cn/items/15943f6512ec.html",
-      "pick": false
-    },
-    {
-      "id": "b651d495095b",
-      "day": "2026-11-19",
-      "title": "Saving Arbitrary Terminal Currents in NGSpice - Yes, in Ver-53 (Ours:)",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://xschem.blogspot.com/2026/11/saving-arbitrary-terminal-currents-in.html",
-      "siteUrl": "https://analoghot.cn/items/b651d495095b.html",
-      "pick": false
-    },
-    {
-      "id": "a7cef510c16b",
-      "day": "2026-11-19",
-      "title": "Dear Tim Edwards - Please Ensure Level-Shifters in SKY130 Don't Keep Causing Grief",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [],
-      "directions": [
-        "device"
-      ],
-      "url": "https://xschem.blogspot.com/2026/11/dear-tim-edwards-please-ensure-level.html",
-      "siteUrl": "https://analoghot.cn/items/a7cef510c16b.html",
-      "pick": false
-    },
-    {
-      "id": "9c5d9a164994",
-      "day": "2026-11-19",
-      "title": "ReLay 在 43 道模拟版图任务中对比复用器件库与直接绘制几何",
-      "section": "ai",
-      "source": "Brown / University of Michigan · 作者预印本",
-      "author": "Minxing Chu、Quan Cheng、Anhang Li、Mehdi Saligane 等",
-      "topics": [
-        "layout"
-      ],
-      "directions": [
-        "device"
-      ],
-      "url": "https://arxiv.org/abs/2611.25328",
-      "siteUrl": "https://analoghot.cn/items/9c5d9a164994.html",
-      "pick": false
-    },
-    {
-      "id": "5cf44bd4c38d",
-      "day": "2026-11-19",
-      "title": "Analog Canvas 修复 Spectre 网表回导，200 个样例中 197 个通过电路一致性检查",
-      "section": "ai",
-      "source": "Analog Canvas 作者 PR 与复测记录",
-      "author": "张智帅（Arcadia-1）",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/cascode-ai/analog-canvas/pull/2374",
-      "siteUrl": "https://analoghot.cn/items/5cf44bd4c38d.html",
-      "pick": false
-    },
-    {
-      "id": "c57cf463351f",
-      "day": "2026-11-19",
-      "title": "A Shared-Ladder Multi-Output Hybrid Buck Converter With Cross-Current Cancellation and Adaptive SC-Frequency Control",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Zhewen Yu, Junwei Huang, Zhiguo Tong, Zhongyao Zhu, Yan Lu",
-      "topics": [
-        "power"
-      ],
-      "directions": [
-        "power"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3749176",
-      "siteUrl": "https://analoghot.cn/items/c57cf463351f.html",
-      "pick": false
-    },
-    {
-      "id": "45fd5cf97f27",
-      "day": "2026-11-19",
-      "title": "A Millimeter-Wave Synthesizer-Free Kramers–Kronig Receiver With Co-Designed ADC and DSP",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Chaosen Liang, Qiuwen Zeng, Junhong Liu, Guangyin Feng, Xiu Yin Zhang",
-      "topics": [
-        "adc",
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3752115",
-      "siteUrl": "https://analoghot.cn/items/45fd5cf97f27.html",
-      "pick": false
-    },
-    {
-      "id": "9040bbc0aadf",
-      "day": "2026-11-19",
-      "title": "Design and Implementation of Single-/Multi-Stage Small-Signal Amplifier Circuits Based on Locally Active Memristors",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Yidan Mao, Pei Chen, Yifan Li, Yue Jiang, Zhenzhou Lu, Yujiao Dong 等",
-      "topics": [
-        "amp"
-      ],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3752637",
-      "siteUrl": "https://analoghot.cn/items/9040bbc0aadf.html",
-      "pick": false
-    },
-    {
-      "id": "388b72689135",
-      "day": "2026-11-19",
-      "title": "A Transformer-Based Noise-Canceling and Linearization Technique With Dual-Resistive Feedback for Ultralow-Power Wideband LNA",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Phuoc B. T. Huynh, Gyeong-Seok Lee, Tae-Yeoul Yun",
-      "topics": [
-        "amp"
-      ],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3752806",
-      "siteUrl": "https://analoghot.cn/items/388b72689135.html",
       "pick": false
     }
   ],
