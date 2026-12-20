@@ -13,6 +13,10 @@
 ## 最近精选
 
 <!-- picks:start -->
+- **长走线交给 EMX，两端电路交给 Calibre，后仿时怎么接回去？** · 2026-12-18 · 学习 · Asuka 个人站 · 射频 IC 工程图解 · [本站](<https://analoghot.cn/items/dfacba03853b.html>) · [原文](<https://www.asuka002.com/index.php/2026/12/18/emx-calibre-co-simulation/>)
+
+  Asuka\_02 用两个串联的 CMOS 反相器演示联合仿真。
+
 - **gpt-6-astra 设计 T28 五管 OTA 的两条流程用时对照** · 2026-12-15 · AI×模拟实践 · AInalog 团队 · 五管 OTA 对照实验 · [本站](<https://analoghot.cn/items/c3295f8e283f.html>) · [原文](<https://ainalog-dev.github.io/AInalog/workflow/index.html>)
 
   AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载…
@@ -43,7 +47,7 @@
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 7 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 8 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
