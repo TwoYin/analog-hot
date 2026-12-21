@@ -1,17 +1,78 @@
 {
-  "generatedAt": "2026-12-20T01:00:09.184Z",
+  "generatedAt": "2026-12-21T01:00:09.391Z",
   "picks": [
+    {
+      "id": "694db98fb98c",
+      "day": "2026-12-21",
+      "title": "Nex-IC-Flash 公布模拟电路设计和跨工艺迁移两项测试成绩",
+      "section": "ai",
+      "source": "模型团队 · 公开评测说明",
+      "author": "Nex-AGI",
+      "topics": [],
+      "directions": [
+        "analog",
+        "test"
+      ],
+      "url": "https://huggingface.co/nex-agi/Nex-IC-Flash",
+      "siteUrl": "https://analoghot.cn/items/694db98fb98c.html",
+      "pick": true,
+      "guide": "Nex-AGI 报告 Nex-IC-Flash 在 Analog Design Bench 上得分 81.3，基座 Qwen3.8-Flash-Next 为 36.0。在 AnalogPortBench 上两者分别为 35.2 和 18.5。第一项使用 Codex 执行框架，每次尝试限四小时，单次输出上限 32K，上下文 200K。数据来自模型团队自测，两套任务不同，得分不代表流片良率，本站未独立复跑。"
+    },
+    {
+      "id": "ac7623c69976",
+      "day": "2026-12-20",
+      "title": "2.44 GHz 分频器前仿正常，OpenSTA 却查出慢角差了 230 ps",
+      "section": "learn",
+      "source": "GitHub · 分数 N PLL 项目验证日志",
+      "author": "Manimohan Thiriloganathan 等",
+      "topics": [
+        "rf",
+        "clock",
+        "sim"
+      ],
+      "directions": [
+        "rf",
+        "clock",
+        "eda"
+      ],
+      "url": "https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/826abd345beb4a35f74766aca5937d77580f4627",
+      "siteUrl": "https://analoghot.cn/items/ac7623c69976.html",
+      "pick": true,
+      "guide": "团队在 PLL 前仿中使用零门延迟的行为级分频器。对第三版综合网表跑 OpenSTA，2.44 GHz 下典型角的时序裕量只剩 3.2 ps，慢角 1.08 V、125°C 下为 −230 ps。关键路径是触发器输出经过反相器回到自身输入，换更强驱动仍不达标。另一次环路分析在九组工艺、温度和 RC 组合中得到最低 53° 的相位裕度，所有组合固定使用典型 VCO 增益。环路稳定性和数字时序要分开看，结果来自分析和仿真。"
+    },
+    {
+      "id": "3921a449a9c8",
+      "day": "2026-12-19",
+      "title": "版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？",
+      "section": "learn",
+      "source": "GitHub · Undine 修复及回归测试",
+      "author": "eleva4890（Undine）",
+      "topics": [
+        "layout",
+        "eda",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/pull/86",
+      "siteUrl": "https://analoghot.cn/items/3921a449a9c8.html",
+      "pick": true,
+      "guide": "作者发现 IHP 参数化器件对齐网格时误删了 63/0 层的识别文字，可能导致 KLayout LVS 误认 MOS 电容或漏掉衬底接触。修复后在两版 IHP PDK 上分别通过 12 和 24 次器件 LVS 比对，覆盖独立器件、旋转和镜像。旧版图不会自动更新，受影响器件需重新生成或替换。这些检查验证了器件识别，尚不能证明寄生提取精度。"
+    },
     {
       "id": "dfacba03853b",
       "day": "2026-12-18",
-      "title": "长走线交给 EMX，两端电路交给 Calibre，后仿时怎么接回去？",
+      "title": "用 EMX 与 Calibre PEX 联合后仿长走线",
       "section": "learn",
       "source": "Asuka 个人站 · 射频 IC 工程图解",
       "author": "Asuka_02",
       "topics": [
-        "eda",
         "layout",
-        "sim"
+        "eda",
+        "device"
       ],
       "directions": [
         "eda",
@@ -20,7 +81,7 @@
       "url": "https://www.asuka002.com/index.php/2026/12/18/emx-calibre-co-simulation/",
       "siteUrl": "https://analoghot.cn/items/dfacba03853b.html",
       "pick": true,
-      "guide": "Asuka_02 用两个串联的 CMOS 反相器演示联合仿真。作者把第一级输出和第二级输入之间的长走线单独拆出，在底层为走线两端留引脚，到顶层再连接。后仿时用 EMX 生成的 S 参数模型表示长线，两侧电路使用 Calibre PEX 提取视图。原文提供引脚排查、模型生成和后仿配置图解。未将其计作 AI 设计案例。"
+      "guide": "对象是两个串联 CMOS 反相器之间的高层长走线，问题是在后仿中计入其电磁效应又不重做全芯片 EM。做法是底层留 A_OUT/B_IN PIN 并用 Calibre PEX 提取 CORE，顶层画回走线，EMX 只黑盒化 CORE、选顶层 IN/OUT/VDD/VSS 生成 n-port S 参数，再让 config 把 CORE 绑 pex_view、TOP 绑 schematic_nport。判据是 Pin Report 无端子告警、日志 Process exited normally，且 A_OUT/B_IN 不列入 Signals；局限是 Cadence pins、Label depth、Virtual Connect 设错会漏识别或掩盖断线，网格与扫频示例需按 PDK 收敛复算。"
     },
     {
       "id": "c3295f8e283f",
@@ -46,30 +107,6 @@
       "guide": "AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载 1 pF，覆盖 TT、SS、FF、SF、FS 五个工艺角。SSH 与 Virtuoso 路线用时 37 分 56 秒，AInalog 与 SpiceOwl 路线用时 16 分 19 秒，计时均含生成报告。局限是计时覆盖完整流程，不能据此推算仿真器加速比，且结果未复跑、未核对原始日志，也无硅片实测。"
     },
     {
-      "id": "12fd75f90933",
-      "day": "2026-12-15",
-      "title": "AI 画出的 77 份版图通过标称仿真，加入失配后只剩 39 份",
-      "section": "ai",
-      "source": "AMS-LayoutBench · 作者预印本",
-      "author": "Tianrun Gou 等",
-      "topics": [
-        "layout",
-        "sim",
-        "adc"
-      ],
-      "directions": [
-        "device",
-        "eda",
-        "analog",
-        "converters",
-        "test"
-      ],
-      "url": "https://arxiv.org/abs/2612.24915",
-      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
-      "pick": true,
-      "guide": "Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务各试三次。论文用音频 DAC 驱动电路展示从网表到版图的流程。验证器检查几何规则和提取后的连通性，通过物理验证才做功能仿真。216 次尝试中，77 份版图通过无失配仿真，其中仅 39 份在引入失配后仍通过。作者还固定局部随机失配，配对比较空间梯度带来的影响。数量按版图尝试统计，不能当作芯片实测良率。"
-    },
-    {
       "id": "b1b45eca032f",
       "day": "2026-12-15",
       "title": "GF180 带隙基准前仿达标，提取网表重跑后温漂超限",
@@ -90,6 +127,28 @@
       "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
       "pick": true,
       "guide": "2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。原理图和提取网表在 81 个对齐的电压与温度测试点上重跑。在 bjt_ss、125 °C、2.97 V 下，输出从 1.20185 V 升到 1.25187 V，超过 1.224 V 上限。两侧各自最差温度系数为 29.8447 和 90.2239 ppm/°C，分属不同工艺和供电条件，限值为 50 ppm/°C。旧版提取结果缺少体偏置核验，不能证明修订版原理图的性能，尚无硅片实测。"
+    },
+    {
+      "id": "12fd75f90933",
+      "day": "2026-12-15",
+      "title": "大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份",
+      "section": "ai",
+      "source": "AMS-LayoutBench · 作者预印本",
+      "author": "Tianrun Gou 等",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda",
+        "analog",
+        "test"
+      ],
+      "url": "https://arxiv.org/abs/2612.24915",
+      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
+      "pick": true,
+      "guide": "Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务试三次；先查几何规则和提取后连通性，再做功能仿真。216 次尝试中，77 份通过无失配仿真，引入失配后仍通过的降至 39 份（分母为 216 次尝试）。作者还固定局部随机失配，配对比较空间梯度影响。结果按版图尝试统计，不能当作芯片实测良率。"
     },
     {
       "id": "2b579e5a4dc8",
@@ -222,25 +281,25 @@
     {
       "id": "7a34b004b715",
       "day": "2026-12-12",
-      "title": "ChatGPT 画的 Tiny555 版图报出 313 处违规，作者用 KLayout 逐轮复查",
+      "title": "ChatGPT 画 Tiny555 版图：313 处 DRC 违规后修到过 LVS",
       "section": "ai",
       "source": "作者博客 · 日本开源半导体 Advent Calendar 2026",
       "author": "keropiyo3（Yamada3）",
       "topics": [
         "layout",
-        "eda",
         "power",
-        "sim"
+        "sim",
+        "eda"
       ],
       "directions": [
         "device",
-        "eda",
-        "power"
+        "power",
+        "eda"
       ],
       "url": "https://keropiyo3.hatenadiary.jp/entry/2026/12/12/125030",
       "siteUrl": "https://analoghot.cn/items/7a34b004b715.html",
       "pick": true,
-      "guide": "keropiyo3 让 ChatGPT 参考开源 DC-DC 转换器的斜坡发生电路设计五引脚 Tiny555 定时器。起初在 Xschem 里运行 ngspice 看不到波形。作者把报错截图发给模型，并补充电源电压为 5 V，修改后在仿真中看到振荡。ChatGPT 生成的首版 GDS 在 KLayout 中报出 313 处 DRC 违规。作者反复把报错截图交给模型修改版图，每次重新跑 DRC，随后又处理文件权限和验证脚本问题。作者报告最终通过 DRC 和 LVS，发文时尚未收到芯片，振荡结果来自仿真。"
+      "guide": "keropiyo3 让 ChatGPT 参考开源 DC-DC 斜坡发生电路设计五引脚 Tiny555；初版在 Xschem 跑 ngspice 无波形，补 5 V 电源后仿真起振。首版 GDS 在 KLayout 报 313 处 DRC（设计规则检查）违规，作者回传报错截图逐轮改版并重跑，最终自述过 DRC 与 LVS（版图对原理图）。但发文时未收到芯片，振荡仅来自仿真，芯片级正确性未证。"
     },
     {
       "id": "2749c095afc2",
@@ -859,52 +918,119 @@
       "siteUrl": "https://analoghot.cn/items/4d49c882cce8.html",
       "pick": true,
       "guide": "这个接口让代理提交电路仿真，集中读取扫参、工艺角和常见指标。它保存后台任务和结果，换会话还能接着读增益或相位裕度（稳定余量）。项目仍在开发，与人工共用 LTspice 窗口的功能有系统和版本要求。"
-    },
-    {
-      "id": "52a63e4cbf14",
-      "day": "2026-12-07",
-      "title": "Cadence MCP桥：AI受限仿真可审计重试",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "Phjrab",
-      "topics": [
-        "sim",
-        "eda",
-        "layout",
-        "device"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/Phjrab/cadence-mcp-bridge",
-      "siteUrl": "https://analoghot.cn/items/52a63e4cbf14.html",
-      "pick": true,
-      "guide": "对象是把 AI 代理接到自有 CentOS、Cadence、PDK 虚拟机的 Windows MCP 服务器，问题是仿真要可控可审计。它注册原理图、ADE L 状态、分析类型和结果信号，只在有限授权下于工作副本跑 DC、AC、TRAN 和有界一维扫描，不改动 OA 与 PDK。结果带运行 ID、输入哈希和单位；缺目标为 NOT_EVALUATED，条件不符不得 PASS，同 UUID 同计划重试取留存结果。局限：仅限定 Virtuoso/Spectre、Codex 组合，不含版图生成、DRC/LVS/PEX、任意 PVT 或无约束优化。"
-    },
-    {
-      "id": "014ffe8a248b",
-      "day": "2026-12-07",
-      "title": "Auto-EDA：AI代理驱动开源工具完成RTL到GDS全流程",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "amir-ghz",
-      "topics": [
-        "eda",
-        "layout",
-        "device"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/amir-ghz/Auto-EDA",
-      "siteUrl": "https://analoghot.cn/items/014ffe8a248b.html",
-      "pick": true,
-      "guide": "Auto-EDA 是开源工作流，解决硬件研究者无法回答加速器面积、时序、DRC 等物理设计问题：AI 编码代理驱动 Yosys、OpenROAD、KLayout，读日志按 13 条硬规则修复布线拥塞并自动重跑。复现 Eyeriss 加速器于 45 nm，布线后 0 DRC 违规、211.62 MHz（目标 200 MHz），按 (65/45)² 缩放后核心面积 12.23 mm²，比原 65 nm 芯片 −0.18%。局限：FreePDK45 是无工厂量产的学术 PDK，\"0 DRC\" 仅覆盖 OpenROAD 详细布线检查，未跑完整 KLayout DRC 和 LVS，签核非商业流片级别。"
     }
   ],
   "items": [
+    {
+      "id": "694db98fb98c",
+      "day": "2026-12-21",
+      "title": "Nex-IC-Flash 公布模拟电路设计和跨工艺迁移两项测试成绩",
+      "section": "ai",
+      "source": "模型团队 · 公开评测说明",
+      "author": "Nex-AGI",
+      "topics": [],
+      "directions": [
+        "analog",
+        "test"
+      ],
+      "url": "https://huggingface.co/nex-agi/Nex-IC-Flash",
+      "siteUrl": "https://analoghot.cn/items/694db98fb98c.html",
+      "pick": true
+    },
+    {
+      "id": "00a26ccc3792",
+      "day": "2026-12-21",
+      "title": "xschem-agent-kit: Schematics Drawn by Claude that a Designer will Read, Each Checked against its Netlist",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/xschem-agent-kit-schematics-drawn-by.html",
+      "siteUrl": "https://analoghot.cn/items/00a26ccc3792.html",
+      "pick": false
+    },
+    {
+      "id": "ac7623c69976",
+      "day": "2026-12-20",
+      "title": "2.44 GHz 分频器前仿正常，OpenSTA 却查出慢角差了 230 ps",
+      "section": "learn",
+      "source": "GitHub · 分数 N PLL 项目验证日志",
+      "author": "Manimohan Thiriloganathan 等",
+      "topics": [
+        "rf",
+        "clock",
+        "sim"
+      ],
+      "directions": [
+        "rf",
+        "clock",
+        "eda"
+      ],
+      "url": "https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/826abd345beb4a35f74766aca5937d77580f4627",
+      "siteUrl": "https://analoghot.cn/items/ac7623c69976.html",
+      "pick": true
+    },
+    {
+      "id": "5846d52ccd50",
+      "day": "2026-12-20",
+      "title": "KLayout: free Alt+letter for Your Own Keys, as Cadence's \"enableMenuShortcuts nil\" Does",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/klayout-free-altletter-for-your-own.html",
+      "siteUrl": "https://analoghot.cn/items/5846d52ccd50.html",
+      "pick": false
+    },
+    {
+      "id": "3921a449a9c8",
+      "day": "2026-12-19",
+      "title": "版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？",
+      "section": "learn",
+      "source": "GitHub · Undine 修复及回归测试",
+      "author": "eleva4890（Undine）",
+      "topics": [
+        "layout",
+        "eda",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/pull/86",
+      "siteUrl": "https://analoghot.cn/items/3921a449a9c8.html",
+      "pick": true
+    },
+    {
+      "id": "0d1d6d35cc46",
+      "day": "2026-12-19",
+      "title": "Now, Get Xschem to Tell NGspice at What Points in Your Transient Sim You Want OP Info Generated",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/now-get-xschem-to-tell-ngspice-at-what.html",
+      "siteUrl": "https://analoghot.cn/items/0d1d6d35cc46.html",
+      "pick": false
+    },
     {
       "id": "fa1b60ca929a",
       "day": "2026-12-19",
@@ -925,14 +1051,14 @@
     {
       "id": "dfacba03853b",
       "day": "2026-12-18",
-      "title": "长走线交给 EMX，两端电路交给 Calibre，后仿时怎么接回去？",
+      "title": "用 EMX 与 Calibre PEX 联合后仿长走线",
       "section": "learn",
       "source": "Asuka 个人站 · 射频 IC 工程图解",
       "author": "Asuka_02",
       "topics": [
-        "eda",
         "layout",
-        "sim"
+        "eda",
+        "device"
       ],
       "directions": [
         "eda",
@@ -1301,29 +1427,6 @@
       "pick": true
     },
     {
-      "id": "12fd75f90933",
-      "day": "2026-12-15",
-      "title": "AI 画出的 77 份版图通过标称仿真，加入失配后只剩 39 份",
-      "section": "ai",
-      "source": "AMS-LayoutBench · 作者预印本",
-      "author": "Tianrun Gou 等",
-      "topics": [
-        "layout",
-        "sim",
-        "adc"
-      ],
-      "directions": [
-        "device",
-        "eda",
-        "analog",
-        "converters",
-        "test"
-      ],
-      "url": "https://arxiv.org/abs/2612.24915",
-      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
-      "pick": true
-    },
-    {
       "id": "b1b45eca032f",
       "day": "2026-12-15",
       "title": "GF180 带隙基准前仿达标，提取网表重跑后温漂超限",
@@ -1342,6 +1445,27 @@
       ],
       "url": "https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md",
       "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
+      "pick": true
+    },
+    {
+      "id": "12fd75f90933",
+      "day": "2026-12-15",
+      "title": "大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份",
+      "section": "ai",
+      "source": "AMS-LayoutBench · 作者预印本",
+      "author": "Tianrun Gou 等",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda",
+        "analog",
+        "test"
+      ],
+      "url": "https://arxiv.org/abs/2612.24915",
+      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
       "pick": true
     },
     {
@@ -1672,20 +1796,20 @@
     {
       "id": "7a34b004b715",
       "day": "2026-12-12",
-      "title": "ChatGPT 画的 Tiny555 版图报出 313 处违规，作者用 KLayout 逐轮复查",
+      "title": "ChatGPT 画 Tiny555 版图：313 处 DRC 违规后修到过 LVS",
       "section": "ai",
       "source": "作者博客 · 日本开源半导体 Advent Calendar 2026",
       "author": "keropiyo3（Yamada3）",
       "topics": [
         "layout",
-        "eda",
         "power",
-        "sim"
+        "sim",
+        "eda"
       ],
       "directions": [
         "device",
-        "eda",
-        "power"
+        "power",
+        "eda"
       ],
       "url": "https://keropiyo3.hatenadiary.jp/entry/2026/12/12/125030",
       "siteUrl": "https://analoghot.cn/items/7a34b004b715.html",
@@ -5576,21 +5700,17 @@
     {
       "id": "6e49c69aa3fb",
       "day": "2026-11-25",
-      "title": "sky130 带隙基准：版图后输出仍低于目标",
+      "title": "修好 SKY130 带隙的电源主干，15 个后仿角输出仍低于目标",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "2AM Logic",
       "topics": [
         "ref",
-        "layout",
-        "sim",
-        "device",
-        "eda"
+        "layout"
       ],
       "directions": [
         "analog",
-        "device",
-        "eda"
+        "device"
       ],
       "url": "https://github.com/2AMLogic/sky130-bandgap/blob/a4fe2405f37e785c80b6a56a9cc478db046a82f8/README.md",
       "siteUrl": "https://analoghot.cn/items/6e49c69aa3fb.html",
@@ -5957,166 +6077,6 @@
       "directions": [],
       "url": "https://xschem.blogspot.com/2026/11/getting-useful-vcxsrv-crash-dump.html",
       "siteUrl": "https://analoghot.cn/items/2ef7caaadf75.html",
-      "pick": false
-    },
-    {
-      "id": "6cf45136671f",
-      "day": "2026-11-21",
-      "title": "ciel 3.3.0",
-      "section": "learn",
-      "source": "ciel",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/fossi-foundation/ciel/releases/tag/3.3.0",
-      "siteUrl": "https://analoghot.cn/items/6cf45136671f.html",
-      "pick": false
-    },
-    {
-      "id": "0fabd46f5a75",
-      "day": "2026-11-21",
-      "title": "VAPY: Circuit Optimization with Backpropagation",
-      "section": "paper",
-      "source": "arXiv 主题检索",
-      "author": "Anthony Yang",
-      "topics": [
-        "sim",
-        "device"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://arxiv.org/abs/2611.28554",
-      "siteUrl": "https://analoghot.cn/items/0fabd46f5a75.html",
-      "pick": false
-    },
-    {
-      "id": "0c9c24542e44",
-      "day": "2026-11-21",
-      "title": "GF180 分段电流舵 DAC，用共心阵列和切换序列抑制梯度误差",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "adc",
-        "layout",
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "converters",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/gf180-current-dac/blob/6b19cc6010b42740f42e6bf5c6ce842908add987/README.md",
-      "siteUrl": "https://analoghot.cn/items/0c9c24542e44.html",
-      "pick": false
-    },
-    {
-      "id": "cb1a5b1f832e",
-      "day": "2026-11-21",
-      "title": "A 0.012-mm 2 , Resistor- and Amplifier-Less Single BJT Voltage Reference With DIBL-Assisted Compensation",
-      "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Lei Xie, Jing Luo, Xiaopeng Yu, Zhenghao Lu",
-      "topics": [
-        "amp",
-        "ref"
-      ],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3755811",
-      "siteUrl": "https://analoghot.cn/items/cb1a5b1f832e.html",
-      "pick": false
-    },
-    {
-      "id": "518eb607cdc3",
-      "day": "2026-11-21",
-      "title": "A Fast-Converging Cycle-Slip-Immune Digital FMCW PLL With Posterior-Segmentation FM-DPD",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Angxiao Yan, Wei Deng, Yaqian Sun, Haikun Jia, Junjie Wang, Yumeng Yang 等",
-      "topics": [
-        "clock"
-      ],
-      "directions": [
-        "clock"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3752817",
-      "siteUrl": "https://analoghot.cn/items/518eb607cdc3.html",
-      "pick": false
-    },
-    {
-      "id": "ba25f6e4c186",
-      "day": "2026-11-21",
-      "title": "Charge-Domain SRAM Compute-in-Memory Using Binary-Weighted Split MAC-Cell Charge-Sharing and Interleaved ADCs",
-      "section": "paper",
-      "source": "IEEE TVLSI",
-      "author": "Min-Woo Kim, Byung-Do Yang",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "cim",
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/tvlsi.2026.3752886",
-      "siteUrl": "https://analoghot.cn/items/ba25f6e4c186.html",
-      "pick": false
-    },
-    {
-      "id": "a49a1de8f0f1",
-      "day": "2026-11-21",
-      "title": "A DC-Coupled Rapid On/Off Duty-Cycled Microring Modulator Transmitter for Optical Interconnects in AI Data Centers",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Shubham Mishra, Vishal Saxena",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "wireline"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3749868",
-      "siteUrl": "https://analoghot.cn/items/a49a1de8f0f1.html",
-      "pick": false
-    },
-    {
-      "id": "80e73fbf0fe8",
-      "day": "2026-11-21",
-      "title": "A Sub-1-V 16-bit Power/BW Scalable Pseudo-Pseudo-Differential Δ Σ ADC Using a CBD-Assisted CLS Integrator in 180-nm CMOS",
-      "section": "paper",
-      "source": "IEEE TVLSI",
-      "author": "Yuke Shen, Jiahe Li, Zhong Tang, Yanbo Zhang, Yuhua Liang, Yi Shen 等",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/tvlsi.2026.3752151",
-      "siteUrl": "https://analoghot.cn/items/80e73fbf0fe8.html",
-      "pick": false
-    },
-    {
-      "id": "3801d165025d",
-      "day": "2026-11-21",
-      "title": "Designing Analog Chips with AI Agents: Harald Pretl \u0026 Carsten Wulff",
-      "section": "ai",
-      "source": "Zero to ASIC — Podcast",
-      "author": "Matt Venn",
-      "topics": [],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://creators.podcasts.com/podcast/zero-to-asic-course/episode/215006050",
-      "siteUrl": "https://analoghot.cn/items/3801d165025d.html",
       "pick": false
     }
   ],

@@ -13,21 +13,33 @@
 ## 最近精选
 
 <!-- picks:start -->
-- **长走线交给 EMX，两端电路交给 Calibre，后仿时怎么接回去？** · 2026-12-18 · 学习 · Asuka 个人站 · 射频 IC 工程图解 · [本站](<https://analoghot.cn/items/dfacba03853b.html>) · [原文](<https://www.asuka002.com/index.php/2026/12/18/emx-calibre-co-simulation/>)
+- **Nex-IC-Flash 公布模拟电路设计和跨工艺迁移两项测试成绩** · 2026-12-21 · AI×模拟实践 · 模型团队 · 公开评测说明 · [本站](<https://analoghot.cn/items/694db98fb98c.html>) · [原文](<https://huggingface.co/nex-agi/Nex-IC-Flash>)
 
-  Asuka\_02 用两个串联的 CMOS 反相器演示联合仿真。
+  Nex-AGI 报告 Nex-IC-Flash 在 Analog Design Bench 上得分 81.3，基座 Qwen3.8-Flash-Next 为 36.0。
+
+- **2.44 GHz 分频器前仿正常，OpenSTA 却查出慢角差了 230 ps** · 2026-12-20 · 学习 · GitHub · 分数 N PLL 项目验证日志 · [本站](<https://analoghot.cn/items/ac7623c69976.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/826abd345beb4a35f74766aca5937d77580f4627>)
+
+  团队在 PLL 前仿中使用零门延迟的行为级分频器。
+
+- **版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？** · 2026-12-19 · 学习 · GitHub · Undine 修复及回归测试 · [本站](<https://analoghot.cn/items/3921a449a9c8.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/86>)
+
+  作者发现 IHP 参数化器件对齐网格时误删了 63/0 层的识别文字，可能导致 KLayout LVS 误认 MOS 电容或漏掉衬底接触。
+
+- **用 EMX 与 Calibre PEX 联合后仿长走线** · 2026-12-18 · 学习 · Asuka 个人站 · 射频 IC 工程图解 · [本站](<https://analoghot.cn/items/dfacba03853b.html>) · [原文](<https://www.asuka002.com/index.php/2026/12/18/emx-calibre-co-simulation/>)
+
+  对象是两个串联 CMOS 反相器之间的高层长走线，问题是在后仿中计入其电磁效应又不重做全芯片 EM。
 
 - **gpt-6-astra 设计 T28 五管 OTA 的两条流程用时对照** · 2026-12-15 · AI×模拟实践 · AInalog 团队 · 五管 OTA 对照实验 · [本站](<https://analoghot.cn/items/c3295f8e283f.html>) · [原文](<https://ainalog-dev.github.io/AInalog/workflow/index.html>)
 
   AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载…
 
-- **AI 画出的 77 份版图通过标称仿真，加入失配后只剩 39 份** · 2026-12-15 · AI×模拟实践 · AMS-LayoutBench · 作者预印本 · [本站](<https://analoghot.cn/items/12fd75f90933.html>) · [原文](<https://arxiv.org/abs/2612.24915>)
-
-  Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务各试三次。
-
 - **GF180 带隙基准前仿达标，提取网表重跑后温漂超限** · 2026-12-15 · AI×模拟实践 · 2AM Logic · GF180 带隙仿真对照表及验收说明 · [本站](<https://analoghot.cn/items/b1b45eca032f.html>) · [原文](<https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md>)
 
   2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
+
+- **大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份** · 2026-12-15 · AI×模拟实践 · AMS-LayoutBench · 作者预印本 · [本站](<https://analoghot.cn/items/12fd75f90933.html>) · [原文](<https://arxiv.org/abs/2612.24915>)
+
+  Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务试三次；先查几何规则和提取后连通性，再…
 
 - **Clay 模拟电路训练集：840 轮仿真轨迹可重建** · 2026-12-15 · AI×模拟实践 · Clay · 模拟电路训练集说明与数据清单 · [本站](<https://analoghot.cn/items/2b579e5a4dc8.html>) · [原文](<https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md>)
 
@@ -36,18 +48,10 @@
 - **仿真未通过时，固定拓扑调参60例多修好20例** · 2026-12-15 · AI×模拟实践 · AnalogTriage · 作者预印本及开源实验 · [本站](<https://analoghot.cn/items/eecda98e4c49.html>) · [原文](<https://arxiv.org/abs/2612.23942>)
 
   Yundeng Li团队针对模拟电路仿真检查失败，让大模型智能体在调整器件参数、局部修改网表和重构拓扑间选择，覆盖电流镜、共源级、差分对和同相放大器。
-
-- **AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍** · 2026-12-14 · AI×模拟实践 · Microelectronics · 作者实验与 v1.1 工程记录 · [本站](<https://analoghot.cn/items/b2f8fdf6cdbd.html>) · [原文](<https://www.mdpi.com/3042-5344/2/4/18>)
-
-  爱荷华州立大学团队用 Claude Opus 5 读图、提取指标和生成尺寸优化代码。
-
-- **Spectre 批量优化目标字段写错，5120 点全记 −10000** · 2026-12-14 · AI×模拟实践 · Aspice · fasteval 作者复盘 · [本站](<https://analoghot.cn/items/c0045b952462.html>) · [原文](<https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb>)
-
-  作者复盘约 40 台主机、约 20 组搜索的 Spectre 批量仿真，排查优化结果失真问题。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 8 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 9 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
