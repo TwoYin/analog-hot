@@ -1,6 +1,24 @@
 {
-  "generatedAt": "2026-12-21T01:00:09.391Z",
+  "generatedAt": "2026-12-22T01:00:08.869Z",
   "picks": [
+    {
+      "id": "597a4a73fbc9",
+      "day": "2026-12-22",
+      "title": "SKY130模拟多路器接入SPI：时序过关后遗留26处DRC违规",
+      "section": "ai",
+      "source": "GitHub · 作者混合信号集成排错记录",
+      "author": "Indhumuraliraj",
+      "topics": [
+        "layout"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://github.com/Indhumuraliraj/AI-Assisted_Mixed_Signal_VLSI_Design",
+      "siteUrl": "https://analoghot.cn/items/597a4a73fbc9.html",
+      "pick": true,
+      "guide": "作者在SKY130工艺上将模拟多路器宏接入数字SPI控制逻辑，借助Claude Sonnet起草RTL并分析报错。把模拟宏列为黑盒后，综合阶段静态时序的建立与保持裕量分别为7.97 ns和0.14 ns，但合并版图后仍遗留26处DRC违规，追溯到占位宏的几何与引脚形状；模拟宏用VDD/VSS、数字单元用VPWR/VGND，电源脚映射也是LVS故障之一。关键局限是占位宏未经真实模拟单元表征，记录仅覆盖集成排错过程。"
+    },
     {
       "id": "694db98fb98c",
       "day": "2026-12-21",
@@ -109,7 +127,7 @@
     {
       "id": "b1b45eca032f",
       "day": "2026-12-15",
-      "title": "GF180 带隙基准前仿达标，提取网表重跑后温漂超限",
+      "title": "GF180 带隙基准前仿达标，提取网表重跑后输出与温漂超限",
       "section": "ai",
       "source": "2AM Logic · GF180 带隙仿真对照表及验收说明",
       "author": "2AMLogic",
@@ -126,7 +144,7 @@
       "url": "https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md",
       "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
       "pick": true,
-      "guide": "2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。原理图和提取网表在 81 个对齐的电压与温度测试点上重跑。在 bjt_ss、125 °C、2.97 V 下，输出从 1.20185 V 升到 1.25187 V，超过 1.224 V 上限。两侧各自最差温度系数为 29.8447 和 90.2239 ppm/°C，分属不同工艺和供电条件，限值为 50 ppm/°C。旧版提取结果缺少体偏置核验，不能证明修订版原理图的性能，尚无硅片实测。"
+      "guide": "智能体使用 xschem、ngspice 与 klayout-tools 设计 GF180 带隙基准，并在 81 个对齐的电压与温度点上重跑原理图与提取网表。在 bjt_ss、125 °C、2.97 V 下，输出由 1.20185 V 升至 1.25187 V（上限 1.224 V）。原理图与提取网表最差温度系数分别为 29.8447 和 90.2239 ppm/°C（限值 50 ppm/°C，分属不同工艺与供电）。旧版提取缺少体偏置核验，无法证明修订版性能，且无硅片实测。"
     },
     {
       "id": "12fd75f90933",
@@ -857,70 +875,282 @@
       "siteUrl": "https://analoghot.cn/items/5f32e6e991ca.html",
       "pick": true,
       "guide": "Ledare 让模拟电路设计者用文本维护原理图、匹配摆放和走线约束。工具据此生成版图、提取寄生，再用同一套测试台和规格对照前后仿真。公开流程基于开源工艺和工具，换用其它工艺需重查支持情况。"
-    },
-    {
-      "id": "94bfbf26213a",
-      "day": "2026-12-08",
-      "title": "用飞跨电容让高速比较器兼顾噪声和延迟",
-      "originalTitle": "A Resistive Dynamically Biased Comparator With Flying Capacitors Achieving 118- μ V rms Input-Referred Noise at 1-GS/s in 28-nm FD-SOI",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Heungsik Eum, Byeongjin Son, Yong Lim, Youngcheol Chae",
-      "topics": [
-        "amp",
-        "device"
-      ],
-      "directions": [
-        "analog",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3754053",
-      "siteUrl": "https://analoghot.cn/items/94bfbf26213a.html",
-      "pick": true,
-      "guide": "这是一种给高速模数转换器做电压判决的动态比较器。前置级用飞跨电容（端点可切换的电容）改放电路径，原型在 1 GS/s 判决速率下的平均输入等效噪声为 118 µV rms，时钟到输出延迟为 0.37 ns。同片负载电容方案的延迟是它的 2.8 倍，噪声约是它的 1.2 倍。现有摘要未给整机转换性能。"
-    },
-    {
-      "id": "0e782f498c58",
-      "day": "2026-12-08",
-      "title": "用光给碳化硅开关的驱动器供电和传命令",
-      "originalTitle": "An optically powered and controlled gate driver for SiC MOSFETs in 180 nm BCD technology",
-      "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Anish Mondal, Cameron Woo, Aobo Yang, Sida Chen, Lei Gu, Firooz Aflatouni",
-      "topics": [
-        "power",
-        "device"
-      ],
-      "directions": [
-        "power",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3761359",
-      "siteUrl": "https://analoghot.cn/items/0e782f498c58.html",
-      "pick": true,
-      "guide": "这是让高压开关的控制侧与功率侧电气隔离的栅极驱动器，供电和开关命令都经光传送。模块在 800 V 的双脉冲试验（测开关特性）中，测得开关电压变化速度为 48 V/ns。现有摘要未交代光供电的功率余量。"
-    },
-    {
-      "id": "4d49c882cce8",
-      "day": "2026-12-08",
-      "title": "让代理用 LTspice 或 ngspice 跑回归仿真",
-      "originalTitle": "ltspice-mcp · MCP server giving LLMs the ability to design, simulate, and analyze SPICE circuits via LTSpice and NGspice",
-      "section": "ai",
-      "source": "GitHub 主题检索",
-      "author": "",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/Cognitohazard/ltspice-mcp",
-      "siteUrl": "https://analoghot.cn/items/4d49c882cce8.html",
-      "pick": true,
-      "guide": "这个接口让代理提交电路仿真，集中读取扫参、工艺角和常见指标。它保存后台任务和结果，换会话还能接着读增益或相位裕度（稳定余量）。项目仍在开发，与人工共用 LTspice 窗口的功能有系统和版本要求。"
     }
   ],
   "items": [
+    {
+      "id": "597a4a73fbc9",
+      "day": "2026-12-22",
+      "title": "SKY130模拟多路器接入SPI：时序过关后遗留26处DRC违规",
+      "section": "ai",
+      "source": "GitHub · 作者混合信号集成排错记录",
+      "author": "Indhumuraliraj",
+      "topics": [
+        "layout"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://github.com/Indhumuraliraj/AI-Assisted_Mixed_Signal_VLSI_Design",
+      "siteUrl": "https://analoghot.cn/items/597a4a73fbc9.html",
+      "pick": true
+    },
+    {
+      "id": "18a08b8945cd",
+      "day": "2026-12-22",
+      "title": "A 5.78μW ECG Acquisition and Monitoring ASIC With Current-Reused Auxiliary Impedance Boosting and Event-Driven Feature Interface",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Bing Li, Haipeng Li, Tao Yan, Wenliang Chen, Guanglin Deng, Xian Tang 等",
+      "topics": [
+        "sensor",
+        "biz"
+      ],
+      "directions": [
+        "sensor"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3765668",
+      "siteUrl": "https://analoghot.cn/items/18a08b8945cd.html",
+      "pick": false
+    },
+    {
+      "id": "1f6e7999b13f",
+      "day": "2026-12-22",
+      "title": "A Reconfigurable 24–28-GHz Time-Division Full-Duplex Transceiver With 42–59-dB Self-Interference Rejection Over 400 MHz",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Dongfan Xu, Haiyun Gu, Minzhe Tang, Yuxuan Liu, Ziyuan Ren, Yilun Chen 等",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3763543",
+      "siteUrl": "https://analoghot.cn/items/1f6e7999b13f.html",
+      "pick": false
+    },
+    {
+      "id": "d5861b5a921b",
+      "day": "2026-12-22",
+      "title": "A 14b 20GS/s RF-Sampling DAC with ISI-Minimizing Dynamic Element Matching and Process-and-Temperature-Adaptive Level Shifting",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Hao Luo, Zhijun Long, Wentao Zhu, Yushen Fu, Cheng Wang, Mingqian Lei 等",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://doi.org/10.1109/lssc.2026.3766556",
+      "siteUrl": "https://analoghot.cn/items/d5861b5a921b.html",
+      "pick": false
+    },
+    {
+      "id": "82a9cba47983",
+      "day": "2026-12-22",
+      "title": "Review of Integrated Interface Circuits for Inductive Resonant Wireless Power Transfer in Biomedical Devices",
+      "section": "paper",
+      "source": "IEEE OJ-SSCS",
+      "author": "Tianqi Lu, Sijun Du",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/ojsscs.2026.3765457",
+      "siteUrl": "https://analoghot.cn/items/82a9cba47983.html",
+      "pick": false
+    },
+    {
+      "id": "af04431dea8e",
+      "day": "2026-12-22",
+      "title": "A 16-Mb 28-nm FD-SOI STT-MRAM Achieving 2.0-ns Read Access at 0.9 V With Array-Adaptive Reference Generation and Dual-Reference Sensing",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Donguk Seo, Youjin Choi, Mingyu Kim, Heeyeon Kim, Kyungjun Lee, Jaerok Kim 等",
+      "topics": [
+        "device"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3762964",
+      "siteUrl": "https://analoghot.cn/items/af04431dea8e.html",
+      "pick": false
+    },
+    {
+      "id": "4874b39b709c",
+      "day": "2026-12-22",
+      "title": "A Systematic Design Methodology of Band-Pass ΔΣ Modulators Implemented With N-Path Filters",
+      "section": "paper",
+      "source": "IEEE TCAS-I",
+      "author": "Yanjin Lyu, Zhixuan Jiang, Yuanqi Hu, José M. de la Rosa",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://doi.org/10.1109/tcsi.2026.3762566",
+      "siteUrl": "https://analoghot.cn/items/4874b39b709c.html",
+      "pick": false
+    },
+    {
+      "id": "d7379297f017",
+      "day": "2026-12-22",
+      "title": "An Energy-Harvesting PMIC With MPPT Pulse-Count-Based AOT and Shared-Code Cell Selection Achieving 94.43% Peak Boost Efficiency",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Sung-Gyu Kim, Ju-Won Oh, Sung-Jae Lee, Soo-Il Kim, Su-Hwan Oh, Je-Kyu Lee 等",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3765484",
+      "siteUrl": "https://analoghot.cn/items/d7379297f017.html",
+      "pick": false
+    },
+    {
+      "id": "0ee88ffe9aa7",
+      "day": "2026-12-22",
+      "title": "A Cryogenic 8-bit 600-MS/s Hybrid SAR ADC for Quantum Computing in 65-nm Technology",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Haoyu Sheng, Ruizhe Zhang, Hengxu Guo, Chi Fang, Chuanbin Gong, Chao Luo 等",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3766423",
+      "siteUrl": "https://analoghot.cn/items/0ee88ffe9aa7.html",
+      "pick": false
+    },
+    {
+      "id": "3b8048d852d5",
+      "day": "2026-12-22",
+      "title": "An 18-GHz Spread Spectrum Clock Generator Using a VCDL-Based Modulating Technique",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Sheng Hu, Chang Liu, Bin Liang, Hainan Liu, Bo Li",
+      "topics": [
+        "clock"
+      ],
+      "directions": [
+        "clock"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3766104",
+      "siteUrl": "https://analoghot.cn/items/3b8048d852d5.html",
+      "pick": false
+    },
+    {
+      "id": "ebe2031f89e8",
+      "day": "2026-12-22",
+      "title": "A 95.4-dB SNDR SAR ADC With Rail-to-Rail Input Common-Mode and Beyond-Supply Sampling",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Peisi Xu, Bingbing Yao, Fulong Duan, Zihao Du, Lei Qiu",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3766223",
+      "siteUrl": "https://analoghot.cn/items/ebe2031f89e8.html",
+      "pick": false
+    },
+    {
+      "id": "fc93de9aed2a",
+      "day": "2026-12-22",
+      "title": "An SAR-Assisted DLL With Sub-0.7-ps Static Phase Offset Calibration Using High-Resolution DTCs",
+      "section": "paper",
+      "source": "IEEE TVLSI",
+      "author": "Y. T. Liu, J. J. Wang, Y. X. Liu, S. Liu, S. Q. Yan, L. Gao 等",
+      "topics": [
+        "clock"
+      ],
+      "directions": [
+        "clock",
+        "analog"
+      ],
+      "url": "https://doi.org/10.1109/tvlsi.2026.3763584",
+      "siteUrl": "https://analoghot.cn/items/fc93de9aed2a.html",
+      "pick": false
+    },
+    {
+      "id": "276f69c5f175",
+      "day": "2026-12-22",
+      "title": "Quantized Analog Signal Processing: Evolution Across the Digital and Analog Domains, Efficiency Limits, and Main Characteristics",
+      "section": "paper",
+      "source": "IEEE OJ-SSCS",
+      "author": "Antonio Liscidini",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/ojsscs.2026.3765481",
+      "siteUrl": "https://analoghot.cn/items/276f69c5f175.html",
+      "pick": false
+    },
+    {
+      "id": "b55aeef54b1c",
+      "day": "2026-12-22",
+      "title": "Analysis and Design of a CMOS Frequency Tripler Using Phase-Aligned Harmonic Recombination",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Sarah Koop-Brinkmann, Victor Lasserre, Vadim Issakov",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3762396",
+      "siteUrl": "https://analoghot.cn/items/b55aeef54b1c.html",
+      "pick": false
+    },
+    {
+      "id": "f1c5b7b723f9",
+      "day": "2026-12-22",
+      "title": "Inverse Design of Passively Coupled N -Path Filters With g m -Boosted Active Switches",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Vinay Chenna, Hossein Hashemi",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3758442",
+      "siteUrl": "https://analoghot.cn/items/f1c5b7b723f9.html",
+      "pick": false
+    },
+    {
+      "id": "a2b7c97a5384",
+      "day": "2026-12-22",
+      "title": "A Robust, Digital-Friendly, Differential and Distributed Supply Monitor Architecture for Automotive SoC in 28nm",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Stefano Bonomi, Frank Praemassing, Sie Boo Chiang, Werner Grollitsch, Roberto Nonis",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/lssc.2026.3765577",
+      "siteUrl": "https://analoghot.cn/items/a2b7c97a5384.html",
+      "pick": false
+    },
+    {
+      "id": "d227bc92beea",
+      "day": "2026-12-22",
+      "title": "TOSCIM: A 28-nm 154.5 TOPS/W Ternary Output-Stationary SRAM Compute-in-Memory Macro",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Asmer Hamid Ali, Amitesh Sridharan, Md. Habibur Rahman, Deliang Fan",
+      "topics": [],
+      "directions": [
+        "cim"
+      ],
+      "url": "https://doi.org/10.1109/lssc.2026.3766381",
+      "siteUrl": "https://analoghot.cn/items/d227bc92beea.html",
+      "pick": false
+    },
     {
       "id": "694db98fb98c",
       "day": "2026-12-21",
@@ -1429,7 +1659,7 @@
     {
       "id": "b1b45eca032f",
       "day": "2026-12-15",
-      "title": "GF180 带隙基准前仿达标，提取网表重跑后温漂超限",
+      "title": "GF180 带隙基准前仿达标，提取网表重跑后输出与温漂超限",
       "section": "ai",
       "source": "2AM Logic · GF180 带隙仿真对照表及验收说明",
       "author": "2AMLogic",
@@ -2439,6 +2669,25 @@
       "pick": false
     },
     {
+      "id": "fb315c6030d6",
+      "day": "2026-12-10",
+      "title": "用代理跑通 Virtuoso 分频器的两种瞬态测试",
+      "originalTitle": "Agent 跑通 Virtuoso 分频器仿真，波形上升沿和下降沿偏慢",
+      "section": "ai",
+      "source": "知乎作者实录",
+      "author": "潇洒哥-luka",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://zhuanlan.zhihu.com/p/2036125226136754125",
+      "siteUrl": "https://analoghot.cn/items/fb315c6030d6.html",
+      "pick": false
+    },
+    {
       "id": "08989b2d4722",
       "day": "2026-12-10",
       "title": "让 Claude 分引脚，再用脚本搭 Spectre 测试台",
@@ -2670,25 +2919,6 @@
       ],
       "url": "https://analog-design-bench.tokenzhang.com/",
       "siteUrl": "https://analoghot.cn/items/0fe5e052319b.html",
-      "pick": false
-    },
-    {
-      "id": "fb315c6030d6",
-      "day": "2026-12-10",
-      "title": "用代理跑通 Virtuoso 分频器的两种瞬态测试",
-      "originalTitle": "用 Agent 跑通 Virtuoso 分频器，作者公开两组瞬态测试",
-      "section": "ai",
-      "source": "知乎作者实录",
-      "author": "潇洒哥-luka",
-      "topics": [
-        "eda",
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://zhuanlan.zhihu.com/p/2036125226136754125",
-      "siteUrl": "https://analoghot.cn/items/fb315c6030d6.html",
       "pick": false
     },
     {
@@ -3258,81 +3488,35 @@
       "pick": false
     },
     {
-      "id": "94bfbf26213a",
+      "id": "6ac513e62b6c",
       "day": "2026-12-08",
-      "title": "用飞跨电容让高速比较器兼顾噪声和延迟",
-      "originalTitle": "A Resistive Dynamically Biased Comparator With Flying Capacitors Achieving 118- μ V rms Input-Referred Noise at 1-GS/s in 28-nm FD-SOI",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Heungsik Eum, Byeongjin Son, Yong Lim, Youngcheol Chae",
-      "topics": [
-        "amp",
-        "device"
-      ],
+      "title": "审核模拟电路设计题，先查输入和判分依据",
+      "originalTitle": "analog-bench-audit · A portable Agent Skill for auditing individual analog circuit design benchmark items.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
       "directions": [
-        "analog",
-        "device"
+        "analog"
       ],
-      "url": "https://doi.org/10.1109/jssc.2026.3754053",
-      "siteUrl": "https://analoghot.cn/items/94bfbf26213a.html",
-      "pick": true
-    },
-    {
-      "id": "0e782f498c58",
-      "day": "2026-12-08",
-      "title": "用光给碳化硅开关的驱动器供电和传命令",
-      "originalTitle": "An optically powered and controlled gate driver for SiC MOSFETs in 180 nm BCD technology",
-      "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Anish Mondal, Cameron Woo, Aobo Yang, Sida Chen, Lei Gu, Firooz Aflatouni",
-      "topics": [
-        "power",
-        "device"
-      ],
-      "directions": [
-        "power",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3761359",
-      "siteUrl": "https://analoghot.cn/items/0e782f498c58.html",
-      "pick": true
-    },
-    {
-      "id": "2461b8b86c6a",
-      "day": "2026-12-08",
-      "title": "多电平氮化镓降压器让电源跟随信号包络",
-      "originalTitle": "A Monolithic GaN-Based Multi-Level Buck Converter With Synchronous Decoupled-Rail Stacked-Switch-Cell and Floating-Domain Gate Driver for Envelope Tracking Application",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Zhiguang Hao, Xiangcong Zhai, Nuo Li, Wenjie He, Gaoli Lin, Ke Wei 等",
-      "topics": [
-        "power",
-        "device"
-      ],
-      "directions": [
-        "power",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3760916",
-      "siteUrl": "https://analoghot.cn/items/2461b8b86c6a.html",
+      "url": "https://github.com/qpg93/analog-bench-audit",
+      "siteUrl": "https://analoghot.cn/items/6ac513e62b6c.html",
       "pick": false
     },
     {
-      "id": "08eba6de9597",
+      "id": "e1feb63a6231",
       "day": "2026-12-08",
-      "title": "采能电源电压不够时，怎样省电地禁止接通",
-      "originalTitle": "A 0.3-nA Quiescent Current CMOS-Only Undervoltage Lockout Circuit with Dual-Mode Operation for Energy Harvesting Systems",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Raghav Bansal, Sanjeev Kumar, Shouri Chatterjee",
-      "topics": [
-        "power"
-      ],
+      "title": "Magic 可按名称过滤导入的版图单元",
+      "originalTitle": "magic 8.3.711",
+      "section": "learn",
+      "source": "magic",
+      "author": "github-actions[bot]",
+      "topics": [],
       "directions": [
-        "power"
+        "eda"
       ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3760857",
-      "siteUrl": "https://analoghot.cn/items/08eba6de9597.html",
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.711",
+      "siteUrl": "https://analoghot.cn/items/e1feb63a6231.html",
       "pick": false
     },
     {
@@ -3390,6 +3574,63 @@
       "pick": false
     },
     {
+      "id": "2461b8b86c6a",
+      "day": "2026-12-08",
+      "title": "多电平氮化镓降压器让电源跟随信号包络",
+      "originalTitle": "A Monolithic GaN-Based Multi-Level Buck Converter With Synchronous Decoupled-Rail Stacked-Switch-Cell and Floating-Domain Gate Driver for Envelope Tracking Application",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Zhiguang Hao, Xiangcong Zhai, Nuo Li, Wenjie He, Gaoli Lin, Ke Wei 等",
+      "topics": [
+        "power",
+        "device"
+      ],
+      "directions": [
+        "power",
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3760916",
+      "siteUrl": "https://analoghot.cn/items/2461b8b86c6a.html",
+      "pick": false
+    },
+    {
+      "id": "0e782f498c58",
+      "day": "2026-12-08",
+      "title": "An Optically Powered and Controlled Gate Driver for SiC MOSFETs in 180-nm BCD Technology",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Anish Mondal, Cameron Woo, Aobo Yang, Sida Chen, Lei Gu, Firooz Aflatouni",
+      "topics": [
+        "power",
+        "device"
+      ],
+      "directions": [
+        "power",
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/lssc.2026.3761359",
+      "siteUrl": "https://analoghot.cn/items/0e782f498c58.html",
+      "pick": false
+    },
+    {
+      "id": "08eba6de9597",
+      "day": "2026-12-08",
+      "title": "采能电源电压不够时，怎样省电地禁止接通",
+      "originalTitle": "A 0.3-nA Quiescent Current CMOS-Only Undervoltage Lockout Circuit with Dual-Mode Operation for Energy Harvesting Systems",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Raghav Bansal, Sanjeev Kumar, Shouri Chatterjee",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3760857",
+      "siteUrl": "https://analoghot.cn/items/08eba6de9597.html",
+      "pick": false
+    },
+    {
       "id": "f9fcf2f09555",
       "day": "2026-12-08",
       "title": "毫米波波束赋形前端用变压器合路提高功率密度",
@@ -3408,36 +3649,24 @@
       "pick": false
     },
     {
-      "id": "6ac513e62b6c",
+      "id": "94bfbf26213a",
       "day": "2026-12-08",
-      "title": "审核模拟电路设计题，先查输入和判分依据",
-      "originalTitle": "analog-bench-audit · A portable Agent Skill for auditing individual analog circuit design benchmark items.",
-      "section": "ai",
-      "source": "GitHub 主题检索",
-      "author": "",
-      "topics": [],
-      "directions": [
-        "analog"
+      "title": "用飞跨电容让高速比较器兼顾噪声和延迟",
+      "originalTitle": "A Resistive Dynamically Biased Comparator With Flying Capacitors Achieving 118- μ V rms Input-Referred Noise at 1-GS/s in 28-nm FD-SOI",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Heungsik Eum, Byeongjin Son, Yong Lim, Youngcheol Chae",
+      "topics": [
+        "amp",
+        "device"
       ],
-      "url": "https://github.com/qpg93/analog-bench-audit",
-      "siteUrl": "https://analoghot.cn/items/6ac513e62b6c.html",
-      "pick": false
-    },
-    {
-      "id": "e1feb63a6231",
-      "day": "2026-12-08",
-      "title": "Magic 可按名称过滤导入的版图单元",
-      "originalTitle": "magic 8.3.711",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
       "directions": [
-        "eda"
+        "analog",
+        "device"
       ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.711",
-      "siteUrl": "https://analoghot.cn/items/e1feb63a6231.html",
-      "pick": false
+      "url": "https://doi.org/10.1109/jssc.2026.3754053",
+      "siteUrl": "https://analoghot.cn/items/94bfbf26213a.html",
+      "pick": true
     },
     {
       "id": "52a63e4cbf14",
@@ -4958,16 +5187,14 @@
       "id": "ecd7cd6d2ebd",
       "day": "2026-12-03",
       "title": "片内升压电荷泵版图已对上原理图",
-      "originalTitle": "AI 代理设计的 gf180mcu 电荷泵版图通过 DRC/LVS，未流片",
+      "originalTitle": "GF180 交叉耦合电荷泵匹配 564 个器件，提取后验收仍待完成",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "2AM Logic",
       "topics": [
         "power",
         "layout",
-        "sim",
-        "device",
-        "eda"
+        "sim"
       ],
       "directions": [
         "power",
@@ -5402,15 +5629,14 @@
     {
       "id": "d99bae81d180",
       "day": "2026-11-29",
-      "title": "gf180-pll：由 AI 智能体设计的 GF180 开源锁相环",
+      "title": "GF180 环振 PLL 在 200 MHz 的参考杂散测试有 11 个角未过线",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "2AM Logic",
       "topics": [
         "clock",
         "layout",
-        "sim",
-        "device"
+        "sim"
       ],
       "directions": [
         "clock",
@@ -5612,18 +5838,19 @@
     {
       "id": "36a576e29318",
       "day": "2026-11-26",
-      "title": "sky130-droop-detector：AI 智能体设计的 sky130 电压跌落检测器规格已定稿",
+      "title": "SKY130 电压跌落检测器的失配仿真超差，改尺寸后的网表要重跑",
       "section": "ai",
       "source": "GitHub · 作者工程记录",
       "author": "2AM Logic",
       "topics": [
-        "layout",
         "sim",
-        "device"
+        "amp",
+        "layout"
       ],
       "directions": [
         "device",
-        "eda"
+        "eda",
+        "analog"
       ],
       "url": "https://github.com/2AMLogic/sky130-droop-detector/blob/c4979019c6f60a661e406b47484b3f6162b63101/README.md",
       "siteUrl": "https://analoghot.cn/items/36a576e29318.html",

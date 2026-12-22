@@ -13,6 +13,10 @@
 ## 最近精选
 
 <!-- picks:start -->
+- **SKY130模拟多路器接入SPI：时序过关后遗留26处DRC违规** · 2026-12-22 · AI×模拟实践 · GitHub · 作者混合信号集成排错记录 · [本站](<https://analoghot.cn/items/597a4a73fbc9.html>) · [原文](<https://github.com/Indhumuraliraj/AI-Assisted_Mixed_Signal_VLSI_Design>)
+
+  作者在SKY130工艺上将模拟多路器宏接入数字SPI控制逻辑，借助Claude Sonnet起草RTL并分析报错。
+
 - **Nex-IC-Flash 公布模拟电路设计和跨工艺迁移两项测试成绩** · 2026-12-21 · AI×模拟实践 · 模型团队 · 公开评测说明 · [本站](<https://analoghot.cn/items/694db98fb98c.html>) · [原文](<https://huggingface.co/nex-agi/Nex-IC-Flash>)
 
   Nex-AGI 报告 Nex-IC-Flash 在 Analog Design Bench 上得分 81.3，基座 Qwen3.8-Flash-Next 为 36.0。
@@ -33,9 +37,9 @@
 
   AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载…
 
-- **GF180 带隙基准前仿达标，提取网表重跑后温漂超限** · 2026-12-15 · AI×模拟实践 · 2AM Logic · GF180 带隙仿真对照表及验收说明 · [本站](<https://analoghot.cn/items/b1b45eca032f.html>) · [原文](<https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md>)
+- **GF180 带隙基准前仿达标，提取网表重跑后输出与温漂超限** · 2026-12-15 · AI×模拟实践 · 2AM Logic · GF180 带隙仿真对照表及验收说明 · [本站](<https://analoghot.cn/items/b1b45eca032f.html>) · [原文](<https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md>)
 
-  2AMLogic 记录了智能体用 xschem、ngspice 和 klayout-tools 设计 GF180 带隙基准的过程。
+  智能体使用 xschem、ngspice 与 klayout-tools 设计 GF180 带隙基准，并在 81 个对齐的电压与温度点上重跑原理图与提取网表。
 
 - **大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份** · 2026-12-15 · AI×模拟实践 · AMS-LayoutBench · 作者预印本 · [本站](<https://analoghot.cn/items/12fd75f90933.html>) · [原文](<https://arxiv.org/abs/2612.24915>)
 
@@ -48,10 +52,18 @@
 - **仿真未通过时，固定拓扑调参60例多修好20例** · 2026-12-15 · AI×模拟实践 · AnalogTriage · 作者预印本及开源实验 · [本站](<https://analoghot.cn/items/eecda98e4c49.html>) · [原文](<https://arxiv.org/abs/2612.23942>)
 
   Yundeng Li团队针对模拟电路仿真检查失败，让大模型智能体在调整器件参数、局部修改网表和重构拓扑间选择，覆盖电流镜、共源级、差分对和同相放大器。
+
+- **AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍** · 2026-12-14 · AI×模拟实践 · Microelectronics · 作者实验与 v1.1 工程记录 · [本站](<https://analoghot.cn/items/b2f8fdf6cdbd.html>) · [原文](<https://www.mdpi.com/3042-5344/2/4/18>)
+
+  爱荷华州立大学团队用 Claude Opus 5 读图、提取指标和生成尺寸优化代码。
+
+- **Spectre 批量优化目标字段写错，5120 点全记 −10000** · 2026-12-14 · AI×模拟实践 · Aspice · fasteval 作者复盘 · [本站](<https://analoghot.cn/items/c0045b952462.html>) · [原文](<https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb>)
+
+  作者复盘约 40 台主机、约 20 组搜索的 Spectre 批量仿真，排查优化结果失真问题。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 9 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 5 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
