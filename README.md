@@ -13,17 +13,33 @@
 ## 最近精选
 
 <!-- picks:start -->
-- **scitex-eda 在 SKY130 完成四种模拟电路需求到版图检查** · 2026-12-25 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/a3d632b4cb7b.html>) · [原文](<https://github.com/scitex-ai/scitex-eda/pull/1>)
+- **从电容阵列到比较器回踢，开源手册拆解 ADC 版图检查** · 2026-12-29 · AI×模拟实践 · GitHub 主题检索 · [本站](<https://analoghot.cn/items/73feaec1b20a.html>) · [原文](<https://github.com/ai4icer/ic-agent-skills>)
 
-  scitex-eda 面向 SKY130，把冻结需求转成可检查的模拟版图，覆盖环形振荡器、发送驱动器、时钟切片器和电荷泵。
+  ai4icer 为设计助手整理了模拟、射频和版图检查步骤。
 
-- **Undine 用反相器和触发器交叉验证连线，刻意断开 Metal1 后两种 LVS 都检出故障** · 2026-12-25 · AI×模拟实践 · GitHub · 作者标准单元测试记录 · [本站](<https://analoghot.cn/items/0044dedb61a4.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/94>)
+- **analog-agents 把折叠共源共栅运放的规格写进仿真流程** · 2026-12-29 · AI×模拟实践 · GitHub 主题检索 · [本站](<https://analoghot.cn/items/3fb4aa2a0c5a.html>) · [原文](<https://github.com/Arcadia-1/analog-agents>)
 
-  eleva4890 在 IHP 开放 PDK e73adb40 和 KLayout 0.30.12 下检查反相器驱动可复位触发器的版图。
+  设计者把增益等指标写进规格文件，再让智能体比较拓扑、审查网表，最后接入 Virtuoso 和 Spectre 做多工况验证。
+
+- **让智能体多试几轮，芯片设计就更可靠吗？** · 2026-12-28 · 论文前沿 · arXiv 主题检索 · [本站](<https://analoghot.cn/items/76625d8b51f9.html>) · [原文](<https://arxiv.org/abs/2612.44367>)
+
+  这篇综述比较了智能体在硬件代码生成、验证和物理设计等环节的用法。
+
+- **scitex-eda 用四种模拟电路测试从规格到版图的流程** · 2026-12-25 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/a3d632b4cb7b.html>) · [原文](<https://github.com/scitex-ai/scitex-eda/pull/1>)
+
+  在 SKY130 工艺上，团队用环形振荡器、发送驱动器、时钟判决器和电荷泵测试自动设计流程。
+
+- **故意断开一根线，Undine 验证两种 LVS 都能报错** · 2026-12-25 · AI×模拟实践 · GitHub · 作者标准单元测试记录 · [本站](<https://analoghot.cn/items/0044dedb61a4.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/94>)
+
+  Undine 团队用一个反相器驱动可复位触发器。
 
 - **SKY130A 上的 5 Gb/s SerDes，如何核查发射机、高速 I/O 和供电网络？** · 2026-12-25 · AI×模拟实践 · GitHub · 作者工程仓库与物理验证记录 · [本站](<https://analoghot.cn/items/c2a4d38c895f.html>) · [原文](<https://github.com/whitedeerpro-arch/serdes_sky130>)
 
   whitedeerpro-arch 公布 SKY130A 1.8 V 双速率 SerDes。
+
+- **用静电能训练神经算子，自动调整 ADC 电容阵列布线** · 2026-12-25 · 论文前沿 · arXiv 主题检索 · [本站](<https://analoghot.cn/items/29c46f258c8a.html>) · [原文](<https://arxiv.org/abs/2612.41230>)
+
+  作者以静电能为训练目标，无需预先标注电容值。
 
 - **LLM 编码代理在 Cadence Virtuoso 完成 SKY130 全定制 SRAM 设计** · 2026-12-24 · AI×模拟实践 · GitHub repository README · [本站](<https://analoghot.cn/items/41fe26a99a05.html>) · [原文](<https://github.com/krishmehtagit/llm-agent-sram-sky130>)
 
@@ -37,21 +53,17 @@
 
   Magic 8.3.720 提供按器件编写的导入与提取过程，允许在从 GDS 导入 KLayout 参数化单元时调整属性，并通过 Tcl 和 Magic 命令定制提取记录。
 
+- **智能体设计全差分 OTA，作者公开寄生提取前后的仿真对照** · 2026-12-24 · AI×模拟实践 · GitHub 主题检索 · [本站](<https://analoghot.cn/items/da2225716dc2.html>) · [原文](<https://github.com/AuroralDiffraction/IIC-OSIC-MCP>)
+
+  作者在 SKY130A 工艺上设计带共模反馈的套筒式共源共栅 OTA，逐步记录了智能体调用的工具。
+
 - **共质心约束能否排得下？Clay 在画图前识别两组冲突** · 2026-12-24 · AI×模拟实践 · GitHub · 作者复现实验记录 · [本站](<https://analoghot.cn/items/454fe0997e9c.html>) · [原文](<https://github.com/bzr2915/clay/pull/10>)
 
   luzhoushu 对 SKY130 输入管排布进行穷举对照，先按共质心硬约束或最小间距请求筛选 AA 和 BB 分组，再验证指序、尺寸、质心、DRC 和局部 LVS。
-
-- **让 Claude 写版图脚本还是开发版图工具？一次性单元和可维护单元库的取舍** · 2026-12-23 · AI×模拟实践 · Xschem and OS EDA · 工程师方法评论 · [本站](<https://analoghot.cn/items/b51506f9a585.html>) · [原文](<https://xschem.blogspot.com/2026/12/a-tale-of-two-ai-assisted-layout.html>)
-
-  Ananth Chellappa 对比了按电路写 Python 脚本与让 Claude 开发可复用版图工具的做法。
-
-- **2 MHz 杂散降了 9 dB，为什么分数 N PLL 的最大杂散反而恶化 17.6 dB？** · 2026-12-23 · AI×模拟实践 · GitHub · 闭环联合仿真记录和作者勘误 · [本站](<https://analoghot.cn/items/1c678e51c286.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/7664c23b7b55bde4a42eacdd4308bf4cb4b42378>)
-
-  Manimohan05 对 IHP SG13G2 分数 N PLL 做了 100 微秒闭环联合仿真，统一取锁定后的 80 至 100 微秒比较。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 9 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 19 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
