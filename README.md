@@ -13,41 +13,45 @@
 ## 最近精选
 
 <!-- picks:start -->
-- **SKY130模拟多路器接入SPI：时序过关后遗留26处DRC违规** · 2026-12-22 · AI×模拟实践 · GitHub · 作者混合信号集成排错记录 · [本站](<https://analoghot.cn/items/597a4a73fbc9.html>) · [原文](<https://github.com/Indhumuraliraj/AI-Assisted_Mixed_Signal_VLSI_Design>)
+- **scitex-eda 在 SKY130 完成四种模拟电路需求到版图检查** · 2026-12-25 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/a3d632b4cb7b.html>) · [原文](<https://github.com/scitex-ai/scitex-eda/pull/1>)
 
-  作者在SKY130工艺上将模拟多路器宏接入数字SPI控制逻辑，借助Claude Sonnet起草RTL并分析报错。
+  scitex-eda 面向 SKY130，把冻结需求转成可检查的模拟版图，覆盖环形振荡器、发送驱动器、时钟切片器和电荷泵。
 
-- **Virtuoso 里改参数被拒却像成功，Bridge 现在返回 Maestro 的报错原因** · 2026-12-22 · AI×模拟实践 · GitHub · 作者发布说明与实机测试范围 · [本站](<https://analoghot.cn/items/973d47b138d6.html>) · [原文](<https://github.com/Arcadia-1/virtuoso-bridge-lite/releases/tag/v1.1.3>)
+- **Undine 用反相器和触发器交叉验证连线，刻意断开 Metal1 后两种 LVS 都检出故障** · 2026-12-25 · AI×模拟实践 · GitHub · 作者标准单元测试记录 · [本站](<https://analoghot.cn/items/0044dedb61a4.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/94>)
 
-  Arcadia-1 在 virtuoso-bridge-lite v1.1.3 中修复了自动化仿真容易误判的情况。
+  eleva4890 在 IHP 开放 PDK e73adb40 和 KLayout 0.30.12 下检查反相器驱动可复位触发器的版图。
 
-- **AI 的 OTA 版图过检，共模抑制比低 31 dB** · 2026-12-21 · AI×模拟实践 · BeyondDRC · 作者预印本图 6 与公开版图测试库 · [本站](<https://analoghot.cn/items/2c6b5da83076.html>) · [原文](<https://arxiv.org/abs/2612.35410>)
+- **SKY130A 上的 5 Gb/s SerDes，如何核查发射机、高速 I/O 和供电网络？** · 2026-12-25 · AI×模拟实践 · GitHub · 作者工程仓库与物理验证记录 · [本站](<https://analoghot.cn/items/c2a4d38c895f.html>) · [原文](<https://github.com/whitedeerpro-arch/serdes_sky130>)
 
-  在 SKY130A 上，9 个智能体为 30 个电路生成版图，270 次运行中 146 份通过基础验证，其中 94.5% 至少一项物理压力测试落后人工参考。
+  whitedeerpro-arch 公布 SKY130A 1.8 V 双速率 SerDes。
 
-- **Nex-IC-Flash 公布模拟电路设计和跨工艺迁移两项测试成绩** · 2026-12-21 · AI×模拟实践 · 模型团队 · 公开评测说明 · [本站](<https://analoghot.cn/items/694db98fb98c.html>) · [原文](<https://huggingface.co/nex-agi/Nex-IC-Flash>)
+- **LLM 编码代理在 Cadence Virtuoso 完成 SKY130 全定制 SRAM 设计** · 2026-12-24 · AI×模拟实践 · GitHub repository README · [本站](<https://analoghot.cn/items/41fe26a99a05.html>) · [原文](<https://github.com/krishmehtagit/llm-agent-sram-sky130>)
 
-  Nex-AGI 报告 Nex-IC-Flash 在 Analog Design Bench 上得分 81.3，基座 Qwen3.8-Flash-Next 为 36.0。
+  这是一个研究工件：让 OpenAI Codex 编码代理在 Cadence Virtuoso/Spectre/PVS/Quantus 商用流程中仅靠脚本操作，完成 SKY130 工…
 
-- **Claude 助 Magic 修正 IHP 肖特基二极管衬底提取** · 2026-12-21 · AI×模拟实践 · Magic · 版本记录与提取代码变更 · [本站](<https://analoghot.cn/items/d96103eea36d.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.718>)
+- **用 Astra 和 Claude Code 复现 65 nm 噪声整形 SAR ADC，打开瞬态噪声后只比目标多 0.01 位** · 2026-12-24 · AI×模拟实践 · GitHub · 作者工程记录与仿真结果 · [本站](<https://analoghot.cn/items/3af052c44fae.html>) · [原文](<https://github.com/why250/JSSC2021-AI-Driven-NS-SAR-ADC-Reproduction>)
 
-  适配 IHP 开放 PDK（工艺设计套件）时，Magic 会改动 device 属性；Claude Opus 5.5 追到属性被重解析转换，并在回归测试中网表写出错误 .globa…
+  why250 记录用 GPT-6.3 Astra 和 Claude Code 从原理图到版图、后仿复现 JSSC 2021 噪声整形 SAR ADC 的过程，未单列两个模型的贡献。
 
-- **2.44 GHz 分频器前仿正常，OpenSTA 却查出慢角差了 230 ps** · 2026-12-20 · 学习 · GitHub · 分数 N PLL 项目验证日志 · [本站](<https://analoghot.cn/items/ac7623c69976.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/826abd345beb4a35f74766aca5937d77580f4627>)
+- **Magic 扩展 KLayout 参数化单元导入与提取，Claude 排查参数丢失误报** · 2026-12-24 · AI×模拟实践 · Magic · 版本变更日志 · [本站](<https://analoghot.cn/items/326b1d5c6aad.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.720>)
 
-  团队在 PLL 前仿中使用零门延迟的行为级分频器。
+  Magic 8.3.720 提供按器件编写的导入与提取过程，允许在从 GDS 导入 KLayout 参数化单元时调整属性，并通过 Tcl 和 Magic 命令定制提取记录。
 
-- **版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？** · 2026-12-19 · 学习 · GitHub · Undine 修复及回归测试 · [本站](<https://analoghot.cn/items/3921a449a9c8.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/86>)
+- **共质心约束能否排得下？Clay 在画图前识别两组冲突** · 2026-12-24 · AI×模拟实践 · GitHub · 作者复现实验记录 · [本站](<https://analoghot.cn/items/454fe0997e9c.html>) · [原文](<https://github.com/bzr2915/clay/pull/10>)
 
-  作者发现 IHP 参数化器件对齐网格时误删了 63/0 层的识别文字，可能导致 KLayout LVS 误认 MOS 电容或漏掉衬底接触。
+  luzhoushu 对 SKY130 输入管排布进行穷举对照，先按共质心硬约束或最小间距请求筛选 AA 和 BB 分组，再验证指序、尺寸、质心、DRC 和局部 LVS。
 
-- **用 EMX 与 Calibre PEX 联合后仿长走线** · 2026-12-18 · 学习 · Asuka 个人站 · 射频 IC 工程图解 · [本站](<https://analoghot.cn/items/dfacba03853b.html>) · [原文](<https://www.asuka002.com/index.php/2026/12/18/emx-calibre-co-simulation/>)
+- **让 Claude 写版图脚本还是开发版图工具？一次性单元和可维护单元库的取舍** · 2026-12-23 · AI×模拟实践 · Xschem and OS EDA · 工程师方法评论 · [本站](<https://analoghot.cn/items/b51506f9a585.html>) · [原文](<https://xschem.blogspot.com/2026/12/a-tale-of-two-ai-assisted-layout.html>)
 
-  对象是两个串联 CMOS 反相器之间的高层长走线，问题是在后仿中计入其电磁效应又不重做全芯片 EM。
+  Ananth Chellappa 对比了按电路写 Python 脚本与让 Claude 开发可复用版图工具的做法。
+
+- **2 MHz 杂散降了 9 dB，为什么分数 N PLL 的最大杂散反而恶化 17.6 dB？** · 2026-12-23 · AI×模拟实践 · GitHub · 闭环联合仿真记录和作者勘误 · [本站](<https://analoghot.cn/items/1c678e51c286.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/7664c23b7b55bde4a42eacdd4308bf4cb4b42378>)
+
+  Manimohan05 对 IHP SG13G2 分数 N PLL 做了 100 微秒闭环联合仿真，统一取锁定后的 80 至 100 微秒比较。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 8 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 9 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。

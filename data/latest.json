@@ -1,6 +1,218 @@
 {
-  "generatedAt": "2026-12-23T01:00:10.780Z",
+  "generatedAt": "2026-12-29T10:44:40.930Z",
   "picks": [
+    {
+      "id": "a3d632b4cb7b",
+      "day": "2026-12-25",
+      "title": "scitex-eda 在 SKY130 完成四种模拟电路需求到版图检查",
+      "section": "ai",
+      "source": "GitHub PR",
+      "author": "ywatanabe1989",
+      "topics": [
+        "layout",
+        "eda",
+        "power",
+        "clock",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "analog",
+        "eda",
+        "device",
+        "clock",
+        "power"
+      ],
+      "url": "https://github.com/scitex-ai/scitex-eda/pull/1",
+      "siteUrl": "https://analoghot.cn/items/a3d632b4cb7b.html",
+      "pick": true,
+      "guide": "scitex-eda 面向 SKY130，把冻结需求转成可检查的模拟版图，覆盖环形振荡器、发送驱动器、时钟切片器和电荷泵。流程用 ngspice 定尺寸、Magic 做版图、Magic/KLayout 做 DRC、netgen 做 LVS，并做含/不含电阻提取、独立测试台、工艺角和植入故障。当前测试 118 passed、1 skipped，跳过的是需真实 EDA 程序和 PDK 的 live flow；发布前仍缺 README 结果表等收尾。"
+    },
+    {
+      "id": "0044dedb61a4",
+      "day": "2026-12-25",
+      "title": "Undine 用反相器和触发器交叉验证连线，刻意断开 Metal1 后两种 LVS 都检出故障",
+      "section": "ai",
+      "source": "GitHub · 作者标准单元测试记录",
+      "author": "eleva4890",
+      "topics": [
+        "layout",
+        "sim",
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/pull/94",
+      "siteUrl": "https://analoghot.cn/items/0044dedb61a4.html",
+      "pick": true,
+      "guide": "eleva4890 在 IHP 开放 PDK e73adb40 和 KLayout 0.30.12 下检查反相器驱动可复位触发器的版图。分层和展平 LVS 均匹配，删除 Metal1 连线后两种模式都检出断路。另一组实验用 Yosys 从 Liberty 生成这两个单元的功能模型，Verilator 5.052 通过 9 项检查，并识别刻意写错的期望值。这些结果仅覆盖两个标准单元。"
+    },
+    {
+      "id": "c2a4d38c895f",
+      "day": "2026-12-25",
+      "title": "SKY130A 上的 5 Gb/s SerDes，如何核查发射机、高速 I/O 和供电网络？",
+      "section": "ai",
+      "source": "GitHub · 作者工程仓库与物理验证记录",
+      "author": "whitedeerpro-arch",
+      "topics": [
+        "wireline",
+        "layout"
+      ],
+      "directions": [
+        "wireline",
+        "device"
+      ],
+      "url": "https://github.com/whitedeerpro-arch/serdes_sky130",
+      "siteUrl": "https://analoghot.cn/items/c2a4d38c895f.html",
+      "pick": true,
+      "guide": "whitedeerpro-arch 公布 SKY130A 1.8 V 双速率 SerDes。5 Gb/s v3 核心整合 20 个宏模块，包括重排的发射机与高速 I/O，尺寸为 1032 × 684 微米。作者记录 Magic 全套 DRC 零违规、分层连通与隔离检查分别通过 91 项和 59 项，静态 IR/EM 检查通过 8 项。仓库将封装信道和首片误码率验收列为后续工作。未确认具体模型承担的设计步骤，不能据此推断硅片实测速率。"
+    },
+    {
+      "id": "41fe26a99a05",
+      "day": "2026-12-24",
+      "title": "LLM 编码代理在 Cadence Virtuoso 完成 SKY130 全定制 SRAM 设计",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "krishmehtagit",
+      "topics": [
+        "eda",
+        "layout",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/krishmehtagit/llm-agent-sram-sky130",
+      "siteUrl": "https://analoghot.cn/items/41fe26a99a05.html",
+      "pick": true,
+      "guide": "这是一个研究工件：让 OpenAI Codex 编码代理在 Cadence Virtuoso/Spectre/PVS/Quantus 商用流程中仅靠脚本操作，完成 SKY130 工艺的 1,024-bit 6T SRAM 宏单元设计，并配独立验证关卡复跑 DRC/LVS。最终 GDS 通过 DRC/LVS（密度检查关闭、无密度填充），但在 SS、1.62 V 低压角下 100 MHz 失效，面积 0.246 mm^2 为面积目标的 3.07 倍。局限在于仅单次运行（n=1）、纯仿真无流片，失配用假设的 Pelgrom 模型而非晶圆厂数据，且监督层介入了 45 次。"
+    },
+    {
+      "id": "3af052c44fae",
+      "day": "2026-12-24",
+      "title": "用 Astra 和 Claude Code 复现 65 nm 噪声整形 SAR ADC，打开瞬态噪声后只比目标多 0.01 位",
+      "section": "ai",
+      "source": "GitHub · 作者工程记录与仿真结果",
+      "author": "why250",
+      "topics": [
+        "adc",
+        "layout"
+      ],
+      "directions": [
+        "converters",
+        "device"
+      ],
+      "url": "https://github.com/why250/JSSC2021-AI-Driven-NS-SAR-ADC-Reproduction",
+      "siteUrl": "https://analoghot.cn/items/3af052c44fae.html",
+      "pick": true,
+      "guide": "why250 记录用 GPT-6.3 Astra 和 Claude Code 从原理图到版图、后仿复现 JSSC 2021 噪声整形 SAR ADC 的过程，未单列两个模型的贡献。65 nm、1.1 V、TT、27 ℃，采样率 10 MS/s，带内 625 kHz，采用数字权重校准。最终 S5_core 用 C + CC 网表、4096 点、保守精度并开启瞬态噪声，带内 ENOB 为 13.01 位，SNDR 为 80.10 dB，达到 13 位下限，未达 13.5 位优选目标。关闭噪声时为 15.29 位。上述精度不是含寄生电阻的完整 RC 结果，也没有实测。"
+    },
+    {
+      "id": "326b1d5c6aad",
+      "day": "2026-12-24",
+      "title": "Magic 扩展 KLayout 参数化单元导入与提取，Claude 排查参数丢失误报",
+      "section": "ai",
+      "source": "Magic · 版本变更日志",
+      "author": "RTimothyEdwards",
+      "topics": [
+        "eda",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.720",
+      "siteUrl": "https://analoghot.cn/items/326b1d5c6aad.html",
+      "pick": true,
+      "guide": "Magic 8.3.720 提供按器件编写的导入与提取过程，允许在从 GDS 导入 KLayout 参数化单元时调整属性，并通过 Tcl 和 Magic 命令定制提取记录。维护者另记载 Claude Opus 5.5 将固定类型生成单元的参数属性缺失报错追溯到 property 命令解析问题，排除了 PDK 原因。发布说明未提供具体模拟电路的性能结果。"
+    },
+    {
+      "id": "454fe0997e9c",
+      "day": "2026-12-24",
+      "title": "共质心约束能否排得下？Clay 在画图前识别两组冲突",
+      "section": "ai",
+      "source": "GitHub · 作者复现实验记录",
+      "author": "luzhoushu",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/bzr2915/clay/pull/10",
+      "siteUrl": "https://analoghot.cn/items/454fe0997e9c.html",
+      "pick": true,
+      "guide": "luzhoushu 对 SKY130 输入管排布进行穷举对照，先按共质心硬约束或最小间距请求筛选 AA 和 BB 分组，再验证指序、尺寸、质心、DRC 和局部 LVS。第 47 组实验在 Windows 和 WSL Ubuntu 复跑，8 项决策中有 2 项提前发现冲突，6 组完成物理检查。每排保留两条预期的虚设器件警告。范围仅限指定输入行。"
+    },
+    {
+      "id": "b51506f9a585",
+      "day": "2026-12-23",
+      "title": "让 Claude 写版图脚本还是开发版图工具？一次性单元和可维护单元库的取舍",
+      "section": "ai",
+      "source": "Xschem and OS EDA · 工程师方法评论",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "layout",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/a-tale-of-two-ai-assisted-layout.html",
+      "siteUrl": "https://analoghot.cn/items/b51506f9a585.html",
+      "pick": true,
+      "guide": "Ananth Chellappa 对比了按电路写 Python 脚本与让 Claude 开发可复用版图工具的做法。他认为小型单元用脚本更快起步，长期维护单元库则值得把工艺约束、差分对识别和原理图关联放到工具中。团队用布线器、Magic 和 KLayout 分别检查规则，同时承认部署依赖多，自动布局布线仍有缺口。这篇是经验评论，未对同一电路做受控性能比较。"
+    },
+    {
+      "id": "1c678e51c286",
+      "day": "2026-12-23",
+      "title": "2 MHz 杂散降了 9 dB，为什么分数 N PLL 的最大杂散反而恶化 17.6 dB？",
+      "section": "ai",
+      "source": "GitHub · 闭环联合仿真记录和作者勘误",
+      "author": "Manimohan Thiriloganathan 等",
+      "topics": [
+        "clock",
+        "sim"
+      ],
+      "directions": [
+        "clock",
+        "eda"
+      ],
+      "url": "https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/7664c23b7b55bde4a42eacdd4308bf4cb4b42378",
+      "siteUrl": "https://analoghot.cn/items/1c678e51c286.html",
+      "pick": true,
+      "guide": "Manimohan05 对 IHP SG13G2 分数 N PLL 做了 100 微秒闭环联合仿真，统一取锁定后的 80 至 100 微秒比较。第三版分频器采用编译后的二阶 MASH，2 MHz 处的杂散从 −16.5 降至 −25.5 dBc，但最大杂散移至 500 kHz，达到 +1.1 dBc，比原版最大值差 17.6 dB。时间间隔误差均方根从 15.43 增至 118.49 ps。团队撤回了第三版已解决杂散的说法。结果来自仿真，独立 Python 模型未能复现编译后 RTL 的杂散幅度。"
+    },
+    {
+      "id": "2146a86a7465",
+      "day": "2026-12-22",
+      "title": "SKY130 比较器前端的 DRC 违规从 1527 降到零，仍留下六条提取警告",
+      "section": "ai",
+      "source": "GitHub · 作者局部版图回归报告",
+      "author": "luzhoushu",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/bzr2915/clay/pull/9",
+      "siteUrl": "https://analoghot.cn/items/2146a86a7465.html",
+      "pick": true,
+      "guide": "luzhoushu 在 Clay 的 SKY130 三排测试版图中复跑 E24 到 E26。Magic 完整规则检查计数依次为 1527、27 和 0，最终 30 个器件指和 7 个端口匹配。Netgen 1.5.133 报告唯一匹配且无属性错误，负向测试识别出栅极开路、六个虚设接触开路和线宽错误。通过样例仍有六条同网虚设器件提取警告。测试只覆盖尾管、输入对和预充电部分，未涉及完整比较器、寄生提取后仿或实测。"
+    },
     {
       "id": "597a4a73fbc9",
       "day": "2026-12-22",
@@ -40,6 +252,49 @@
       "siteUrl": "https://analoghot.cn/items/973d47b138d6.html",
       "pick": true,
       "guide": "Arcadia-1 在 virtuoso-bridge-lite v1.1.3 中修复了自动化仿真容易误判的情况。Maestro 拒绝设置变量、分析或参数时，旧接口返回 nil 字符串，新版会抛出异常并给出 CIW 中的原因。启动时若出现变量缺值弹窗，run_and_wait 会主动报告。作者在 IC25.1 上测试了全部 26 个 MCP 工具，并首次使用一家晶圆厂的 28 nm PDK 检查参数回调、版图、GDS 导出和 Spectre 运行。仍有退出卡住的问题，未证明与 GUI 的电气结果等价。"
+    },
+    {
+      "id": "595751ac36f8",
+      "day": "2026-12-22",
+      "title": "保护环连线故意缩短，两个高压反相器都过了 DRC，LVS 却报开路",
+      "section": "ai",
+      "source": "GitHub · Undine 回归测试与作者报告",
+      "author": "eleva4890",
+      "topics": [
+        "layout",
+        "sim",
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/commit/95f87799f092f8114e13e93f9790f09b12c8498b",
+      "siteUrl": "https://analoghot.cn/items/595751ac36f8.html",
+      "pick": true,
+      "guide": "eleva4890 用 IHP 开放 PDK e73adb40 和 KLayout 0.30.12 检查四指高压反相器。正常版图在 332 类规则中零违规，分层和展平 LVS 都匹配四个网络。另两组分别缩短源极到保护环的连接，两份版图仍能通过单元 DRC。测试要求两种 LVS 均检出开路，并通过提取端子定位哪一侧衬底失去供电连接。作者报告三个新增用例均通过。该结果仅验证版图检查流程，未说明 AI 分工，也没有硅片实测。"
+    },
+    {
+      "id": "027b0b9e50db",
+      "day": "2026-12-22",
+      "title": "CoLayout 流程：工程师划区定接口，版图 Agent 经本地 API 连线",
+      "section": "ai",
+      "source": "GitHub · 作者文档更新和使用说明",
+      "author": "zyc649",
+      "topics": [
+        "layout",
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/zyc649/CoLayout/commit/d391501438b7ad5a5af9278c10bf7cc1e8f74b44",
+      "siteUrl": "https://analoghot.cn/items/027b0b9e50db.html",
+      "pick": true,
+      "guide": "模拟版图绘制中人工与自动化的分工问题。zyc649 在 CoLayout 演示说明中新增版图绘制笔记 V4 和流程提示词 V2 的分享入口：工程师先排器件、定义接口、划出操作范围，再由版图 Agent 通过本地 API 完成连线，最后由用户决定是否同步到 Virtuoso。局限在于其基础检查不能代替完整 LVS 和工艺签核，且目前暂无独立验证的布线性能数据。"
     },
     {
       "id": "2c6b5da83076",
@@ -97,6 +352,27 @@
       "siteUrl": "https://analoghot.cn/items/d96103eea36d.html",
       "pick": true,
       "guide": "适配 IHP 开放 PDK（工艺设计套件）时，Magic 会改动 device 属性；Claude Opus 5.5 追到属性被重解析转换，并在回归测试中网表写出错误 .global。结论指向 IHP 肖特基二极管带衬底连接，旧提取记录无法表达，已改提取记录解析。证据只覆盖这一提取问题，无全套 PDK 回归通过率或芯片实测。"
+    },
+    {
+      "id": "00a26ccc3792",
+      "day": "2026-12-20",
+      "title": "Claude Code 画 SKY130A 两级 Miller OTA，用 xsch verify 回读查接线标注",
+      "section": "ai",
+      "source": "Xschem and OS EDA · 作者工程日志及开源示例",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "amp",
+        "eda"
+      ],
+      "directions": [
+        "analog",
+        "device",
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/xschem-agent-kit-schematics-drawn-by.html",
+      "siteUrl": "https://analoghot.cn/items/00a26ccc3792.html",
+      "pick": true,
+      "guide": "对象是用 SKY130A 的两级 Miller OTA 原理图，问题在自动摆线后如何确认接线与标注。做法是 Claude Code 产出网表和一行布局描述，xschem-agent-kit 按规则摆放连线并读回图纸核对；作者示例的 xsch verify 含 10 行器件、3 个器件分组通过，未报未命名网络和文字重叠。决策价值是原理图层级检查可通过，但文字碰撞只是估算仍需看渲染图，且不代表电气性能达标。"
     },
     {
       "id": "ac7623c69976",
@@ -162,640 +438,649 @@
       "siteUrl": "https://analoghot.cn/items/dfacba03853b.html",
       "pick": true,
       "guide": "对象是两个串联 CMOS 反相器之间的高层长走线，问题是在后仿中计入其电磁效应又不重做全芯片 EM。做法是底层留 A_OUT/B_IN PIN 并用 Calibre PEX 提取 CORE，顶层画回走线，EMX 只黑盒化 CORE、选顶层 IN/OUT/VDD/VSS 生成 n-port S 参数，再让 config 把 CORE 绑 pex_view、TOP 绑 schematic_nport。判据是 Pin Report 无端子告警、日志 Process exited normally，且 A_OUT/B_IN 不列入 Signals；局限是 Cadence pins、Label depth、Virtual Connect 设错会漏识别或掩盖断线，网格与扫频示例需按 PDK 收敛复算。"
-    },
-    {
-      "id": "c3295f8e283f",
-      "day": "2026-12-15",
-      "title": "gpt-6-astra 设计 T28 五管 OTA 的两条流程用时对照",
-      "section": "ai",
-      "source": "AInalog 团队 · 五管 OTA 对照实验",
-      "author": "AInalog-dev",
-      "topics": [
-        "amp",
-        "sim",
-        "device",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://ainalog-dev.github.io/AInalog/workflow/index.html",
-      "siteUrl": "https://analoghot.cn/items/c3295f8e283f.html",
-      "pick": true,
-      "guide": "AInalog 团队对照了用同一模型 gpt-6-astra 做五管 OTA 设计、迭代与五角仿真的两条流程：均基于远端 T28 PDK 和 Spectre，供电 0.9 V、负载 1 pF，覆盖 TT、SS、FF、SF、FS 五个工艺角。SSH 与 Virtuoso 路线用时 37 分 56 秒，AInalog 与 SpiceOwl 路线用时 16 分 19 秒，计时均含生成报告。局限是计时覆盖完整流程，不能据此推算仿真器加速比，且结果未复跑、未核对原始日志，也无硅片实测。"
-    },
-    {
-      "id": "b1b45eca032f",
-      "day": "2026-12-15",
-      "title": "GF180 带隙基准前仿达标，提取网表重跑后输出与温漂超限",
-      "section": "ai",
-      "source": "2AM Logic · GF180 带隙仿真对照表及验收说明",
-      "author": "2AMLogic",
-      "topics": [
-        "ref",
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md",
-      "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
-      "pick": true,
-      "guide": "智能体使用 xschem、ngspice 与 klayout-tools 设计 GF180 带隙基准，并在 81 个对齐的电压与温度点上重跑原理图与提取网表。在 bjt_ss、125 °C、2.97 V 下，输出由 1.20185 V 升至 1.25187 V（上限 1.224 V）。原理图与提取网表最差温度系数分别为 29.8447 和 90.2239 ppm/°C（限值 50 ppm/°C，分属不同工艺与供电）。旧版提取缺少体偏置核验，无法证明修订版性能，且无硅片实测。"
-    },
-    {
-      "id": "12fd75f90933",
-      "day": "2026-12-15",
-      "title": "大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份",
-      "section": "ai",
-      "source": "AMS-LayoutBench · 作者预印本",
-      "author": "Tianrun Gou 等",
-      "topics": [
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "device",
-        "eda",
-        "analog",
-        "test"
-      ],
-      "url": "https://arxiv.org/abs/2612.24915",
-      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
-      "pick": true,
-      "guide": "Tianrun Gou 团队在 SKY130 上固定 18 份模拟与混合信号网表，让四个大模型智能体生成版图、自查并提交 GDSII，每个任务试三次；先查几何规则和提取后连通性，再做功能仿真。216 次尝试中，77 份通过无失配仿真，引入失配后仍通过的降至 39 份（分母为 216 次尝试）。作者还固定局部随机失配，配对比较空间梯度影响。结果按版图尝试统计，不能当作芯片实测良率。"
-    },
-    {
-      "id": "2b579e5a4dc8",
-      "day": "2026-12-15",
-      "title": "Clay 模拟电路训练集：840 轮仿真轨迹可重建",
-      "section": "ai",
-      "source": "Clay · 模拟电路训练集说明与数据清单",
-      "author": "bzr2915/clay 项目组",
-      "topics": [
-        "sim",
-        "adc",
-        "amp",
-        "clock"
-      ],
-      "directions": [
-        "analog",
-        "eda",
-        "clock",
-        "converters",
-        "device"
-      ],
-      "url": "https://github.com/bzr2915/clay/blob/3f5bc3a0b92231ed677d69c8bdaaf06318bff5e8/benchmarks/analog_design/README.md",
-      "siteUrl": "https://analoghot.cn/items/2b579e5a4dc8.html",
-      "pick": true,
-      "guide": "Clay 给出面向两类任务的模拟电路数据：按规格与 gm/Id 估宽，以及依据仿真反馈选下一参数；覆盖 SKY130/GF180MCU、35 个拓扑、840 轮与 210 条轨迹，用可回放规则控制器、29,281 个查表点和 ngspice 重放校验，复杂电路全进训练集。决策上，210 条最佳轮均优于初始，187/210 达 ±5%，23 条未达标，12 条放大器在最佳功耗点有低增益或失调。局限是仅原理图仿真、TT/27 °C 与所列激励负载，PLL/ADC/PGA 含行为级或理想模块。"
-    },
-    {
-      "id": "eecda98e4c49",
-      "day": "2026-12-15",
-      "title": "仿真未通过时，固定拓扑调参60例多修好20例",
-      "section": "ai",
-      "source": "AnalogTriage · 作者预印本及开源实验",
-      "author": "Yundeng Li 等",
-      "topics": [
-        "sim",
-        "amp"
-      ],
-      "directions": [
-        "eda",
-        "analog"
-      ],
-      "url": "https://arxiv.org/abs/2612.23942",
-      "siteUrl": "https://analoghot.cn/items/eecda98e4c49.html",
-      "pick": true,
-      "guide": "Yundeng Li团队针对模拟电路仿真检查失败，让大模型智能体在调整器件参数、局部修改网表和重构拓扑间选择，覆盖电流镜、共源级、差分对和同相放大器。PhyChip配对实验用GPT-5.4-mini从相同的60个候选电路出发，AnalogTriage通过38个，AnalogPro通过18个。作者复测确认，多出的20个均由固定拓扑数值调整实现，且候选参数需重新生成电路并通过官方检查器。该结果只是仿真基准，不能推断流片表现。"
-    },
-    {
-      "id": "b2f8fdf6cdbd",
-      "day": "2026-12-14",
-      "title": "AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍",
-      "section": "ai",
-      "source": "Microelectronics · 作者实验与 v1.1 工程记录",
-      "author": "Kelvin Tamakloe 等（爱荷华州立大学）",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda"
-      ],
-      "url": "https://www.mdpi.com/3042-5344/2/4/18",
-      "siteUrl": "https://analoghot.cn/items/b2f8fdf6cdbd.html",
-      "pick": true,
-      "guide": "爱荷华州立大学团队用 Claude Opus 5 读图、提取指标和生成尺寸优化代码。六款放大器在两种工艺下共 12 组仿真，8 组能工作，无一复现全部指标。两级运放优化增益、增益带宽积和相位裕度时，功耗最高达原文的 33 倍。保留前两项目标、把相位裕度换成功耗后，相位裕度降至 12.4°。"
-    },
-    {
-      "id": "c0045b952462",
-      "day": "2026-12-14",
-      "title": "Spectre 批量优化目标字段写错，5120 点全记 −10000",
-      "section": "ai",
-      "source": "Aspice · fasteval 作者复盘",
-      "author": "Jonathan Liu",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb",
-      "siteUrl": "https://analoghot.cn/items/c0045b952462.html",
-      "pick": true,
-      "guide": "作者复盘约 40 台主机、约 20 组搜索的 Spectre 批量仿真，排查优化结果失真问题。一次 CMA-ES 搜索指定 FoM_dB，但模板只输出 FoM_raw，5120 个采样点全被记为 −10000；另一缓冲器测试台陷入零电流状态，相位裕度返回 NaN，优化器遗漏至少 65° 的约束，最终只给出 30°。建议先用小批量真实点核对目标字段、返回值与约束，再放量跑。局限：代码提交有 Claude 共同署名，但未说明哪个电路由模型设计，结论适用范围不明。"
-    },
-    {
-      "id": "ad238275c82c",
-      "day": "2026-12-13",
-      "title": "ΔΣ ADC 在 125°C 出现三次谐波，作者追到第一级积分器建立不足",
-      "section": "learn",
-      "source": "GitHub · 作者仿真记录",
-      "author": "Alphonsus Aditya Putera Wahyudi",
-      "topics": [
-        "adc",
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "converters",
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/Alphonsusadt/Mixed-Signal-Delta-Sigma-ADC/commit/681b2fb6491d2812babaaec79358198f92049568",
-      "siteUrl": "https://analoghot.cn/items/ad238275c82c.html",
-      "pick": true,
-      "guide": "SKY130 ΔΣ ADC 的第一级积分器在 125°C 时到第二相结束仍未充分建立。作者把第一级 OTA 的 M3 至 M13 加宽 25%，保持输入对、补偿电容和第二级积分器不变。修改仿真网表后，在 1 μA 参考电流下跑 540 个周期，高温工艺角的拟合环路 HD3 从约 −72 dBc 改善至 −77 到 −80 dBc。12 月 18 日补充的 200 次失配仿真中，放大后的 OTA 输入失调标准差为 1.59 mV，最小相位裕度为 51°。这些是仿真数据，未见硅片实测。"
-    },
-    {
-      "id": "9a0322f07874",
-      "day": "2026-12-12",
-      "title": "Codex 在 Virtuoso 复现电流复用运放",
-      "originalTitle": "让 Codex 在 Virtuoso 复现电流复用运放，跑完 55 nm 的 27 组 PVT",
-      "section": "ai",
-      "source": "小红书 · 作者工程实录",
-      "author": "IC is interesting",
-      "topics": [
-        "amp",
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "eda"
-      ],
-      "url": "https://www.xiaohongshu.com/explore/6b016d8b0000000023012438",
-      "siteUrl": "https://analoghot.cn/items/9a0322f07874.html",
-      "pick": true,
-      "guide": "作者想把原用 180 nm 工艺的电流复用运放迁到 55 nm，用 Virtuoso-bridge-lite 和 Analog Canvas 让 Codex 搭原理图与测试台。作者称约 40 分钟完成搭建并扫完 27 组工艺、电压和温度组合，全角最低相位裕量（稳定余量）为 59.88°。用时和仿真数据均由作者自报，复现与论文的工艺和部分测试条件有差异。"
-    },
-    {
-      "id": "7a34b004b715",
-      "day": "2026-12-12",
-      "title": "ChatGPT 画 Tiny555 版图：313 处 DRC 违规后修到过 LVS",
-      "section": "ai",
-      "source": "作者博客 · 日本开源半导体 Advent Calendar 2026",
-      "author": "keropiyo3（Yamada3）",
-      "topics": [
-        "layout",
-        "power",
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "device",
-        "power",
-        "eda"
-      ],
-      "url": "https://keropiyo3.hatenadiary.jp/entry/2026/12/12/125030",
-      "siteUrl": "https://analoghot.cn/items/7a34b004b715.html",
-      "pick": true,
-      "guide": "keropiyo3 让 ChatGPT 参考开源 DC-DC 斜坡发生电路设计五引脚 Tiny555；初版在 Xschem 跑 ngspice 无波形，补 5 V 电源后仿真起振。首版 GDS 在 KLayout 报 313 处 DRC（设计规则检查）违规，作者回传报错截图逐轮改版并重跑，最终自述过 DRC 与 LVS（版图对原理图）。但发文时未收到芯片，振荡仅来自仿真，芯片级正确性未证。"
-    },
-    {
-      "id": "2749c095afc2",
-      "day": "2026-12-12",
-      "title": "Magic 让电阻提取支持多端器件",
-      "originalTitle": "Magic 用 Claude 改写电阻提取代码，解除器件四端限制",
-      "section": "ai",
-      "source": "Magic 8.3.715 发布说明与作者代码提交",
-      "author": "RTimothyEdwards",
-      "topics": [
-        "layout",
-        "device"
-      ],
-      "directions": [
-        "device"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.715",
-      "siteUrl": "https://analoghot.cn/items/2749c095afc2.html",
-      "pick": true,
-      "guide": "Magic 的电阻提取曾用固定的栅、源、漏字段存端子，扩展到多端器件会受限。这版将剩余代码改成按需要分配端子记录，为带深阱端子的晶体管模型去掉了端子数量限制。现有开放工艺包没有超过该旧上限的器件。"
-    },
-    {
-      "id": "4f3df03dd768",
-      "day": "2026-12-12",
-      "title": "用 ngspice 瞬态仿真揭示建立时间、τ 与串扰的模拟根源",
-      "section": "ai",
-      "source": "GitHub PR",
-      "author": "SiliconBeast",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/SiliconBeast/Chiplore/pull/21",
-      "siteUrl": "https://analoghot.cn/items/4f3df03dd768.html",
-      "pick": true,
-      "guide": "新增三个基于 ngspice 瞬态仿真的课程，向数字设计师展示建立时间、锁存器 τ、振铃与串扰背后的模拟行为。20 管主从触发器中滑动数据相对时钟：clock-to-q 维持 45 ps 后在临界点失效，建立时间（10% 推离点）1.8 V 时 29 ps、1.1 V 时 63 ps；τ 实测 8.9 ps（1.8 V）对 40.6 ps（1.1 V），与平方律 g_m 预测一致并用于 MTBF。118 项测试通过。局限：模型为 SPICE level 1、参数虚构的约 150 nm 通用工艺，定量数值不能套用到真实工艺。"
-    },
-    {
-      "id": "db657ea558fb",
-      "day": "2026-12-12",
-      "title": "HOOP 用双环结构给 AI 芯片供电并自动均流",
-      "originalTitle": "HOOP: An Auto Current-Balanced and Easily Scalable Multiphase Converter Ring for AI Power Delivery",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Zhiguo Tong, Zhewen Yu, Junwei Huang, Xiangyu Mao, Kaixiang Zhang, Bernhard Wicht 等",
-      "topics": [
-        "power"
-      ],
-      "directions": [
-        "power"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3758069",
-      "siteUrl": "https://analoghot.cn/items/db657ea558fb.html",
-      "pick": true,
-      "guide": "AI 芯片供电要覆盖大电流和快速变化的负载。HOOP 用功率环让各相自动均流，再用辅助环按负载停用部分相。单个混合环单元在 12–1.2 V 转换时峰值效率为 90.2%，摘要只说明多芯片原型验证了均流和减相。"
-    },
-    {
-      "id": "6d40542fc372",
-      "day": "2026-12-12",
-      "title": "轻混双向电源用双电感保持高压端电流连续",
-      "originalTitle": "A Bidirectional Dual-Inductor Hybrid Switched-Capacitor DC-DC Converter for 48-V/12-V Mild Hybrid Electric Vehicle Applications",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Jiyuan Liu, Qiaobo Ma, Qi Zhou, Yang Jiang, Xin Ming, David Zhou 等",
-      "topics": [
-        "power"
-      ],
-      "directions": [
-        "power"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3762762",
-      "siteUrl": "https://analoghot.cn/items/6d40542fc372.html",
-      "pick": true,
-      "guide": "轻混汽车的双向电源需要在两条电源母线之间传能。飞跨电容（交替连接的电容）负责分压和并联传荷，并让高压端在两个开关相位都串有电感。原型从 48 V 降至 12 V、开关频率 300 kHz 时可输出 28.9 A。摘要未给此工作点的效率。"
-    },
-    {
-      "id": "4ccc29f556e7",
-      "day": "2026-12-11",
-      "title": "闭环振荡器 ADC 用后仿检查反馈失真",
-      "originalTitle": "四模型分工设计SKY130A闭环VCO ΔΣ ADC并后仿",
-      "section": "ai",
-      "source": "作者项目报告",
-      "author": "张托肯",
-      "topics": [
-        "adc",
-        "clock",
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "clock",
-        "converters",
-        "device",
-        "eda"
-      ],
-      "url": "https://vco-dsm.tokenzhang.com/report.html",
-      "siteUrl": "https://analoghot.cn/items/4ccc29f556e7.html",
-      "pick": true,
-      "guide": "这款模数转换器用振荡器做量化，借闭环抑制振荡器的非线性。模型参与架构、验证和版图，多版仿真定位到反馈驱动的边沿偏差，作者改用更强的驱动并让走线等长。只提取寄生电容时，14.65 kHz 输入下，模拟与反馈核心后仿经降采样滤波得到 77.2 dB 的信噪失真比。结果来自流片前仿真，尚无硅测。"
-    },
-    {
-      "id": "a0eaf885f71a",
-      "day": "2026-12-11",
-      "title": "Siliconsmith：让 AI 代理写出经仿真与等价验证的 sky130 网表",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "RFingAdam",
-      "topics": [
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/RFingAdam/siliconsmith",
-      "siteUrl": "https://analoghot.cn/items/a0eaf885f71a.html",
-      "pick": true,
-      "guide": "Siliconsmith 是一个 MCP 服务器，让 Claude Code 等 AI 代理只用开源工具设计小型数字芯片：代理先写规格和 cocotb 测试，再写 Verilog、MyHDL 或 Amaranth 设计，在 Icarus 和 Verilator 上仿真，用 Yosys 综合到 sky130 门级网表并做等价与变异检查。8 位计数器演示中三种语言均通过双仿真器的留存参考测试，单次成本 0.12-0.14 美元，但只是一个计数器、一个模型、一天的记录。目前版图（M2）未做，利用率仅为估计，通过仿真不等于芯片能工作。"
-    },
-    {
-      "id": "060e522204e4",
-      "day": "2026-12-11",
-      "title": "换对话继续做运放，先交接规格和证据",
-      "originalTitle": "AI 协作模板让模拟电路设计跨对话续作",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "LouiShark",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/LouiShark/engineering-os-skeleton",
-      "siteUrl": "https://analoghot.cn/items/060e522204e4.html",
-      "pick": true,
-      "guide": "这套协作模板用运放算例说明怎样让新会话接手设计。作者先冻结规格，再让新会话读取现有方法、重做尺寸预算、仿真并复核，把结果和适用边界随任务交接。算例公开了规格、结果和图，原始波形与运行脚本未随附。"
-    },
-    {
-      "id": "649c588652be",
-      "day": "2026-12-11",
-      "title": "电容-闪存学习芯片SPICE首稿：电路精度90%，失配下62%",
-      "section": "ai",
-      "source": "GitHub PR",
-      "author": "leolion1993",
-      "topics": [
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/leolion1993/Deep_Learning_From_Scratch/pull/3",
-      "siteUrl": "https://analoghot.cn/items/649c588652be.html",
-      "pick": true,
-      "guide": "针对电容存权重、闪存单元做乘加的模拟学习芯片，该PR用ngspice和开源SkyWater 130 nm模型做了突触、神经元列和直连两层网络的晶体管级仿真并估算面积。圈内分类任务电路准确率为90%，理想数学为98%，权重照搬并计入真实晶体管失配后降到62%；64行列每次乘加约130 fJ，130 nm下每权重138 µm²。但这是AI首稿，未经模拟工程师评审，闪存为建模替代、无版图且只跑典型工艺角。"
-    },
-    {
-      "id": "c99e603de54f",
-      "day": "2026-12-11",
-      "title": "给 Simulink 电路模型换画法，先核对结果",
-      "originalTitle": "用 Simulink 搭电路模型，核对不同搭法的结果",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "LouiShark",
-      "topics": [
-        "adc",
-        "clock",
-        "sim"
-      ],
-      "directions": [
-        "converters",
-        "clock",
-        "eda"
-      ],
-      "url": "https://github.com/LouiShark/powerful-matlab-simulink-skill",
-      "siteUrl": "https://analoghot.cn/items/c99e603de54f.html",
-      "pick": true,
-      "guide": "这套 Simulink 建模规程用来检查电路架构换画法后，行为是否保持一致。模型可用代码、原生模块或论文式框图交付，各版都要按共同的验收要求跑仿真并核对结果。规程给出交付方法，具体电路仍要用自己的激励和判据验收。"
-    },
-    {
-      "id": "102d1aa57461",
-      "day": "2026-12-11",
-      "title": "相干光接收机用双振荡器扩大载波恢复范围",
-      "originalTitle": "An 80-Gb/s Wide-IF-Range QPSK Carrier Phase Recovery Loop Using Dual-VCO Frequency Translation",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Mohamed Osama Selim, Mohamed Saad Aly, Mahmoud A. Khalil, Mohamed Badr Younis, Mostafa G. Ahmed, Ahmed E. Abdelrahman 等",
-      "topics": [
-        "clock"
-      ],
-      "directions": [
-        "clock"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3759135",
-      "siteUrl": "https://analoghot.cn/items/102d1aa57461.html",
-      "pick": true,
-      "guide": "相干光接收机既要跟踪激光相位噪声，也要应对较大的中频偏移。作者用两个压控振荡器做频率搬移，模拟环路的中频校正覆盖 ±2.5 GHz，原型在总速率 80 Gb/s 下验证了静态偏移和调频中频两种情形。摘要未给各偏移点的锁定时间。"
-    },
-    {
-      "id": "f27e00237041",
-      "day": "2026-12-11",
-      "title": "太赫兹收发器从振荡器和封装一起压低链路能耗",
-      "originalTitle": "A 330-GHz 57-mW Transceiver With Self-Coupled Oscillators and Chip-to-Package Interface Achieving 2.8-pJ/bit/cm Wireless Communication",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Zhenghuan Wei, Yizhu Shen, Kaibo Zhang, Fanhuan Yan, Sanming Hu",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "clock"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3759547",
-      "siteUrl": "https://analoghot.cn/items/f27e00237041.html",
-      "pick": true,
-      "guide": "芯片间太赫兹无线链路要把发射、接收和封装辐射的损耗一起考虑。电路用自耦合振荡器复用谐振腔做耦合，并把片上辐射结构与封装波导一起设计。原型在 20 cm、1 Gb/s 的频分双工（收发分用频段）链路上，单位距离每比特能耗为 2.8 pJ/bit/cm。摘要未给该工作点的误码率。"
-    },
-    {
-      "id": "2c2f71b2d0de",
-      "day": "2026-12-10",
-      "title": "让代理搭比较器，器件尺寸由工程师选",
-      "originalTitle": "Agent 搭 StrongARM 比较器：工程师选管尺寸和版图，六个仿真点通过",
-      "section": "ai",
-      "source": "知乎作者实录",
-      "author": "潇洒哥-luka",
-      "topics": [
-        "amp",
-        "layout",
-        "sim",
-        "rf"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda",
-        "rf"
-      ],
-      "url": "https://zhuanlan.zhihu.com/p/2103848046878529509",
-      "siteUrl": "https://analoghot.cn/items/2c2f71b2d0de.html",
-      "pick": true,
-      "guide": "这份实践稿讲的是用代理搭建 StrongARM（时钟式比较器）的原理图和测试台。工程师先选器件尺寸，代理再做建图和仿真配置。仿真达标的判据待补。"
-    },
-    {
-      "id": "84bd669f2e5c",
-      "day": "2026-12-10",
-      "title": "给运放自动调参，过最差工艺角才算通过",
-      "originalTitle": "SABLE 用最差 PVT 角验收运放，11 个模型只有 4 个通过",
-      "section": "ai",
-      "source": "SABLE 作者报告",
-      "author": "Xunqi Li、Chris H. Kim",
-      "topics": [
-        "amp",
-        "sim",
-        "clock",
-        "rf",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "eda",
-        "rf",
-        "clock"
-      ],
-      "url": "https://arxiv.org/abs/2607.03701",
-      "siteUrl": "https://analoghot.cn/items/84bd669f2e5c.html",
-      "pick": true,
-      "guide": "SABLE 在商用电路仿真流程中让模型反复调整运放尺寸。各模型从同一初值出发，须在选定的工艺、电压和温度组合下同时满足增益、带宽与相位裕度（稳定余量）门槛。全差分两级运放题中，11 个模型有 4 个通过。每个模型在这道题上只运行一次。"
-    },
-    {
-      "id": "7539b3217bbb",
-      "day": "2026-12-10",
-      "title": "锁相环够不到频段上限，先查振荡器后仿",
-      "originalTitle": "Moratuwa 团队公开 2.4 GHz 分数 N PLL，单独复核 LC VCO 的后仿调谐范围",
-      "section": "learn",
-      "source": "UNIC-CASS · 作者工程记录",
-      "author": "Manimohan Thiriloganathan 等",
-      "topics": [
-        "clock",
-        "rf",
-        "adc",
-        "power",
-        "sim"
-      ],
-      "directions": [
-        "rf",
-        "clock",
-        "power",
-        "converters",
-        "eda"
-      ],
-      "url": "https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/blob/dd4be9d800bd5c466d709e9b814459eb9a9308cf/README.md#pex_vco",
-      "siteUrl": "https://analoghot.cn/items/7539b3217bbb.html",
-      "pick": true,
-      "guide": "团队设计了可细调频点的锁相环，并单独仿真振荡器，计入版图寄生和片上电感模型。在典型工艺角、供电与调谐电压均为 1.2 V 时，振荡频率从前仿（原理图仿真）的 2.4906 GHz 降到后仿（含版图寄生）的 2.4256 GHz，低于 2.48 GHz 的目标上限。该仓库的整环锁定结果仍来自原理图仿真。"
-    },
-    {
-      "id": "530fda5a168f",
-      "day": "2026-12-10",
-      "title": "异步逐次逼近 ADC 晚一拍，频谱也可能正常",
-      "originalTitle": "异步 SAR ADC 晚一拍，ENOB 也可能正常。张托肯公开分块验证流程",
-      "section": "ai",
-      "source": "GitHub 作者验证指南",
-      "author": "张智帅（张托肯）",
-      "topics": [
-        "adc",
-        "sim",
-        "amp",
-        "device"
-      ],
-      "directions": [
-        "converters",
-        "eda",
-        "analog",
-        "device"
-      ],
-      "url": "https://github.com/Arcadia-1/ams-skills",
-      "siteUrl": "https://analoghot.cn/items/530fda5a168f.html",
-      "pick": true,
-      "guide": "异步逐次逼近模数转换器若总在下一拍才出码，固定延迟仍可能让频谱算出的有效位数看起来正常。指南把整机频谱与子模块时序分开验收，要求一并检查未决位和转换是否赶上采样窗口。分块测试台需接入自己的工艺模型和待测电路。"
-    },
-    {
-      "id": "9e61fd47c65e",
-      "day": "2026-12-10",
-      "title": "运放版图修到规则清零，再换网表重新仿真",
-      "originalTitle": "SiliCAD 修完 65 nm 运放的 13 项 DRC 违规，再跑 12 个后仿测试台",
-      "section": "ai",
-      "source": "SiliCAD · 作者项目演示",
-      "author": "Vaibhav Singh",
-      "topics": [
-        "amp",
-        "layout",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://silicad.github.io/",
-      "siteUrl": "https://analoghot.cn/items/9e61fd47c65e.html",
-      "pick": true,
-      "guide": "SiliCAD 演示了已有运放的版图返修。Calibre 的 DRC（版图规则检查）起初报 13 项违规，局部改形状后重跑清零。作者把带寄生的网表换进 12 个测试台复跑，并报告电气指标仍满足本例规格。结论限于这个运放的仿真演示。"
-    },
-    {
-      "id": "a76a3fb60d81",
-      "day": "2026-12-10",
-      "title": "把仿真结果交回模型，运放调参更容易达标",
-      "originalTitle": "同一道两级 OTA 题，ALIA 接入 ngspice 反馈后从 2/15 到 15/15 通过",
-      "section": "ai",
-      "source": "GitHub 作者实验记录",
-      "author": "Moustafa Nawito",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/m-nawito/ALIA#icm-2026-extension-the-two-stage-ota-task",
-      "siteUrl": "https://analoghot.cn/items/a76a3fb60d81.html",
-      "pick": true,
-      "guide": "ALIA 用大模型给 GF180MCU 工艺的两级运放定尺寸。两组各跑 15 次，模型一次给尺寸时达标 2 次，按 ngspice（电路仿真器）反馈改尺寸时达标 15 次。须同时满足直流增益≥70 dB、增益带宽积（速度指标）≥3 MHz、相位裕度（稳定余量）≥60°、指定电流≤100 µA。结果限于这道固定电路的仿真题。"
-    },
-    {
-      "id": "955afa03aac3",
-      "day": "2026-12-10",
-      "title": "代理改了原理图，先确认波形对应哪一版",
-      "originalTitle": "vibe-analog：自然语言驱动的 ngspice 原理图设计与仿真工作台",
-      "section": "ai",
-      "source": "GitHub · 作者工具链记录",
-      "author": "DeconBear",
-      "topics": [
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/DeconBear/vibe-analog",
-      "siteUrl": "https://analoghot.cn/items/955afa03aac3.html",
-      "pick": true,
-      "guide": "vibe-analog 给代理编辑的电路设了一套复核流程。对同一版原理图，分别用 ngspice 和 Xyce（电路仿真器）跑波形，再用 Xschem（原理图工具）比对导出网表的连接，结果与版次一起保存。规程规定了验收条件，项目仍需各自跑完验证。"
-    },
-    {
-      "id": "1d990e2ee71d",
-      "day": "2026-12-10",
-      "title": "图像传感器在像素内斩波，降低低频噪声",
-      "originalTitle": "An 89 μ V rms Temporal Noise, 15.85 dB Enhanced Dynamic Range CMOS Image Sensor",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Tusha Tanya, Manali Mukkannavar, Mukul Sarkar",
-      "topics": [
-        "sensor"
-      ],
-      "directions": [
-        "sensor"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3761965",
-      "siteUrl": "https://analoghot.cn/items/1d990e2ee71d.html",
-      "pick": true,
-      "guide": "图像传感器的像素读出会受源跟随器低频噪声限制。作者在像素内加开关做斩波（交替翻转信号极性）。原型的低频噪声拐点从常规无斩波读出的 20 kHz 降到 896 Hz，动态范围提高 15.85 dB。摘要未列积分噪声的测试频带。"
     }
   ],
   "items": [
+    {
+      "id": "92593d33898c",
+      "day": "2026-12-29",
+      "title": "SA-LUT：22-nm 190-TOPS/W 自同步全数字 8-bit DNN 加速器，用 LUT 实现免乘法推理",
+      "originalTitle": "SA-LUT: A 22-nm 190-TOPS/W Self-Synchronous All-Digital 8-bit DNN Accelerator for LUT-Based Multiplication-Free Inference",
+      "section": "paper",
+      "source": "IEEE OJ-SSCS",
+      "author": "Hiroto Tagata, Takashi Sato, Hiromitsu Awano",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/ojsscs.2026.3768979",
+      "siteUrl": "https://analoghot.cn/items/92593d33898c.html",
+      "pick": false
+    },
+    {
+      "id": "76625d8b51f9",
+      "day": "2026-12-28",
+      "title": "综述：智能体 AI 在 SoC 设计与验证中的应用",
+      "originalTitle": "Agentic AI in System-on-Chip Design and Verification: A Survey",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Muhammed Kawser Ahmed",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.44367",
+      "siteUrl": "https://analoghot.cn/items/76625d8b51f9.html",
+      "pick": false
+    },
+    {
+      "id": "e61a3c72b2d4",
+      "day": "2026-12-28",
+      "title": "magic 版图工具标记 8.3.722 版本",
+      "originalTitle": "magic 8.3.722",
+      "section": "learn",
+      "source": "magic",
+      "author": "github-actions[bot]",
+      "topics": [],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.722",
+      "siteUrl": "https://analoghot.cn/items/e61a3c72b2d4.html",
+      "pick": false
+    },
+    {
+      "id": "69d92a76920e",
+      "day": "2026-12-27",
+      "title": "一个过不了 LVS 的比较器陷阱",
+      "originalTitle": "A Comparator Gotcha that Doesn't Get Past LVS",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/a-comparator-gotcha-that-doesnt-get.html",
+      "siteUrl": "https://analoghot.cn/items/69d92a76920e.html",
+      "pick": false
+    },
+    {
+      "id": "1b2927e46c82",
+      "day": "2026-12-27",
+      "title": "magic 8.3.721",
+      "section": "learn",
+      "source": "magic",
+      "author": "github-actions[bot]",
+      "topics": [],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.721",
+      "siteUrl": "https://analoghot.cn/items/1b2927e46c82.html",
+      "pick": false
+    },
+    {
+      "id": "590629ce7e30",
+      "day": "2026-12-26",
+      "title": "面向低功耗物联网的多标准数字发射机：三矢量合成PA与包络旋转校准",
+      "originalTitle": "A Multi-Standard Digital Transmitter With Three-Vector Synthesized PA and Envelope Rotation Calibration for Low-Power IoT Applications",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Linhao Ma, Zongle Ma, Qing Li, Hui Zhang, Dong Liang, Kai Li 等",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3765792",
+      "siteUrl": "https://analoghot.cn/items/590629ce7e30.html",
+      "pick": false
+    },
+    {
+      "id": "79a5526de8f2",
+      "day": "2026-12-26",
+      "title": "GF180 翻车：KLayout 中电阻的 L、W 被写反",
+      "originalTitle": "GF180 Oops - Resistors in KLayout - L,W Swapped",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/gf180-oops-resistors-in-klayout-lw.html",
+      "siteUrl": "https://analoghot.cn/items/79a5526de8f2.html",
+      "pick": false
+    },
+    {
+      "id": "375998108111",
+      "day": "2026-12-26",
+      "title": "Latest \"New\"s in Xschem - Enjoy Your Higher Productivity",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/latest-news-in-xschem-enjoy-your-higher.html",
+      "siteUrl": "https://analoghot.cn/items/375998108111.html",
+      "pick": false
+    },
+    {
+      "id": "cce6bafdda56",
+      "day": "2026-12-26",
+      "title": "紧凑型自封装介质微波巴伦及集成差分介质谐振器天线设计",
+      "originalTitle": "Compact Self-Packaged Dielectric-Based Microwave Balun and Its Application in Integrated Differential Dielectric Resonator Antenna Design",
+      "section": "paper",
+      "source": "IEEE TMTT",
+      "author": "Ding-Wen Shen, Jia-Wei Zhu, Hui Tang, Liang-Qi Wu, Wei Yu, Jian-Xin Chen",
+      "topics": [],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/tmtt.2026.3763161",
+      "siteUrl": "https://analoghot.cn/items/cce6bafdda56.html",
+      "pick": false
+    },
+    {
+      "id": "a3d632b4cb7b",
+      "day": "2026-12-25",
+      "title": "scitex-eda 在 SKY130 完成四种模拟电路需求到版图检查",
+      "section": "ai",
+      "source": "GitHub PR",
+      "author": "ywatanabe1989",
+      "topics": [
+        "layout",
+        "eda",
+        "power",
+        "clock",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "analog",
+        "eda",
+        "device",
+        "clock",
+        "power"
+      ],
+      "url": "https://github.com/scitex-ai/scitex-eda/pull/1",
+      "siteUrl": "https://analoghot.cn/items/a3d632b4cb7b.html",
+      "pick": true
+    },
+    {
+      "id": "0044dedb61a4",
+      "day": "2026-12-25",
+      "title": "Undine 用反相器和触发器交叉验证连线，刻意断开 Metal1 后两种 LVS 都检出故障",
+      "section": "ai",
+      "source": "GitHub · 作者标准单元测试记录",
+      "author": "eleva4890",
+      "topics": [
+        "layout",
+        "sim",
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/pull/94",
+      "siteUrl": "https://analoghot.cn/items/0044dedb61a4.html",
+      "pick": true
+    },
+    {
+      "id": "c2a4d38c895f",
+      "day": "2026-12-25",
+      "title": "SKY130A 上的 5 Gb/s SerDes，如何核查发射机、高速 I/O 和供电网络？",
+      "section": "ai",
+      "source": "GitHub · 作者工程仓库与物理验证记录",
+      "author": "whitedeerpro-arch",
+      "topics": [
+        "wireline",
+        "layout"
+      ],
+      "directions": [
+        "wireline",
+        "device"
+      ],
+      "url": "https://github.com/whitedeerpro-arch/serdes_sky130",
+      "siteUrl": "https://analoghot.cn/items/c2a4d38c895f.html",
+      "pick": true
+    },
+    {
+      "id": "576132b10e38",
+      "day": "2026-12-25",
+      "title": "A Series-Resonance Harmonic-Extraction Low-Flicker-Noise VCO With a Mode-Resolved Differential- and Common-Mode Perspective",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Huanyu Ge, Haikun Jia, Wei Deng, Baoyong Chi",
+      "topics": [
+        "clock"
+      ],
+      "directions": [
+        "clock"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3765532",
+      "siteUrl": "https://analoghot.cn/items/576132b10e38.html",
+      "pick": false
+    },
+    {
+      "id": "c7c97a4fe706",
+      "day": "2026-12-25",
+      "title": "A 20–24-V-Input Bootstrap-Capacitor-Free All-NMOS Hybrid DC–DC Converter With Embedded Active Cell Balancing for Dual-Cell Battery Charger",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Seongil Yeo, Kunhee Cho",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3764736",
+      "siteUrl": "https://analoghot.cn/items/c7c97a4fe706.html",
+      "pick": false
+    },
+    {
+      "id": "aace2910d9c7",
+      "day": "2026-12-25",
+      "title": "A 25.3% Area-Efficient 1CPP Mask ROM With Robust Power Mesh on 2-nm Nanosheet Logic CMOS",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Ryota Watanabe, Kazumasa Uno, Hidemitsu Kojima, Ayumu Yamada, Hiromasa Otsubo, Ted Chu 等",
+      "topics": [
+        "device"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3764559",
+      "siteUrl": "https://analoghot.cn/items/aace2910d9c7.html",
+      "pick": false
+    },
+    {
+      "id": "d1cb843041f6",
+      "day": "2026-12-25",
+      "title": "In Honor of Greg Wilson - Build with a Single Command - Getting Your Std-Cell Layout's Delay with the PDK Version",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "layout",
+        "device"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/in-honor-of-greg-wilson-build-with.html",
+      "siteUrl": "https://analoghot.cn/items/d1cb843041f6.html",
+      "pick": false
+    },
+    {
+      "id": "29c46f258c8a",
+      "day": "2026-12-25",
+      "title": "Machine learning for analog IC design: a label-free neural operator trained on electrostatic energy",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Chengcheng Qian",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "device",
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.41230",
+      "siteUrl": "https://analoghot.cn/items/29c46f258c8a.html",
+      "pick": false
+    },
+    {
+      "id": "899511fa8af0",
+      "day": "2026-12-25",
+      "title": "DPAM-SHA3: A 17%/27% Area-/Energy-Overhead Glitch-Transition Secure SHA-3 Engine Fusing Dual-Rail Precharge Logic and Asymmetric Masking",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Cankun Zhao, Hanyue Shui, Bohan Yang, Wenping Zhu, Yuluan Cao, Zhang Hou 等",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3762950",
+      "siteUrl": "https://analoghot.cn/items/899511fa8af0.html",
+      "pick": false
+    },
+    {
+      "id": "4ec83efe5f72",
+      "day": "2026-12-25",
+      "title": "Is a 10x Speedup in Regression Testing Possible? (Hint: Yes)",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/is-10x-speedup-in-regression-testing.html",
+      "siteUrl": "https://analoghot.cn/items/4ec83efe5f72.html",
+      "pick": false
+    },
+    {
+      "id": "9b2224068056",
+      "day": "2026-12-25",
+      "title": "Do Designers Really Prefer GF180 over Sky130?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/do-designers-really-prefer-gf180-over.html",
+      "siteUrl": "https://analoghot.cn/items/9b2224068056.html",
+      "pick": false
+    },
+    {
+      "id": "41fe26a99a05",
+      "day": "2026-12-24",
+      "title": "LLM 编码代理在 Cadence Virtuoso 完成 SKY130 全定制 SRAM 设计",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "krishmehtagit",
+      "topics": [
+        "eda",
+        "layout",
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/krishmehtagit/llm-agent-sram-sky130",
+      "siteUrl": "https://analoghot.cn/items/41fe26a99a05.html",
+      "pick": true
+    },
+    {
+      "id": "3af052c44fae",
+      "day": "2026-12-24",
+      "title": "用 Astra 和 Claude Code 复现 65 nm 噪声整形 SAR ADC，打开瞬态噪声后只比目标多 0.01 位",
+      "section": "ai",
+      "source": "GitHub · 作者工程记录与仿真结果",
+      "author": "why250",
+      "topics": [
+        "adc",
+        "layout"
+      ],
+      "directions": [
+        "converters",
+        "device"
+      ],
+      "url": "https://github.com/why250/JSSC2021-AI-Driven-NS-SAR-ADC-Reproduction",
+      "siteUrl": "https://analoghot.cn/items/3af052c44fae.html",
+      "pick": true
+    },
+    {
+      "id": "326b1d5c6aad",
+      "day": "2026-12-24",
+      "title": "Magic 扩展 KLayout 参数化单元导入与提取，Claude 排查参数丢失误报",
+      "section": "ai",
+      "source": "Magic · 版本变更日志",
+      "author": "RTimothyEdwards",
+      "topics": [
+        "eda",
+        "device"
+      ],
+      "directions": [
+        "eda",
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.720",
+      "siteUrl": "https://analoghot.cn/items/326b1d5c6aad.html",
+      "pick": true
+    },
+    {
+      "id": "b098a321d371",
+      "day": "2026-12-24",
+      "title": "A Two-Channel 800 Gb/s O-Band Coherent Lite Transceiver in 5-nm FinFET With \u003c300-ns Latency Over Unamplified 2–40-km Single Mode Fiber",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Marco Sosio, Claudio Nani, Enrico Monaco, Nicola Ghittori, Domenico Albano, Alessio Di Pasquo 等",
+      "topics": [
+        "rf",
+        "device"
+      ],
+      "directions": [
+        "rf",
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3746615",
+      "siteUrl": "https://analoghot.cn/items/b098a321d371.html",
+      "pick": false
+    },
+    {
+      "id": "da2225716dc2",
+      "day": "2026-12-24",
+      "title": "IIC-OSIC-MCP · MCP server + agent skills that let AI assistants run full analog, digital and mixed-signal IC design in IIC-OSIC-TOOLS: open-source EDA (ngspice, magic, KLayout, LibreLane / OpenROAD) with open PDKs (sky130, gf180mcu, IHP SG13G2).",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "sim",
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "analog",
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/AuroralDiffraction/IIC-OSIC-MCP",
+      "siteUrl": "https://analoghot.cn/items/da2225716dc2.html",
+      "pick": false
+    },
+    {
+      "id": "454fe0997e9c",
+      "day": "2026-12-24",
+      "title": "共质心约束能否排得下？Clay 在画图前识别两组冲突",
+      "section": "ai",
+      "source": "GitHub · 作者复现实验记录",
+      "author": "luzhoushu",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/bzr2915/clay/pull/10",
+      "siteUrl": "https://analoghot.cn/items/454fe0997e9c.html",
+      "pick": true
+    },
+    {
+      "id": "7c584cb8c432",
+      "day": "2026-12-24",
+      "title": "A 60-Gb/s Burst-Mode CDR With Cross-Injection Locking and Flash Phase Detector Achieving 0.13-ns Reconfiguration Time",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Shangjie Wei, Renjie Tang, Huanfa Sun, Yi Xiong, Jinwei Zhao, Yucong Li 等",
+      "topics": [
+        "wireline"
+      ],
+      "directions": [
+        "wireline"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3763852",
+      "siteUrl": "https://analoghot.cn/items/7c584cb8c432.html",
+      "pick": false
+    },
+    {
+      "id": "b94d77b22b7e",
+      "day": "2026-12-24",
+      "title": "circuitRF-IHP-SG13G2-PDK · IHP SG13G2 (130 nm SiGe BiCMOS) device kit for circuitRF: HBT, resistor and MIM cells built from the PDK's own models, validated against ngspice and Xyce, with an EM stackup and examples. Developed with AI assistance (Claude Code).",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "sim",
+        "device"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/aissus/circuitRF-IHP-SG13G2-PDK",
+      "siteUrl": "https://analoghot.cn/items/b94d77b22b7e.html",
+      "pick": false
+    },
+    {
+      "id": "5fc3da3abe4b",
+      "day": "2026-12-24",
+      "title": "OpenPDK: Sharing Analog and Digital Circuit Designs in Commercial EDA Flows with an Open-Source PDK Development Kit",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Zuochang Ye",
+      "topics": [
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device",
+        "analog"
+      ],
+      "url": "https://arxiv.org/abs/2612.38515",
+      "siteUrl": "https://analoghot.cn/items/5fc3da3abe4b.html",
+      "pick": false
+    },
+    {
+      "id": "a9bbe14603cf",
+      "day": "2026-12-24",
+      "title": "AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Mohsen Ahmadzadeh, Jiaqi Wang, Georges Gielen",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.38761",
+      "siteUrl": "https://analoghot.cn/items/a9bbe14603cf.html",
+      "pick": false
+    },
+    {
+      "id": "a6fb763ad2ce",
+      "day": "2026-12-24",
+      "title": "A Single 25-GS/s Track-and-Hold With Core-Device-Only Level-Shifting Concept Achieving 65-GHz Bandwidth in 22-nm FDSOI",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Marcel Runge, Daniel S. Lobitz, Ols Hidri, Ingo Dettmann, Thorsten Siera, Friedel Gerfers",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3764393",
+      "siteUrl": "https://analoghot.cn/items/a6fb763ad2ce.html",
+      "pick": false
+    },
+    {
+      "id": "a9478c0ddfb6",
+      "day": "2026-12-24",
+      "title": "When You Want Your Own Keyboard Shortcuts in Xschem",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/when-you-want-your-own-keyboard.html",
+      "siteUrl": "https://analoghot.cn/items/a9478c0ddfb6.html",
+      "pick": false
+    },
+    {
+      "id": "2e056be2e9d1",
+      "day": "2026-12-24",
+      "title": "physproof-system · M-Gemini · Zero-Mathlib Lean 4.37 diamond + 12 bare-metal Rust crates (metal/): RV64IMW+Sv39 ISA/OS, pure-CIC0 Cmos0 + SKY130A SoC (17/17 HW mutants, 6 PR-0b VCG checks).",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "device"
+      ],
+      "url": "https://github.com/mischa-thisness/physproof-system",
+      "siteUrl": "https://analoghot.cn/items/2e056be2e9d1.html",
+      "pick": false
+    },
+    {
+      "id": "60464da8262c",
+      "day": "2026-12-24",
+      "title": "ltspice-llm · Run LTspice from your LLM: parse .meas, operating point, errors, and compress waveforms into concise JSON summaries.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://github.com/alex11rom/ltspice-llm",
+      "siteUrl": "https://analoghot.cn/items/60464da8262c.html",
+      "pick": false
+    },
+    {
+      "id": "b51506f9a585",
+      "day": "2026-12-23",
+      "title": "让 Claude 写版图脚本还是开发版图工具？一次性单元和可维护单元库的取舍",
+      "section": "ai",
+      "source": "Xschem and OS EDA · 工程师方法评论",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "layout",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/a-tale-of-two-ai-assisted-layout.html",
+      "siteUrl": "https://analoghot.cn/items/b51506f9a585.html",
+      "pick": true
+    },
+    {
+      "id": "1c678e51c286",
+      "day": "2026-12-23",
+      "title": "2 MHz 杂散降了 9 dB，为什么分数 N PLL 的最大杂散反而恶化 17.6 dB？",
+      "section": "ai",
+      "source": "GitHub · 闭环联合仿真记录和作者勘误",
+      "author": "Manimohan Thiriloganathan 等",
+      "topics": [
+        "clock",
+        "sim"
+      ],
+      "directions": [
+        "clock",
+        "eda"
+      ],
+      "url": "https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/commit/7664c23b7b55bde4a42eacdd4308bf4cb4b42378",
+      "siteUrl": "https://analoghot.cn/items/1c678e51c286.html",
+      "pick": true
+    },
     {
       "id": "f61b95c89852",
       "day": "2026-12-23",
@@ -851,6 +1136,97 @@
       "pick": false
     },
     {
+      "id": "b80eee006f03",
+      "day": "2026-12-23",
+      "title": "PCB-Agent-Teams · AI agents that design KiCad circuit boards: part selection, wired schematics, PCB layout and routing, SPICE/DRC/EMC review, Gerbers. Built on KiCad, ngspice, circuit-synth and kicad-happy. For Claude Code, Pi and Codex.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/Zane456/PCB-Agent-Teams",
+      "siteUrl": "https://analoghot.cn/items/b80eee006f03.html",
+      "pick": false
+    },
+    {
+      "id": "e6c869fde2a2",
+      "day": "2026-12-23",
+      "title": "cktir · Open-source, AI-native Circuit Intermediate Representation (IR), simulation/signoff kernel, and pluggable EDA compiler",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/why250/cktir",
+      "siteUrl": "https://analoghot.cn/items/e6c869fde2a2.html",
+      "pick": false
+    },
+    {
+      "id": "d0be898d52c6",
+      "day": "2026-12-23",
+      "title": "BeyondDRC · Benchmarking LLM agents against human experts in analog IC layout across 30 SKY130 circuits and five physical stress tests.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/LiixTT/BeyondDRC",
+      "siteUrl": "https://analoghot.cn/items/d0be898d52c6.html",
+      "pick": false
+    },
+    {
+      "id": "e13560160a92",
+      "day": "2026-12-23",
+      "title": "AnalogLayoutWorld · Official Implementation of AnalogLayoutWorld: An Open Benchmark for Agentic Analog Layout Design",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "layout"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://github.com/Nova-Silicon/AnalogLayoutWorld",
+      "siteUrl": "https://analoghot.cn/items/e13560160a92.html",
+      "pick": false
+    },
+    {
+      "id": "bf752967abd0",
+      "day": "2026-12-23",
+      "title": "aina · aina (AI4aNAlog): Autonomous Transistor Sizing with Real-World SPICE \u0026 Layout Parasitic Feedback",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "layout",
+        "sim"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/0xGu4rdI4N/aina",
+      "siteUrl": "https://analoghot.cn/items/bf752967abd0.html",
+      "pick": false
+    },
+    {
       "id": "1d4570042fee",
       "day": "2026-12-23",
       "title": "Theoretical Eye-Height Limits for FFE With DFE Assistance",
@@ -866,6 +1242,92 @@
       "url": "https://doi.org/10.1109/tcsi.2026.3763837",
       "siteUrl": "https://analoghot.cn/items/1d4570042fee.html",
       "pick": false
+    },
+    {
+      "id": "a8724699f853",
+      "day": "2026-12-23",
+      "title": "Vspice · A modern, open-source, cross-platform, Verilog-A, and SPICE simulator frontend, featuring simple GUI, powerful CLI, and MCP server.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/MohamoudAli12/Vspice",
+      "siteUrl": "https://analoghot.cn/items/a8724699f853.html",
+      "pick": false
+    },
+    {
+      "id": "d9c06577a8ad",
+      "day": "2026-12-23",
+      "title": "Nine sky130 Standard-cell Symbols for Xschem have a Wrong line: How to fix your copy",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/nine-sky130-standard-cell-symbols-for.html",
+      "siteUrl": "https://analoghot.cn/items/d9c06577a8ad.html",
+      "pick": false
+    },
+    {
+      "id": "a75604938786",
+      "day": "2026-12-23",
+      "title": "A Novel Low-Complexity ISAC Beamforming for Multiuser Massive MIMO",
+      "section": "paper",
+      "source": "arXiv eess.SP",
+      "author": "Pavan Kumar Gadamsetty, Le-Nam Tran",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://arxiv.org/abs/2612.37367",
+      "siteUrl": "https://analoghot.cn/items/a75604938786.html",
+      "pick": false
+    },
+    {
+      "id": "3764bf2b14b2",
+      "day": "2026-12-23",
+      "title": "magic 8.3.719",
+      "section": "learn",
+      "source": "magic",
+      "author": "github-actions[bot]",
+      "topics": [],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.719",
+      "siteUrl": "https://analoghot.cn/items/3764bf2b14b2.html",
+      "pick": false
+    },
+    {
+      "id": "2146a86a7465",
+      "day": "2026-12-22",
+      "title": "SKY130 比较器前端的 DRC 违规从 1527 降到零，仍留下六条提取警告",
+      "section": "ai",
+      "source": "GitHub · 作者局部版图回归报告",
+      "author": "luzhoushu",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/bzr2915/clay/pull/9",
+      "siteUrl": "https://analoghot.cn/items/2146a86a7465.html",
+      "pick": true
     },
     {
       "id": "597a4a73fbc9",
@@ -903,6 +1365,47 @@
       ],
       "url": "https://github.com/Arcadia-1/virtuoso-bridge-lite/releases/tag/v1.1.3",
       "siteUrl": "https://analoghot.cn/items/973d47b138d6.html",
+      "pick": true
+    },
+    {
+      "id": "595751ac36f8",
+      "day": "2026-12-22",
+      "title": "保护环连线故意缩短，两个高压反相器都过了 DRC，LVS 却报开路",
+      "section": "ai",
+      "source": "GitHub · Undine 回归测试与作者报告",
+      "author": "eleva4890",
+      "topics": [
+        "layout",
+        "sim",
+        "device",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/kadomoto-lab/undine-eda/commit/95f87799f092f8114e13e93f9790f09b12c8498b",
+      "siteUrl": "https://analoghot.cn/items/595751ac36f8.html",
+      "pick": true
+    },
+    {
+      "id": "027b0b9e50db",
+      "day": "2026-12-22",
+      "title": "CoLayout 流程：工程师划区定接口，版图 Agent 经本地 API 连线",
+      "section": "ai",
+      "source": "GitHub · 作者文档更新和使用说明",
+      "author": "zyc649",
+      "topics": [
+        "layout",
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/zyc649/CoLayout/commit/d391501438b7ad5a5af9278c10bf7cc1e8f74b44",
+      "siteUrl": "https://analoghot.cn/items/027b0b9e50db.html",
       "pick": true
     },
     {
@@ -1216,21 +1719,41 @@
       "pick": true
     },
     {
-      "id": "00a26ccc3792",
+      "id": "240751eedcf1",
       "day": "2026-12-21",
-      "title": "xschem-agent-kit: Schematics Drawn by Claude that a Designer will Read, Each Checked against its Netlist",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
+      "title": "Smart-PhSoC: An Open-Source Agentic Framework for Photonic Integrated Circuit Automation",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Marcelo E. V. Segatto",
       "topics": [
+        "layout"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://arxiv.org/abs/2612.33833",
+      "siteUrl": "https://analoghot.cn/items/240751eedcf1.html",
+      "pick": false
+    },
+    {
+      "id": "00a26ccc3792",
+      "day": "2026-12-20",
+      "title": "Claude Code 画 SKY130A 两级 Miller OTA，用 xsch verify 回读查接线标注",
+      "section": "ai",
+      "source": "Xschem and OS EDA · 作者工程日志及开源示例",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "amp",
         "eda"
       ],
       "directions": [
+        "analog",
+        "device",
         "eda"
       ],
       "url": "https://xschem.blogspot.com/2026/12/xschem-agent-kit-schematics-drawn-by.html",
       "siteUrl": "https://analoghot.cn/items/00a26ccc3792.html",
-      "pick": false
+      "pick": true
     },
     {
       "id": "ac7623c69976",
@@ -1268,6 +1791,21 @@
       ],
       "url": "https://xschem.blogspot.com/2026/12/klayout-free-altletter-for-your-own.html",
       "siteUrl": "https://analoghot.cn/items/5846d52ccd50.html",
+      "pick": false
+    },
+    {
+      "id": "91a47deb4f05",
+      "day": "2026-12-20",
+      "title": "magic 8.3.717",
+      "section": "learn",
+      "source": "magic",
+      "author": "github-actions[bot]",
+      "topics": [],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.717",
+      "siteUrl": "https://analoghot.cn/items/91a47deb4f05.html",
       "pick": false
     },
     {
@@ -1444,6 +1982,36 @@
       "directions": [],
       "url": "https://doi.org/10.1109/jssc.2026.3760682",
       "siteUrl": "https://analoghot.cn/items/a9e3ca765056.html",
+      "pick": false
+    },
+    {
+      "id": "91248cc36db2",
+      "day": "2026-12-18",
+      "title": "gdsfactory v10.0.0rc3",
+      "section": "learn",
+      "source": "gdsfactory",
+      "author": "github-actions[bot]",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/gdsfactory/gdsfactory/releases/tag/v10.0.0rc3",
+      "siteUrl": "https://analoghot.cn/items/91248cc36db2.html",
+      "pick": false
+    },
+    {
+      "id": "34456d658bbe",
+      "day": "2026-12-18",
+      "title": "DAxSyn: Dependable Approximate Circuit Synthesis by Circuits and Input Co-Evolution",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Sizhe Zhang",
+      "topics": [],
+      "directions": [],
+      "url": "https://arxiv.org/abs/2612.29771",
+      "siteUrl": "https://analoghot.cn/items/34456d658bbe.html",
       "pick": false
     },
     {
@@ -1683,6 +2251,101 @@
       "pick": false
     },
     {
+      "id": "fe6a5137ef74",
+      "day": "2026-12-16",
+      "title": "gdsfactory v10.0.0rc2",
+      "section": "learn",
+      "source": "gdsfactory",
+      "author": "github-actions[bot]",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/gdsfactory/gdsfactory/releases/tag/v10.0.0rc2",
+      "siteUrl": "https://analoghot.cn/items/fe6a5137ef74.html",
+      "pick": false
+    },
+    {
+      "id": "ed13f1be27de",
+      "day": "2026-12-15",
+      "title": "IIC-OSIC-TOOLS 2026.12",
+      "section": "learn",
+      "source": "IIC-OSIC-TOOLS",
+      "author": "hpretl",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/releases/tag/2026.12",
+      "siteUrl": "https://analoghot.cn/items/ed13f1be27de.html",
+      "pick": false
+    },
+    {
+      "id": "141a2aba350f",
+      "day": "2026-12-15",
+      "title": "Caught, by Luck - Heap Out-of-Bounds Write Vulnerability. Thank You Claude",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/caught-by-luck-heap-out-of-bounds-write.html",
+      "siteUrl": "https://analoghot.cn/items/141a2aba350f.html",
+      "pick": false
+    },
+    {
+      "id": "f52e3f8d1793",
+      "day": "2026-12-15",
+      "title": "Why VACASK Kills NGspice",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/why-vacask-kills-ngspice.html",
+      "siteUrl": "https://analoghot.cn/items/f52e3f8d1793.html",
+      "pick": false
+    },
+    {
+      "id": "c7b1db0813bd",
+      "day": "2026-12-15",
+      "title": "Uncertainty-Aware Reward Modeling for Partial Label Disambiguation",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Jinfu Fan",
+      "topics": [
+        "clock"
+      ],
+      "directions": [
+        "clock"
+      ],
+      "url": "https://arxiv.org/abs/2612.23790",
+      "siteUrl": "https://analoghot.cn/items/c7b1db0813bd.html",
+      "pick": false
+    },
+    {
+      "id": "abe6038fefc7",
+      "day": "2026-12-15",
+      "title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Junbin Long, Saitao Zhang, Zhong Sun",
+      "topics": [],
+      "directions": [],
+      "url": "https://arxiv.org/abs/2612.22502",
+      "siteUrl": "https://analoghot.cn/items/abe6038fefc7.html",
+      "pick": false
+    },
+    {
       "id": "c3295f8e283f",
       "day": "2026-12-15",
       "title": "gpt-6-astra 设计 T28 五管 OTA 的两条流程用时对照",
@@ -1723,27 +2386,6 @@
       ],
       "url": "https://github.com/2AMLogic/gf180-bandgap/blob/83c660c2e3d97e350ad2ca56d80027425f3ed950/sim/postlayout-delta.md",
       "siteUrl": "https://analoghot.cn/items/b1b45eca032f.html",
-      "pick": true
-    },
-    {
-      "id": "12fd75f90933",
-      "day": "2026-12-15",
-      "title": "大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份",
-      "section": "ai",
-      "source": "AMS-LayoutBench · 作者预印本",
-      "author": "Tianrun Gou 等",
-      "topics": [
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "device",
-        "eda",
-        "analog",
-        "test"
-      ],
-      "url": "https://arxiv.org/abs/2612.24915",
-      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
       "pick": true
     },
     {
@@ -1790,40 +2432,25 @@
       "pick": true
     },
     {
-      "id": "0c775debe8dc",
+      "id": "12fd75f90933",
       "day": "2026-12-15",
-      "title": "A 93-dB SNDR, 10-kHz BW, 15.2- μ W Noise-Shaping SAR ADC With a Source-Input Gate-Controlled Complementary Parametric Amplifier",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Lei Qian, Liang Qi, Yongfu Li, Yan Liu",
+      "title": "大模型生成 SKY130 模拟版图：过标称仿真 77 份，失配后剩 39 份",
+      "section": "ai",
+      "source": "AMS-LayoutBench · 作者预印本",
+      "author": "Tianrun Gou 等",
       "topics": [
-        "adc",
-        "amp"
+        "layout",
+        "sim"
       ],
       "directions": [
-        "converters",
-        "analog"
+        "device",
+        "eda",
+        "analog",
+        "test"
       ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3760138",
-      "siteUrl": "https://analoghot.cn/items/0c775debe8dc.html",
-      "pick": false
-    },
-    {
-      "id": "0db1cc3f9de4",
-      "day": "2026-12-15",
-      "title": "An 802.15.4ab Narrowband Assistance RX Resilient to –31dBm Blocker at 3.2dB NF with High Dynamic Range TIA and Clip Detector",
-      "section": "paper",
-      "source": "IEEE OJ-SSCS",
-      "author": "Anoop Narayan Bhat, Aasish Boora, Kaijie Ding, Johan van den Heuvel, Murat Eskiyerli, Erwin Allebes 等",
-      "topics": [
-        "amp"
-      ],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/ojsscs.2026.3763309",
-      "siteUrl": "https://analoghot.cn/items/0db1cc3f9de4.html",
-      "pick": false
+      "url": "https://arxiv.org/abs/2612.24915",
+      "siteUrl": "https://analoghot.cn/items/12fd75f90933.html",
+      "pick": true
     },
     {
       "id": "2e5cde3af2e9",
@@ -1860,6 +2487,21 @@
       "pick": false
     },
     {
+      "id": "465878d82459",
+      "day": "2026-12-15",
+      "title": "A Series/Parallel-Resonance Dual-Mode CMOS Oscillator Enabling PN–Power Scaling",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Shiwei Zhang, Wei Deng, Haikun Jia, Baoyong Chi",
+      "topics": [],
+      "directions": [
+        "clock"
+      ],
+      "url": "https://doi.org/10.1109/lssc.2026.3763524",
+      "siteUrl": "https://analoghot.cn/items/465878d82459.html",
+      "pick": false
+    },
+    {
       "id": "11c1028aa5e8",
       "day": "2026-12-15",
       "title": "A 1–3.8-GHz Fast-Calibrating Octa Clock Generator Using Voltage-Domain Phase-Error Detection and Binary-Search Algorithm for Clock Distribution in HBM Interfaces",
@@ -1877,48 +2519,39 @@
       "pick": false
     },
     {
-      "id": "abe6038fefc7",
+      "id": "0c775debe8dc",
       "day": "2026-12-15",
-      "title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+      "title": "A 93-dB SNDR, 10-kHz BW, 15.2- μ W Noise-Shaping SAR ADC With a Source-Input Gate-Controlled Complementary Parametric Amplifier",
       "section": "paper",
-      "source": "arXiv cs.AR",
-      "author": "Junbin Long, Saitao Zhang, Zhong Sun",
-      "topics": [],
-      "directions": [],
-      "url": "https://arxiv.org/abs/2612.22502",
-      "siteUrl": "https://analoghot.cn/items/abe6038fefc7.html",
-      "pick": false
-    },
-    {
-      "id": "f52e3f8d1793",
-      "day": "2026-12-15",
-      "title": "Why VACASK Kills NGspice",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
+      "source": "IEEE TCAS-I",
+      "author": "Lei Qian, Liang Qi, Yongfu Li, Yan Liu",
       "topics": [
-        "sim"
+        "adc",
+        "amp"
       ],
       "directions": [
-        "eda"
+        "converters",
+        "analog"
       ],
-      "url": "https://xschem.blogspot.com/2026/12/why-vacask-kills-ngspice.html",
-      "siteUrl": "https://analoghot.cn/items/f52e3f8d1793.html",
+      "url": "https://doi.org/10.1109/tcsi.2026.3760138",
+      "siteUrl": "https://analoghot.cn/items/0c775debe8dc.html",
       "pick": false
     },
     {
-      "id": "465878d82459",
+      "id": "0db1cc3f9de4",
       "day": "2026-12-15",
-      "title": "A Series/Parallel-Resonance Dual-Mode CMOS Oscillator Enabling PN–Power Scaling",
+      "title": "An 802.15.4ab Narrowband Assistance RX Resilient to –31dBm Blocker at 3.2dB NF with High Dynamic Range TIA and Clip Detector",
       "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Shiwei Zhang, Wei Deng, Haikun Jia, Baoyong Chi",
-      "topics": [],
-      "directions": [
-        "clock"
+      "source": "IEEE OJ-SSCS",
+      "author": "Anoop Narayan Bhat, Aasish Boora, Kaijie Ding, Johan van den Heuvel, Murat Eskiyerli, Erwin Allebes 等",
+      "topics": [
+        "amp"
       ],
-      "url": "https://doi.org/10.1109/lssc.2026.3763524",
-      "siteUrl": "https://analoghot.cn/items/465878d82459.html",
+      "directions": [
+        "analog"
+      ],
+      "url": "https://doi.org/10.1109/ojsscs.2026.3763309",
+      "siteUrl": "https://analoghot.cn/items/0db1cc3f9de4.html",
       "pick": false
     },
     {
@@ -1937,55 +2570,6 @@
       "url": "https://xschem.blogspot.com/2026/12/ngspice-version-55-all-you-ever-wanted.html",
       "siteUrl": "https://analoghot.cn/items/5197a11eb3c0.html",
       "pick": false
-    },
-    {
-      "id": "141a2aba350f",
-      "day": "2026-12-15",
-      "title": "Caught, by Luck - Heap Out-of-Bounds Write Vulnerability. Thank You Claude",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [],
-      "directions": [],
-      "url": "https://xschem.blogspot.com/2026/12/caught-by-luck-heap-out-of-bounds-write.html",
-      "siteUrl": "https://analoghot.cn/items/141a2aba350f.html",
-      "pick": false
-    },
-    {
-      "id": "b2f8fdf6cdbd",
-      "day": "2026-12-14",
-      "title": "AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍",
-      "section": "ai",
-      "source": "Microelectronics · 作者实验与 v1.1 工程记录",
-      "author": "Kelvin Tamakloe 等（爱荷华州立大学）",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda"
-      ],
-      "url": "https://www.mdpi.com/3042-5344/2/4/18",
-      "siteUrl": "https://analoghot.cn/items/b2f8fdf6cdbd.html",
-      "pick": true
-    },
-    {
-      "id": "c0045b952462",
-      "day": "2026-12-14",
-      "title": "Spectre 批量优化目标字段写错，5120 点全记 −10000",
-      "section": "ai",
-      "source": "Aspice · fasteval 作者复盘",
-      "author": "Jonathan Liu",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb",
-      "siteUrl": "https://analoghot.cn/items/c0045b952462.html",
-      "pick": true
     },
     {
       "id": "b7b3b9bcd134",
@@ -2011,6 +2595,79 @@
       "pick": false
     },
     {
+      "id": "c0045b952462",
+      "day": "2026-12-14",
+      "title": "Spectre 批量优化目标字段写错，5120 点全记 −10000",
+      "section": "ai",
+      "source": "Aspice · fasteval 作者复盘",
+      "author": "Jonathan Liu",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/JonathanLiu1401/Aspice/commit/cb83abfd7a459eefff6b7314a9e9248ff3f5f6eb",
+      "siteUrl": "https://analoghot.cn/items/c0045b952462.html",
+      "pick": true
+    },
+    {
+      "id": "b2f8fdf6cdbd",
+      "day": "2026-12-14",
+      "title": "AI 智能体复现六款放大器：指标难全达标，功耗最高达原文 33 倍",
+      "section": "ai",
+      "source": "Microelectronics · 作者实验与 v1.1 工程记录",
+      "author": "Kelvin Tamakloe 等（爱荷华州立大学）",
+      "topics": [
+        "amp",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda"
+      ],
+      "url": "https://www.mdpi.com/3042-5344/2/4/18",
+      "siteUrl": "https://analoghot.cn/items/b2f8fdf6cdbd.html",
+      "pick": true
+    },
+    {
+      "id": "8e54145bd96b",
+      "day": "2026-12-14",
+      "title": "SKY130 比较器摆放阶段 DRC 清零，为什么布线后仍不能做完整 LVS？",
+      "section": "ai",
+      "source": "GitHub · 作者版图排错和验证报告",
+      "author": "Jiangyc08",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/bzr2915/clay/pull/6",
+      "siteUrl": "https://analoghot.cn/items/8e54145bd96b.html",
+      "pick": false
+    },
+    {
+      "id": "32cddf4d129f",
+      "day": "2026-12-13",
+      "title": "An AI-Generated SerDes in Sky130 - Claude Trumps DeepSeek, Again",
+      "section": "ai",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "wireline"
+      ],
+      "directions": [
+        "wireline",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/an-ai-generated-serdes-in-sky130-claude.html",
+      "siteUrl": "https://analoghot.cn/items/32cddf4d129f.html",
+      "pick": false
+    },
+    {
       "id": "ad238275c82c",
       "day": "2026-12-13",
       "title": "ΔΣ ADC 在 125°C 出现三次谐波，作者追到第一级积分器建立不足",
@@ -2033,21 +2690,17 @@
       "pick": true
     },
     {
-      "id": "32cddf4d129f",
-      "day": "2026-12-13",
-      "title": "An AI-Generated SerDes in Sky130 - Claude Trumps DeepSeek, Again",
-      "section": "ai",
+      "id": "badd54f858e2",
+      "day": "2026-12-12",
+      "title": "开关节点出现振铃，先改仿真步长复查",
+      "originalTitle": "The Making of BetterSPICE - A New Age of Circuit Hacking Enabled",
+      "section": "learn",
       "source": "Ananth Chellappa",
       "author": "",
-      "topics": [
-        "wireline"
-      ],
-      "directions": [
-        "wireline",
-        "device"
-      ],
-      "url": "https://xschem.blogspot.com/2026/12/an-ai-generated-serdes-in-sky130-claude.html",
-      "siteUrl": "https://analoghot.cn/items/32cddf4d129f.html",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/the-making-of-betterspice-new-age-of.html",
+      "siteUrl": "https://analoghot.cn/items/badd54f858e2.html",
       "pick": false
     },
     {
@@ -2072,26 +2725,22 @@
       "pick": true
     },
     {
-      "id": "7a34b004b715",
+      "id": "3c25a0c65be6",
       "day": "2026-12-12",
-      "title": "ChatGPT 画 Tiny555 版图：313 处 DRC 违规后修到过 LVS",
-      "section": "ai",
-      "source": "作者博客 · 日本开源半导体 Advent Calendar 2026",
-      "author": "keropiyo3（Yamada3）",
+      "title": "Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design",
+      "section": "paper",
+      "source": "arXiv 主题检索",
+      "author": "Mingzhen Li",
       "topics": [
-        "layout",
-        "power",
-        "sim",
-        "eda"
+        "sim"
       ],
       "directions": [
-        "device",
-        "power",
+        "analog",
         "eda"
       ],
-      "url": "https://keropiyo3.hatenadiary.jp/entry/2026/12/12/125030",
-      "siteUrl": "https://analoghot.cn/items/7a34b004b715.html",
-      "pick": true
+      "url": "https://arxiv.org/abs/2612.19545",
+      "siteUrl": "https://analoghot.cn/items/3c25a0c65be6.html",
+      "pick": false
     },
     {
       "id": "2749c095afc2",
@@ -2130,21 +2779,25 @@
       "pick": true
     },
     {
-      "id": "db657ea558fb",
+      "id": "7a34b004b715",
       "day": "2026-12-12",
-      "title": "HOOP 用双环结构给 AI 芯片供电并自动均流",
-      "originalTitle": "HOOP: An Auto Current-Balanced and Easily Scalable Multiphase Converter Ring for AI Power Delivery",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Zhiguo Tong, Zhewen Yu, Junwei Huang, Xiangyu Mao, Kaixiang Zhang, Bernhard Wicht 等",
+      "title": "ChatGPT 画 Tiny555 版图：313 处 DRC 违规后修到过 LVS",
+      "section": "ai",
+      "source": "作者博客 · 日本开源半导体 Advent Calendar 2026",
+      "author": "keropiyo3（Yamada3）",
       "topics": [
-        "power"
+        "layout",
+        "power",
+        "sim",
+        "eda"
       ],
       "directions": [
-        "power"
+        "device",
+        "power",
+        "eda"
       ],
-      "url": "https://doi.org/10.1109/jssc.2026.3758069",
-      "siteUrl": "https://analoghot.cn/items/db657ea558fb.html",
+      "url": "https://keropiyo3.hatenadiary.jp/entry/2026/12/12/125030",
+      "siteUrl": "https://analoghot.cn/items/7a34b004b715.html",
       "pick": true
     },
     {
@@ -2166,12 +2819,30 @@
       "pick": true
     },
     {
-      "id": "3c25a0c65be6",
+      "id": "db657ea558fb",
       "day": "2026-12-12",
-      "title": "Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design",
+      "title": "HOOP 用双环结构给 AI 芯片供电并自动均流",
+      "originalTitle": "HOOP: An Auto Current-Balanced and Easily Scalable Multiphase Converter Ring for AI Power Delivery",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Zhiguo Tong, Zhewen Yu, Junwei Huang, Xiangyu Mao, Kaixiang Zhang, Bernhard Wicht 等",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3758069",
+      "siteUrl": "https://analoghot.cn/items/db657ea558fb.html",
+      "pick": true
+    },
+    {
+      "id": "ce617943be9b",
+      "day": "2026-12-11",
+      "title": "TRACE: LLM-Orchestrated Bayesian Optimization for Analog Circuit Sizing",
       "section": "paper",
       "source": "arXiv 主题检索",
-      "author": "Mingzhen Li",
+      "author": "Yunfan Zhang",
       "topics": [
         "sim"
       ],
@@ -2179,23 +2850,62 @@
         "analog",
         "eda"
       ],
-      "url": "https://arxiv.org/abs/2612.19545",
-      "siteUrl": "https://analoghot.cn/items/3c25a0c65be6.html",
+      "url": "https://arxiv.org/abs/2612.19229",
+      "siteUrl": "https://analoghot.cn/items/ce617943be9b.html",
       "pick": false
     },
     {
-      "id": "badd54f858e2",
-      "day": "2026-12-12",
-      "title": "开关节点出现振铃，先改仿真步长复查",
-      "originalTitle": "The Making of BetterSPICE - A New Age of Circuit Hacking Enabled",
+      "id": "742777ea6a0c",
+      "day": "2026-12-11",
+      "title": "Magic 修复斜边提取和网名误删",
+      "originalTitle": "magic 8.3.714",
       "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
+      "source": "magic",
+      "author": "github-actions[bot]",
       "topics": [],
-      "directions": [],
-      "url": "https://xschem.blogspot.com/2026/12/the-making-of-betterspice-new-age-of.html",
-      "siteUrl": "https://analoghot.cn/items/badd54f858e2.html",
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.714",
+      "siteUrl": "https://analoghot.cn/items/742777ea6a0c.html",
       "pick": false
+    },
+    {
+      "id": "70ab9efe02d1",
+      "day": "2026-12-11",
+      "title": "给原子接收阵列加磁场梯度，分担宽带信号",
+      "originalTitle": "LIFT-RAR: A wideband transmission architecture by leveraging integrated field tuning in Rydberg atomic receivers",
+      "section": "paper",
+      "source": "arXiv eess.SP",
+      "author": "Jindiao Huang, Haifan Yin, Liangcheng Han",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://arxiv.org/abs/2612.16046",
+      "siteUrl": "https://analoghot.cn/items/70ab9efe02d1.html",
+      "pick": false
+    },
+    {
+      "id": "a0eaf885f71a",
+      "day": "2026-12-11",
+      "title": "Siliconsmith：让 AI 代理写出经仿真与等价验证的 sky130 网表",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "RFingAdam",
+      "topics": [
+        "sim",
+        "layout"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/RFingAdam/siliconsmith",
+      "siteUrl": "https://analoghot.cn/items/a0eaf885f71a.html",
+      "pick": true
     },
     {
       "id": "4ccc29f556e7",
@@ -2222,46 +2932,6 @@
       "pick": true
     },
     {
-      "id": "a0eaf885f71a",
-      "day": "2026-12-11",
-      "title": "Siliconsmith：让 AI 代理写出经仿真与等价验证的 sky130 网表",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "RFingAdam",
-      "topics": [
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/RFingAdam/siliconsmith",
-      "siteUrl": "https://analoghot.cn/items/a0eaf885f71a.html",
-      "pick": true
-    },
-    {
-      "id": "060e522204e4",
-      "day": "2026-12-11",
-      "title": "换对话继续做运放，先交接规格和证据",
-      "originalTitle": "AI 协作模板让模拟电路设计跨对话续作",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "LouiShark",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/LouiShark/engineering-os-skeleton",
-      "siteUrl": "https://analoghot.cn/items/060e522204e4.html",
-      "pick": true
-    },
-    {
       "id": "649c588652be",
       "day": "2026-12-11",
       "title": "电容-闪存学习芯片SPICE首稿：电路精度90%，失配下62%",
@@ -2278,28 +2948,6 @@
       ],
       "url": "https://github.com/leolion1993/Deep_Learning_From_Scratch/pull/3",
       "siteUrl": "https://analoghot.cn/items/649c588652be.html",
-      "pick": true
-    },
-    {
-      "id": "c99e603de54f",
-      "day": "2026-12-11",
-      "title": "给 Simulink 电路模型换画法，先核对结果",
-      "originalTitle": "用 Simulink 搭电路模型，核对不同搭法的结果",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "LouiShark",
-      "topics": [
-        "adc",
-        "clock",
-        "sim"
-      ],
-      "directions": [
-        "converters",
-        "clock",
-        "eda"
-      ],
-      "url": "https://github.com/LouiShark/powerful-matlab-simulink-skill",
-      "siteUrl": "https://analoghot.cn/items/c99e603de54f.html",
       "pick": true
     },
     {
@@ -2358,40 +3006,47 @@
       "pick": false
     },
     {
-      "id": "ce617943be9b",
+      "id": "060e522204e4",
       "day": "2026-12-11",
-      "title": "TRACE: LLM-Orchestrated Bayesian Optimization for Analog Circuit Sizing",
-      "section": "paper",
-      "source": "arXiv 主题检索",
-      "author": "Yunfan Zhang",
+      "title": "换对话继续做运放，先交接规格和证据",
+      "originalTitle": "AI 协作模板让模拟电路设计跨对话续作",
+      "section": "ai",
+      "source": "GitHub · 作者工程记录",
+      "author": "LouiShark",
       "topics": [
+        "amp",
         "sim"
       ],
       "directions": [
         "analog",
+        "device",
         "eda"
       ],
-      "url": "https://arxiv.org/abs/2612.19229",
-      "siteUrl": "https://analoghot.cn/items/ce617943be9b.html",
-      "pick": false
+      "url": "https://github.com/LouiShark/engineering-os-skeleton",
+      "siteUrl": "https://analoghot.cn/items/060e522204e4.html",
+      "pick": true
     },
     {
-      "id": "70ab9efe02d1",
+      "id": "c99e603de54f",
       "day": "2026-12-11",
-      "title": "给原子接收阵列加磁场梯度，分担宽带信号",
-      "originalTitle": "LIFT-RAR: A wideband transmission architecture by leveraging integrated field tuning in Rydberg atomic receivers",
-      "section": "paper",
-      "source": "arXiv eess.SP",
-      "author": "Jindiao Huang, Haifan Yin, Liangcheng Han",
+      "title": "给 Simulink 电路模型换画法，先核对结果",
+      "originalTitle": "用 Simulink 搭电路模型，核对不同搭法的结果",
+      "section": "ai",
+      "source": "GitHub · 作者工程记录",
+      "author": "LouiShark",
       "topics": [
-        "rf"
+        "adc",
+        "clock",
+        "sim"
       ],
       "directions": [
-        "rf"
+        "converters",
+        "clock",
+        "eda"
       ],
-      "url": "https://arxiv.org/abs/2612.16046",
-      "siteUrl": "https://analoghot.cn/items/70ab9efe02d1.html",
-      "pick": false
+      "url": "https://github.com/LouiShark/powerful-matlab-simulink-skill",
+      "siteUrl": "https://analoghot.cn/items/c99e603de54f.html",
+      "pick": true
     },
     {
       "id": "c5d73960066d",
@@ -2412,10 +3067,10 @@
       "pick": false
     },
     {
-      "id": "742777ea6a0c",
-      "day": "2026-12-11",
-      "title": "Magic 修复斜边提取和网名误删",
-      "originalTitle": "magic 8.3.714",
+      "id": "b56c090aea7b",
+      "day": "2026-12-10",
+      "title": "Magic 遇到同名断开的网会告警",
+      "originalTitle": "magic 8.3.713",
       "section": "learn",
       "source": "magic",
       "author": "github-actions[bot]",
@@ -2423,8 +3078,206 @@
       "directions": [
         "eda"
       ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.714",
-      "siteUrl": "https://analoghot.cn/items/742777ea6a0c.html",
+      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.713",
+      "siteUrl": "https://analoghot.cn/items/b56c090aea7b.html",
+      "pick": false
+    },
+    {
+      "id": "9f7cf1b8aaad",
+      "day": "2026-12-10",
+      "title": "大模型迁到模拟存内计算，先估每次读出的噪声",
+      "originalTitle": "Can LLMs Survive Analog In-Memory Computing Without Retraining?",
+      "section": "paper",
+      "source": "arXiv cs.AR",
+      "author": "Antonio Faria, Pedro G. Morais, Patrick Murray, Joao L. Vilaca",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "cim",
+        "eda"
+      ],
+      "url": "https://arxiv.org/abs/2612.13774",
+      "siteUrl": "https://analoghot.cn/items/9f7cf1b8aaad.html",
+      "pick": false
+    },
+    {
+      "id": "3a7bbdf7d452",
+      "day": "2026-12-10",
+      "title": "双尾动态比较器在微小差分输入下判决慢多少",
+      "originalTitle": "Understanding a StrongARM Latch Slicer As Applied to a SerDes",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "wireline"
+      ],
+      "directions": [
+        "wireline"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/understanding-strongarm-latch-slicer-as.html",
+      "siteUrl": "https://analoghot.cn/items/3a7bbdf7d452.html",
+      "pick": false
+    },
+    {
+      "id": "1aaa8e047d76",
+      "day": "2026-12-10",
+      "title": "Analog Canvas：人与AI Agent共用同一编辑模型的模拟电路原理图编辑器",
+      "section": "ai",
+      "source": "GitHub repository README",
+      "author": "cascode-ai",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "analog",
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/cascode-ai/analog-canvas",
+      "siteUrl": "https://analoghot.cn/items/1aaa8e047d76.html",
+      "pick": false
+    },
+    {
+      "id": "a76a3fb60d81",
+      "day": "2026-12-10",
+      "title": "把仿真结果交回模型，运放调参更容易达标",
+      "originalTitle": "同一道两级 OTA 题，ALIA 接入 ngspice 反馈后从 2/15 到 15/15 通过",
+      "section": "ai",
+      "source": "GitHub 作者实验记录",
+      "author": "Moustafa Nawito",
+      "topics": [
+        "amp",
+        "sim"
+      ],
+      "directions": [
+        "analog",
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/m-nawito/ALIA#icm-2026-extension-the-two-stage-ota-task",
+      "siteUrl": "https://analoghot.cn/items/a76a3fb60d81.html",
+      "pick": true
+    },
+    {
+      "id": "ea155aaadea5",
+      "day": "2026-12-10",
+      "title": "高速铜链路联测怎样接发射端、通道和示波器",
+      "originalTitle": "448G 铜链路怎么测？OIF 在 ECOC 展示双调制发射端，1 米铜缆测得 21.9 dB 插损",
+      "section": "learn",
+      "source": "ECOC 2026 作者讲稿",
+      "author": "Nathan Tracy",
+      "topics": [
+        "rf",
+        "wireline"
+      ],
+      "directions": [
+        "wireline",
+        "rf"
+      ],
+      "url": "https://www.oiforum.com/wp-content/uploads/CEI_Market_Focus_ECOC2026_Nathan_Tracy.pdf#page=13",
+      "siteUrl": "https://analoghot.cn/items/ea155aaadea5.html",
+      "pick": false
+    },
+    {
+      "id": "f121ab8dcade",
+      "day": "2026-12-10",
+      "title": "相干光模块量产时，怎样看跨温度信噪比余量",
+      "originalTitle": "Marvell 公开 400G ZR 量产批次的光信噪比余量，并列出 1.6T ZR 的器件带宽要求",
+      "section": "learn",
+      "source": "OFC 2026 作者讲稿",
+      "author": "Josef Berger",
+      "topics": [
+        "amp",
+        "rf"
+      ],
+      "directions": [
+        "rf",
+        "analog"
+      ],
+      "url": "https://www.oiforum.com/wp-content/uploads/3_OFC2026-OIF-Panel-Marvell_JosefBerger.pdf#page=7",
+      "siteUrl": "https://analoghot.cn/items/f121ab8dcade.html",
+      "pick": false
+    },
+    {
+      "id": "34c53dd33605",
+      "day": "2026-12-10",
+      "title": "小电路仿真慢，先把模型库按工艺角拆开",
+      "originalTitle": "SKY130 小电路仿真慢在哪里？Adán 给 ngspice 按工艺角拆分模型库",
+      "section": "learn",
+      "source": "GitHub 作者工艺实测",
+      "author": "Adán（Torr250）",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://github.com/Torr250/Analog-ICDesign-OpenTools",
+      "siteUrl": "https://analoghot.cn/items/34c53dd33605.html",
+      "pick": false
+    },
+    {
+      "id": "e3e5741f72d7",
+      "day": "2026-12-10",
+      "title": "音频放大器提取寄生后，失真比前仿更大",
+      "originalTitle": "180 nm Class-AB 音频放大器做完 PEX，增益几乎相同，THD 恶化",
+      "section": "learn",
+      "source": "工程师个人站",
+      "author": "Gao Zhouhao",
+      "topics": [
+        "amp",
+        "layout",
+        "eda"
+      ],
+      "directions": [
+        "analog",
+        "device",
+        "eda"
+      ],
+      "url": "https://www.gaozhouhao.com/en/projects/class-ab-amplifier",
+      "siteUrl": "https://analoghot.cn/items/e3e5741f72d7.html",
+      "pick": false
+    },
+    {
+      "id": "4c9538b8b1dc",
+      "day": "2026-12-10",
+      "title": "带隙基准怎样摆共心阵列和匹配电阻",
+      "originalTitle": "带隙基准的 5×5 共心阵列，Namrata 公开 BJT 和电阻怎样布置",
+      "section": "learn",
+      "source": "工程师个人站",
+      "author": "Namrata Yadav",
+      "topics": [
+        "ref",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://namratavlsi.github.io/analog-ic.html#bandgap",
+      "siteUrl": "https://analoghot.cn/items/4c9538b8b1dc.html",
+      "pick": false
+    },
+    {
+      "id": "fb315c6030d6",
+      "day": "2026-12-10",
+      "title": "用代理跑通 Virtuoso 分频器的两种瞬态测试",
+      "originalTitle": "Agent 跑通 Virtuoso 分频器仿真，波形上升沿和下降沿偏慢",
+      "section": "ai",
+      "source": "知乎作者实录",
+      "author": "潇洒哥-luka",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://zhuanlan.zhihu.com/p/2036125226136754125",
+      "siteUrl": "https://analoghot.cn/items/fb315c6030d6.html",
       "pick": false
     },
     {
@@ -2452,6 +3305,24 @@
       "pick": true
     },
     {
+      "id": "5840b39d7754",
+      "day": "2026-12-10",
+      "title": "ngspice 原型让采样模型在越过门限时更新",
+      "originalTitle": "NGspice, Now with Support for veriloga @(cross) and @(timer) - grace a Claude Code",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/ngspice-now-with-support-for-veriloga.html",
+      "siteUrl": "https://analoghot.cn/items/5840b39d7754.html",
+      "pick": false
+    },
+    {
       "id": "84bd669f2e5c",
       "day": "2026-12-10",
       "title": "给运放自动调参，过最差工艺角才算通过",
@@ -2475,6 +3346,103 @@
       "url": "https://arxiv.org/abs/2607.03701",
       "siteUrl": "https://analoghot.cn/items/84bd669f2e5c.html",
       "pick": true
+    },
+    {
+      "id": "530fda5a168f",
+      "day": "2026-12-10",
+      "title": "异步逐次逼近 ADC 晚一拍，频谱也可能正常",
+      "originalTitle": "异步 SAR ADC 晚一拍，ENOB 也可能正常。张托肯公开分块验证流程",
+      "section": "ai",
+      "source": "GitHub 作者验证指南",
+      "author": "张智帅（张托肯）",
+      "topics": [
+        "adc",
+        "sim",
+        "amp",
+        "device"
+      ],
+      "directions": [
+        "converters",
+        "eda",
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/Arcadia-1/ams-skills",
+      "siteUrl": "https://analoghot.cn/items/530fda5a168f.html",
+      "pick": true
+    },
+    {
+      "id": "1b699baeb6c8",
+      "day": "2026-12-10",
+      "title": "Virtuoso 原理图自动走线后，读回连接再验收",
+      "originalTitle": "给 Virtuoso 原理图自动走线时，先读端子坐标再检查连接",
+      "section": "ai",
+      "source": "GitHub 作者流程",
+      "author": "JPWang-OvO",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/JPWang-OvO/analog-artist-skills",
+      "siteUrl": "https://analoghot.cn/items/1b699baeb6c8.html",
+      "pick": false
+    },
+    {
+      "id": "08989b2d4722",
+      "day": "2026-12-10",
+      "title": "让 Claude 分引脚，再用脚本搭 Spectre 测试台",
+      "originalTitle": "SIM-IO 用 Claude 分类引脚，再由脚本生成 Spectre 测试台",
+      "section": "ai",
+      "source": "GitHub 作者流程",
+      "author": "chenzc24",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/chenzc24/SIM-IO",
+      "siteUrl": "https://analoghot.cn/items/08989b2d4722.html",
+      "pick": false
+    },
+    {
+      "id": "bcf5663a8fb7",
+      "day": "2026-12-10",
+      "title": "宽带调制器怎样减轻反馈数模转换器的失真",
+      "originalTitle": "Ortmanns 复盘 80 MHz 连续时间 ΔΣ 调制器，五颗样片的 SFDR 为 99.6–106.2 dB",
+      "section": "learn",
+      "source": "LinkedIn · 论文合作者原帖",
+      "author": "Maurits Ortmanns",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://www.linkedin.com/posts/maurits-ortmanns-635a8a10_congrats-to-my-phd-student-ahmed-abdelaal-activity-7414563211913523201-Hkix",
+      "siteUrl": "https://analoghot.cn/items/bcf5663a8fb7.html",
+      "pick": false
+    },
+    {
+      "id": "9c0c908f61a1",
+      "day": "2026-12-10",
+      "title": "连续时间转换器用扩展计数，降噪收益少多少",
+      "originalTitle": "Ulm 团队算出二阶连续时间增量 ΔΣ ADC 的扩展计数为何少 3 dB",
+      "section": "learn",
+      "source": "Ulm 微电子研究所 · 作者全文",
+      "author": "Elias Ruopp、John G. Kauffman、Maurits Ortmanns",
+      "topics": [
+        "adc"
+      ],
+      "directions": [
+        "converters"
+      ],
+      "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.010/downloads/Systematic_SQNR_Loss_in_CT_EC_IDS_ADCs.pdf",
+      "siteUrl": "https://analoghot.cn/items/9c0c908f61a1.html",
+      "pick": false
     },
     {
       "id": "7539b3217bbb",
@@ -2503,49 +3471,79 @@
       "pick": true
     },
     {
-      "id": "530fda5a168f",
+      "id": "453b76d46b9c",
       "day": "2026-12-10",
-      "title": "异步逐次逼近 ADC 晚一拍，频谱也可能正常",
-      "originalTitle": "异步 SAR ADC 晚一拍，ENOB 也可能正常。张托肯公开分块验证流程",
+      "title": "Marvell 按时钟配置生成高速接口约束",
+      "originalTitle": "Marvell 让 Mistral 按配置为 56G SerDes 写时序约束",
       "section": "ai",
-      "source": "GitHub 作者验证指南",
-      "author": "张智帅（张托肯）",
+      "source": "GSA WISH 2024 · 作者论文",
+      "author": "Patricia Fong、Jeanne Trinko Mechler、Lukas Pettersson、Nicholas Hella、Roland Chen",
       "topics": [
-        "adc",
-        "sim",
-        "amp",
-        "device"
+        "wireline"
       ],
       "directions": [
-        "converters",
+        "wireline"
+      ],
+      "url": "https://designthesolution.org/wp-content/uploads/2024/10/fong_trinko-mechler_ai_hw_sdc_creator_wish_nov2024.min_.pdf",
+      "siteUrl": "https://analoghot.cn/items/453b76d46b9c.html",
+      "pick": false
+    },
+    {
+      "id": "5b7c0c6415e2",
+      "day": "2026-12-10",
+      "title": "主动铜缆用实时误码率微调均衡",
+      "originalTitle": "Marvell 用实时误码率反馈调主动电缆均衡",
+      "section": "ai",
+      "source": "GSA WISH 2025 · 作者论文",
+      "author": "Tingting Weng、Rishik Gupta、Waruna Fernando",
+      "topics": [
+        "wireline"
+      ],
+      "directions": [
+        "wireline"
+      ],
+      "url": "https://designthesolution.org/wp-content/uploads/2025/09/agent-ai-assisted-parameter-tuning-in-active-electrical-tingting.pdf",
+      "siteUrl": "https://analoghot.cn/items/5b7c0c6415e2.html",
+      "pick": false
+    },
+    {
+      "id": "955afa03aac3",
+      "day": "2026-12-10",
+      "title": "代理改了原理图，先确认波形对应哪一版",
+      "originalTitle": "vibe-analog：自然语言驱动的 ngspice 原理图设计与仿真工作台",
+      "section": "ai",
+      "source": "GitHub · 作者工具链记录",
+      "author": "DeconBear",
+      "topics": [
+        "sim",
+        "layout"
+      ],
+      "directions": [
         "eda",
-        "analog",
         "device"
       ],
-      "url": "https://github.com/Arcadia-1/ams-skills",
-      "siteUrl": "https://analoghot.cn/items/530fda5a168f.html",
+      "url": "https://github.com/DeconBear/vibe-analog",
+      "siteUrl": "https://analoghot.cn/items/955afa03aac3.html",
       "pick": true
     },
     {
-      "id": "e3e5741f72d7",
+      "id": "86fd4c4b0151",
       "day": "2026-12-10",
-      "title": "音频放大器提取寄生后，失真比前仿更大",
-      "originalTitle": "180 nm Class-AB 音频放大器做完 PEX，增益几乎相同，THD 恶化",
+      "title": "用同一份约束描述运放版图与仿真验收",
+      "originalTitle": "Clay 用声明式约束描述 GF180 两级 OTA 的布局和后仿验收",
       "section": "learn",
-      "source": "工程师个人站",
-      "author": "Gao Zhouhao",
+      "source": "GitHub · 作者设计样例",
+      "author": "bzr2915",
       "topics": [
         "amp",
-        "layout",
-        "eda"
+        "layout"
       ],
       "directions": [
         "analog",
-        "device",
-        "eda"
+        "device"
       ],
-      "url": "https://www.gaozhouhao.com/en/projects/class-ab-amplifier",
-      "siteUrl": "https://analoghot.cn/items/e3e5741f72d7.html",
+      "url": "https://github.com/bzr2915/clay",
+      "siteUrl": "https://analoghot.cn/items/86fd4c4b0151.html",
       "pick": false
     },
     {
@@ -2568,6 +3566,79 @@
       ],
       "url": "https://github.com/ShapeIC/shapeic",
       "siteUrl": "https://analoghot.cn/items/0c887822da52.html",
+      "pick": false
+    },
+    {
+      "id": "f54a18ef0bb5",
+      "day": "2026-12-10",
+      "title": "高速铜链路换调制，先看频率能否避开损耗陡升",
+      "originalTitle": "448G 铜缆通道的余量消耗在哪里？Cisco 对比 PAM4 和 PAM6",
+      "section": "learn",
+      "source": "OIF · OCP Global Summit 2026",
+      "author": "Yi Tang",
+      "topics": [
+        "wireline",
+        "rf"
+      ],
+      "directions": [
+        "wireline",
+        "rf"
+      ],
+      "url": "https://www.oiforum.com/wp-content/uploads/OIF_CEI-448G_Channels_13Oct26_Workshop_YiTang.pdf#page=2",
+      "siteUrl": "https://analoghot.cn/items/f54a18ef0bb5.html",
+      "pick": false
+    },
+    {
+      "id": "2d9c9a2faa4a",
+      "day": "2026-12-10",
+      "title": "长铜缆换调制方式前，先算纠错能补多少",
+      "originalTitle": "448G SerDes 何时选 PAM6？Broadcom 比较连接距离与纠错代价",
+      "section": "learn",
+      "source": "OIF · OCP Global Summit 2026",
+      "author": "Cathy Liu",
+      "topics": [
+        "wireline"
+      ],
+      "directions": [
+        "wireline"
+      ],
+      "url": "https://www.oiforum.com/wp-content/uploads/OIF_CEI-448G_Optimizing_SerDes_Signaling_13Oct26_Workshop_Liu.pdf#page=4",
+      "siteUrl": "https://analoghot.cn/items/2d9c9a2faa4a.html",
+      "pick": false
+    },
+    {
+      "id": "8f54f4a222dc",
+      "day": "2026-12-10",
+      "title": "用同一计数窗口比较两路环形振荡器",
+      "originalTitle": "GF180 的 BINNER 用同一计数窗比较两路环振，给硅测留下分档基线",
+      "section": "learn",
+      "source": "Tiny Tapeout · 作者项目说明",
+      "author": "Parv Bhadra",
+      "topics": [
+        "layout"
+      ],
+      "directions": [
+        "device"
+      ],
+      "url": "https://tinytapeout.com/chips/ttgf26d/tt_um_parv_b_binner",
+      "siteUrl": "https://analoghot.cn/items/8f54f4a222dc.html",
+      "pick": false
+    },
+    {
+      "id": "1d990e2ee71d",
+      "day": "2026-12-10",
+      "title": "An 89 μV rms Temporal Noise, 15.85-dB Enhanced Dynamic Range CMOS Image Sensor",
+      "section": "paper",
+      "source": "IEEE TCAS-II",
+      "author": "Tusha Tanya, Manali Mukkannavar, Mukul Sarkar",
+      "topics": [
+        "sensor"
+      ],
+      "directions": [
+        "sensor"
+      ],
+      "url": "https://doi.org/10.1109/tcsii.2026.3761965",
+      "siteUrl": "https://analoghot.cn/items/1d990e2ee71d.html",
       "pick": false
     },
     {
@@ -2615,226 +3686,6 @@
       "pick": false
     },
     {
-      "id": "a76a3fb60d81",
-      "day": "2026-12-10",
-      "title": "把仿真结果交回模型，运放调参更容易达标",
-      "originalTitle": "同一道两级 OTA 题，ALIA 接入 ngspice 反馈后从 2/15 到 15/15 通过",
-      "section": "ai",
-      "source": "GitHub 作者实验记录",
-      "author": "Moustafa Nawito",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/m-nawito/ALIA#icm-2026-extension-the-two-stage-ota-task",
-      "siteUrl": "https://analoghot.cn/items/a76a3fb60d81.html",
-      "pick": true
-    },
-    {
-      "id": "955afa03aac3",
-      "day": "2026-12-10",
-      "title": "代理改了原理图，先确认波形对应哪一版",
-      "originalTitle": "vibe-analog：自然语言驱动的 ngspice 原理图设计与仿真工作台",
-      "section": "ai",
-      "source": "GitHub · 作者工具链记录",
-      "author": "DeconBear",
-      "topics": [
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/DeconBear/vibe-analog",
-      "siteUrl": "https://analoghot.cn/items/955afa03aac3.html",
-      "pick": true
-    },
-    {
-      "id": "c3268ca4b3fc",
-      "day": "2026-12-10",
-      "title": "高速电链路怎样用眼高比较均衡效果",
-      "originalTitle": "面向 448G，DesignCon 团队把 PAM4 均衡仿真扫到 425 Gb/s",
-      "section": "learn",
-      "source": "DesignCon 2026 作者讲稿",
-      "author": "Brandon Gore、Richard Mellitz、Andrew Josephson、Francesco de Paulis、Luis Boluna、John Calvin、Rick Rabinovich、Mike Resso",
-      "topics": [
-        "wireline",
-        "sim"
-      ],
-      "directions": [
-        "wireline",
-        "eda"
-      ],
-      "url": "https://suddendocs.samtec.com/notesandwhitepapers/samtec-dc26-ppt-improving-spectral-effiecency-by-optimizing-sub-nyquist-equalization-for-448gbps.pdf",
-      "siteUrl": "https://analoghot.cn/items/c3268ca4b3fc.html",
-      "pick": false
-    },
-    {
-      "id": "54861673e66f",
-      "day": "2026-12-10",
-      "title": "同一条铜缆上，八电平调制的仿真余量更大",
-      "originalTitle": "Marvell 展示 448G 光发射端眼图，在铜缆仿真中比较 PAM6 与 PAM8",
-      "section": "learn",
-      "source": "OIF 448G 研讨会讲稿",
-      "author": "Lenin Patra",
-      "topics": [
-        "wireline",
-        "sim"
-      ],
-      "directions": [
-        "wireline",
-        "eda"
-      ],
-      "url": "https://www.oiforum.com/wp-content/uploads/OIF-Presentation-Lenin-V3.pdf#page=14",
-      "siteUrl": "https://analoghot.cn/items/54861673e66f.html",
-      "pick": false
-    },
-    {
-      "id": "6f4f2c0c6bb8",
-      "day": "2026-12-10",
-      "title": "温度传感器用代码布线，改一段就检查一段",
-      "originalTitle": "温度传感器版图：Claude 辅助通过 DRC/LVS 检查",
-      "section": "ai",
-      "source": "Analogicus · 作者工程文档",
-      "author": "Carsten Wulff",
-      "topics": [
-        "layout",
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "device",
-        "eda"
-      ],
-      "url": "https://analogicus.com/lelo_temp_sky130a/layout_flow.html",
-      "siteUrl": "https://analoghot.cn/items/6f4f2c0c6bb8.html",
-      "pick": false
-    },
-    {
-      "id": "fb315c6030d6",
-      "day": "2026-12-10",
-      "title": "用代理跑通 Virtuoso 分频器的两种瞬态测试",
-      "originalTitle": "Agent 跑通 Virtuoso 分频器仿真，波形上升沿和下降沿偏慢",
-      "section": "ai",
-      "source": "知乎作者实录",
-      "author": "潇洒哥-luka",
-      "topics": [
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://zhuanlan.zhihu.com/p/2036125226136754125",
-      "siteUrl": "https://analoghot.cn/items/fb315c6030d6.html",
-      "pick": false
-    },
-    {
-      "id": "08989b2d4722",
-      "day": "2026-12-10",
-      "title": "让 Claude 分引脚，再用脚本搭 Spectre 测试台",
-      "originalTitle": "SIM-IO 用 Claude 分类引脚，再由脚本生成 Spectre 测试台",
-      "section": "ai",
-      "source": "GitHub 作者流程",
-      "author": "chenzc24",
-      "topics": [
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/chenzc24/SIM-IO",
-      "siteUrl": "https://analoghot.cn/items/08989b2d4722.html",
-      "pick": false
-    },
-    {
-      "id": "1aaa8e047d76",
-      "day": "2026-12-10",
-      "title": "Analog Canvas：人与AI Agent共用同一编辑模型的模拟电路原理图编辑器",
-      "section": "ai",
-      "source": "GitHub repository README",
-      "author": "cascode-ai",
-      "topics": [
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/cascode-ai/analog-canvas",
-      "siteUrl": "https://analoghot.cn/items/1aaa8e047d76.html",
-      "pick": false
-    },
-    {
-      "id": "4c9538b8b1dc",
-      "day": "2026-12-10",
-      "title": "带隙基准怎样摆共心阵列和匹配电阻",
-      "originalTitle": "带隙基准的 5×5 共心阵列，Namrata 公开 BJT 和电阻怎样布置",
-      "section": "learn",
-      "source": "工程师个人站",
-      "author": "Namrata Yadav",
-      "topics": [
-        "ref",
-        "layout"
-      ],
-      "directions": [
-        "analog",
-        "device"
-      ],
-      "url": "https://namratavlsi.github.io/analog-ic.html#bandgap",
-      "siteUrl": "https://analoghot.cn/items/4c9538b8b1dc.html",
-      "pick": false
-    },
-    {
-      "id": "86fd4c4b0151",
-      "day": "2026-12-10",
-      "title": "用同一份约束描述运放版图与仿真验收",
-      "originalTitle": "Clay 用声明式约束描述 GF180 两级 OTA 的布局和后仿验收",
-      "section": "learn",
-      "source": "GitHub · 作者设计样例",
-      "author": "bzr2915",
-      "topics": [
-        "amp",
-        "layout"
-      ],
-      "directions": [
-        "analog",
-        "device"
-      ],
-      "url": "https://github.com/bzr2915/clay",
-      "siteUrl": "https://analoghot.cn/items/86fd4c4b0151.html",
-      "pick": false
-    },
-    {
-      "id": "f54a18ef0bb5",
-      "day": "2026-12-10",
-      "title": "高速铜链路换调制，先看频率能否避开损耗陡升",
-      "originalTitle": "448G 铜缆通道的余量消耗在哪里？Cisco 对比 PAM4 和 PAM6",
-      "section": "learn",
-      "source": "OIF · OCP Global Summit 2026",
-      "author": "Yi Tang",
-      "topics": [
-        "wireline",
-        "rf"
-      ],
-      "directions": [
-        "wireline",
-        "rf"
-      ],
-      "url": "https://www.oiforum.com/wp-content/uploads/OIF_CEI-448G_Channels_13Oct26_Workshop_YiTang.pdf#page=2",
-      "siteUrl": "https://analoghot.cn/items/f54a18ef0bb5.html",
-      "pick": false
-    },
-    {
       "id": "8763084a41d7",
       "day": "2026-12-10",
       "title": "用定点模型逐位核对转换器的抽取链",
@@ -2853,78 +3704,6 @@
       ],
       "url": "https://github.com/Alphonsusadt/Mixed-Signal-Delta-Sigma-ADC#fpga-demonstration-what-it-shows-and-what-it-does-not",
       "siteUrl": "https://analoghot.cn/items/8763084a41d7.html",
-      "pick": false
-    },
-    {
-      "id": "bcf5663a8fb7",
-      "day": "2026-12-10",
-      "title": "宽带调制器怎样减轻反馈数模转换器的失真",
-      "originalTitle": "Ortmanns 复盘 80 MHz 连续时间 ΔΣ 调制器，五颗样片的 SFDR 为 99.6–106.2 dB",
-      "section": "learn",
-      "source": "LinkedIn · 论文合作者原帖",
-      "author": "Maurits Ortmanns",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://www.linkedin.com/posts/maurits-ortmanns-635a8a10_congrats-to-my-phd-student-ahmed-abdelaal-activity-7414563211913523201-Hkix",
-      "siteUrl": "https://analoghot.cn/items/bcf5663a8fb7.html",
-      "pick": false
-    },
-    {
-      "id": "9c0c908f61a1",
-      "day": "2026-12-10",
-      "title": "连续时间转换器用扩展计数，降噪收益少多少",
-      "originalTitle": "Ulm 团队算出二阶连续时间增量 ΔΣ ADC 的扩展计数为何少 3 dB",
-      "section": "learn",
-      "source": "Ulm 微电子研究所 · 作者全文",
-      "author": "Elias Ruopp、John G. Kauffman、Maurits Ortmanns",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.010/downloads/Systematic_SQNR_Loss_in_CT_EC_IDS_ADCs.pdf",
-      "siteUrl": "https://analoghot.cn/items/9c0c908f61a1.html",
-      "pick": false
-    },
-    {
-      "id": "453b76d46b9c",
-      "day": "2026-12-10",
-      "title": "Marvell 按时钟配置生成高速接口约束",
-      "originalTitle": "Marvell 让 Mistral 按配置为 56G SerDes 写时序约束",
-      "section": "ai",
-      "source": "GSA WISH 2024 · 作者论文",
-      "author": "Patricia Fong、Jeanne Trinko Mechler、Lukas Pettersson、Nicholas Hella、Roland Chen",
-      "topics": [
-        "wireline"
-      ],
-      "directions": [
-        "wireline"
-      ],
-      "url": "https://designthesolution.org/wp-content/uploads/2024/10/fong_trinko-mechler_ai_hw_sdc_creator_wish_nov2024.min_.pdf",
-      "siteUrl": "https://analoghot.cn/items/453b76d46b9c.html",
-      "pick": false
-    },
-    {
-      "id": "2d9c9a2faa4a",
-      "day": "2026-12-10",
-      "title": "长铜缆换调制方式前，先算纠错能补多少",
-      "originalTitle": "448G SerDes 何时选 PAM6？Broadcom 比较连接距离与纠错代价",
-      "section": "learn",
-      "source": "OIF · OCP Global Summit 2026",
-      "author": "Cathy Liu",
-      "topics": [
-        "wireline"
-      ],
-      "directions": [
-        "wireline"
-      ],
-      "url": "https://www.oiforum.com/wp-content/uploads/OIF_CEI-448G_Optimizing_SerDes_Signaling_13Oct26_Workshop_Liu.pdf#page=4",
-      "siteUrl": "https://analoghot.cn/items/2d9c9a2faa4a.html",
       "pick": false
     },
     {
@@ -2950,23 +3729,44 @@
       "pick": false
     },
     {
-      "id": "0fe5e052319b",
+      "id": "6f4f2c0c6bb8",
       "day": "2026-12-10",
-      "title": "用模拟电路设计题评估编程代理",
-      "originalTitle": "Analog Design Bench v2 用 ngspice 检查 50 道晶体管级设计任务",
+      "title": "温度传感器用代码布线，改一段就检查一段",
+      "originalTitle": "温度传感器版图：Claude 辅助通过 DRC/LVS 检查",
       "section": "ai",
-      "source": "Analog Design Bench 作者榜单",
-      "author": "张智帅、Analog Design Bench 团队",
+      "source": "Analogicus · 作者工程文档",
+      "author": "Carsten Wulff",
       "topics": [
+        "layout",
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "device",
+        "eda"
+      ],
+      "url": "https://analogicus.com/lelo_temp_sky130a/layout_flow.html",
+      "siteUrl": "https://analoghot.cn/items/6f4f2c0c6bb8.html",
+      "pick": false
+    },
+    {
+      "id": "c3268ca4b3fc",
+      "day": "2026-12-10",
+      "title": "高速电链路怎样用眼高比较均衡效果",
+      "originalTitle": "面向 448G，DesignCon 团队把 PAM4 均衡仿真扫到 425 Gb/s",
+      "section": "learn",
+      "source": "DesignCon 2026 作者讲稿",
+      "author": "Brandon Gore、Richard Mellitz、Andrew Josephson、Francesco de Paulis、Luis Boluna、John Calvin、Rick Rabinovich、Mike Resso",
+      "topics": [
+        "wireline",
         "sim"
       ],
       "directions": [
-        "analog",
-        "eda",
-        "device"
+        "wireline",
+        "eda"
       ],
-      "url": "https://analog-design-bench.tokenzhang.com/",
-      "siteUrl": "https://analoghot.cn/items/0fe5e052319b.html",
+      "url": "https://suddendocs.samtec.com/notesandwhitepapers/samtec-dc26-ppt-improving-spectral-effiecency-by-optimizing-sub-nyquist-equalization-for-448gbps.pdf",
+      "siteUrl": "https://analoghot.cn/items/c3268ca4b3fc.html",
       "pick": false
     },
     {
@@ -2991,40 +3791,23 @@
       "pick": false
     },
     {
-      "id": "34c53dd33605",
+      "id": "54861673e66f",
       "day": "2026-12-10",
-      "title": "小电路仿真慢，先把模型库按工艺角拆开",
-      "originalTitle": "SKY130 小电路仿真慢在哪里？Adán 给 ngspice 按工艺角拆分模型库",
+      "title": "同一条铜缆上，八电平调制的仿真余量更大",
+      "originalTitle": "Marvell 展示 448G 光发射端眼图，在铜缆仿真中比较 PAM6 与 PAM8",
       "section": "learn",
-      "source": "GitHub 作者工艺实测",
-      "author": "Adán（Torr250）",
+      "source": "OIF 448G 研讨会讲稿",
+      "author": "Lenin Patra",
       "topics": [
+        "wireline",
         "sim"
       ],
       "directions": [
-        "device",
+        "wireline",
         "eda"
       ],
-      "url": "https://github.com/Torr250/Analog-ICDesign-OpenTools",
-      "siteUrl": "https://analoghot.cn/items/34c53dd33605.html",
-      "pick": false
-    },
-    {
-      "id": "1b699baeb6c8",
-      "day": "2026-12-10",
-      "title": "Virtuoso 原理图自动走线后，读回连接再验收",
-      "originalTitle": "给 Virtuoso 原理图自动走线时，先读端子坐标再检查连接",
-      "section": "ai",
-      "source": "GitHub 作者流程",
-      "author": "JPWang-OvO",
-      "topics": [
-        "eda"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/JPWang-OvO/analog-artist-skills",
-      "siteUrl": "https://analoghot.cn/items/1b699baeb6c8.html",
+      "url": "https://www.oiforum.com/wp-content/uploads/OIF-Presentation-Lenin-V3.pdf#page=14",
+      "siteUrl": "https://analoghot.cn/items/54861673e66f.html",
       "pick": false
     },
     {
@@ -3046,168 +3829,23 @@
       "pick": false
     },
     {
-      "id": "f121ab8dcade",
+      "id": "0fe5e052319b",
       "day": "2026-12-10",
-      "title": "相干光模块量产时，怎样看跨温度信噪比余量",
-      "originalTitle": "Marvell 公开 400G ZR 量产批次的光信噪比余量，并列出 1.6T ZR 的器件带宽要求",
-      "section": "learn",
-      "source": "OFC 2026 作者讲稿",
-      "author": "Josef Berger",
-      "topics": [
-        "amp",
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "analog"
-      ],
-      "url": "https://www.oiforum.com/wp-content/uploads/3_OFC2026-OIF-Panel-Marvell_JosefBerger.pdf#page=7",
-      "siteUrl": "https://analoghot.cn/items/f121ab8dcade.html",
-      "pick": false
-    },
-    {
-      "id": "ea155aaadea5",
-      "day": "2026-12-10",
-      "title": "高速铜链路联测怎样接发射端、通道和示波器",
-      "originalTitle": "448G 铜链路怎么测？OIF 在 ECOC 展示双调制发射端，1 米铜缆测得 21.9 dB 插损",
-      "section": "learn",
-      "source": "ECOC 2026 作者讲稿",
-      "author": "Nathan Tracy",
-      "topics": [
-        "rf",
-        "wireline"
-      ],
-      "directions": [
-        "wireline",
-        "rf"
-      ],
-      "url": "https://www.oiforum.com/wp-content/uploads/CEI_Market_Focus_ECOC2026_Nathan_Tracy.pdf#page=13",
-      "siteUrl": "https://analoghot.cn/items/ea155aaadea5.html",
-      "pick": false
-    },
-    {
-      "id": "5b7c0c6415e2",
-      "day": "2026-12-10",
-      "title": "主动铜缆用实时误码率微调均衡",
-      "originalTitle": "Marvell 用实时误码率反馈调主动电缆均衡",
+      "title": "用模拟电路设计题评估编程代理",
+      "originalTitle": "Analog Design Bench v2 用 ngspice 检查 50 道晶体管级设计任务",
       "section": "ai",
-      "source": "GSA WISH 2025 · 作者论文",
-      "author": "Tingting Weng、Rishik Gupta、Waruna Fernando",
+      "source": "Analog Design Bench 作者榜单",
+      "author": "张智帅、Analog Design Bench 团队",
       "topics": [
-        "wireline"
+        "sim"
       ],
       "directions": [
-        "wireline"
-      ],
-      "url": "https://designthesolution.org/wp-content/uploads/2025/09/agent-ai-assisted-parameter-tuning-in-active-electrical-tingting.pdf",
-      "siteUrl": "https://analoghot.cn/items/5b7c0c6415e2.html",
-      "pick": false
-    },
-    {
-      "id": "8f54f4a222dc",
-      "day": "2026-12-10",
-      "title": "用同一计数窗口比较两路环形振荡器",
-      "originalTitle": "GF180 的 BINNER 用同一计数窗比较两路环振，给硅测留下分档基线",
-      "section": "learn",
-      "source": "Tiny Tapeout · 作者项目说明",
-      "author": "Parv Bhadra",
-      "topics": [
-        "layout"
-      ],
-      "directions": [
+        "analog",
+        "eda",
         "device"
       ],
-      "url": "https://tinytapeout.com/chips/ttgf26d/tt_um_parv_b_binner",
-      "siteUrl": "https://analoghot.cn/items/8f54f4a222dc.html",
-      "pick": false
-    },
-    {
-      "id": "1d990e2ee71d",
-      "day": "2026-12-10",
-      "title": "图像传感器在像素内斩波，降低低频噪声",
-      "originalTitle": "An 89 μ V rms Temporal Noise, 15.85 dB Enhanced Dynamic Range CMOS Image Sensor",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Tusha Tanya, Manali Mukkannavar, Mukul Sarkar",
-      "topics": [
-        "sensor"
-      ],
-      "directions": [
-        "sensor"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3761965",
-      "siteUrl": "https://analoghot.cn/items/1d990e2ee71d.html",
-      "pick": true
-    },
-    {
-      "id": "5840b39d7754",
-      "day": "2026-12-10",
-      "title": "ngspice 原型让采样模型在越过门限时更新",
-      "originalTitle": "NGspice, Now with Support for veriloga @(cross) and @(timer) - grace a Claude Code",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://xschem.blogspot.com/2026/12/ngspice-now-with-support-for-veriloga.html",
-      "siteUrl": "https://analoghot.cn/items/5840b39d7754.html",
-      "pick": false
-    },
-    {
-      "id": "9f7cf1b8aaad",
-      "day": "2026-12-10",
-      "title": "大模型迁到模拟存内计算，先估每次读出的噪声",
-      "originalTitle": "Can LLMs Survive Analog In-Memory Computing Without Retraining?",
-      "section": "paper",
-      "source": "arXiv cs.AR",
-      "author": "Antonio Faria, Pedro G. Morais, Patrick Murray, Joao L. Vilaca",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "cim",
-        "eda"
-      ],
-      "url": "https://arxiv.org/abs/2612.13774",
-      "siteUrl": "https://analoghot.cn/items/9f7cf1b8aaad.html",
-      "pick": false
-    },
-    {
-      "id": "3a7bbdf7d452",
-      "day": "2026-12-10",
-      "title": "双尾动态比较器在微小差分输入下判决慢多少",
-      "originalTitle": "Understanding a StrongARM Latch Slicer As Applied to a SerDes",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [
-        "wireline"
-      ],
-      "directions": [
-        "wireline"
-      ],
-      "url": "https://xschem.blogspot.com/2026/12/understanding-strongarm-latch-slicer-as.html",
-      "siteUrl": "https://analoghot.cn/items/3a7bbdf7d452.html",
-      "pick": false
-    },
-    {
-      "id": "b56c090aea7b",
-      "day": "2026-12-10",
-      "title": "Magic 遇到同名断开的网会告警",
-      "originalTitle": "magic 8.3.713",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.713",
-      "siteUrl": "https://analoghot.cn/items/b56c090aea7b.html",
+      "url": "https://analog-design-bench.tokenzhang.com/",
+      "siteUrl": "https://analoghot.cn/items/0fe5e052319b.html",
       "pick": false
     },
     {
@@ -3914,8 +4552,7 @@
     {
       "id": "450f126ca072",
       "day": "2026-12-05",
-      "title": "像素内粗细量化兼顾红外帧率和噪声",
-      "originalTitle": "A 500-frames/s 640 × 512 MWIR DROIC With CCO-based FCRQ ADC",
+      "title": "A 500-frames/s 640 × 512 MWIR DROIC With CCO-Based FCRQ ADC",
       "section": "paper",
       "source": "IEEE TCAS-II",
       "author": "Xuefei Du, Yuze Niu, Zhaofeng Huang, Hangyu Lu, Fei Zhou, Qingjiang Xia 等",
@@ -3993,6 +4630,21 @@
       ],
       "url": "https://doi.org/10.1109/tmtt.2026.3751480",
       "siteUrl": "https://analoghot.cn/items/da76fd44709c.html",
+      "pick": false
+    },
+    {
+      "id": "54c25525cde8",
+      "day": "2026-12-04",
+      "title": "Qucs-S Continuous Build",
+      "section": "learn",
+      "source": "Qucs-S",
+      "author": "github-actions[bot]",
+      "topics": [],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/ra3xdh/qucs_s/releases/tag/continuous_build",
+      "siteUrl": "https://analoghot.cn/items/54c25525cde8.html",
       "pick": false
     },
     {
@@ -5216,22 +5868,6 @@
       "pick": false
     },
     {
-      "id": "54c25525cde8",
-      "day": "2026-12-03",
-      "title": "Qucs-S 提供自动构建版",
-      "originalTitle": "Qucs-S Continuous Build",
-      "section": "learn",
-      "source": "Qucs-S",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/ra3xdh/qucs_s/releases/tag/continuous_build",
-      "siteUrl": "https://analoghot.cn/items/54c25525cde8.html",
-      "pick": false
-    },
-    {
       "id": "ecd7cd6d2ebd",
       "day": "2026-12-03",
       "title": "片内升压电荷泵版图已对上原理图",
@@ -5660,626 +6296,6 @@
       "url": "https://www.bilibili.com/video/BV1611DzCEYU/?t=41",
       "siteUrl": "https://analoghot.cn/items/c4faca6b3d76.html",
       "pick": true
-    },
-    {
-      "id": "732b6c0d1075",
-      "day": "2026-11-29",
-      "title": "EvoPath: An LLM-Agent Flow for False-Path Identification in Transistor-Level SRAM Timing Sign-Off",
-      "section": "paper",
-      "source": "arXiv 主题检索",
-      "author": "Xuanyi Tan",
-      "topics": [],
-      "directions": [],
-      "url": "https://arxiv.org/abs/2611.39308",
-      "siteUrl": "https://analoghot.cn/items/732b6c0d1075.html",
-      "pick": false
-    },
-    {
-      "id": "d99bae81d180",
-      "day": "2026-11-29",
-      "title": "GF180 环振 PLL 在 200 MHz 的参考杂散测试有 11 个角未过线",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "clock",
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "clock",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/gf180-pll/blob/9ab376a111a3791731eca4d0e09ef2e48475da66/README.md",
-      "siteUrl": "https://analoghot.cn/items/d99bae81d180.html",
-      "pick": true
-    },
-    {
-      "id": "74e57dfa15c3",
-      "day": "2026-11-29",
-      "title": "通用LLM智能体在SKY130完成混合信号模块签核",
-      "section": "ai",
-      "source": "庆应大学 · 作者技术报告",
-      "author": "Kentaro Yoshioka",
-      "topics": [
-        "adc",
-        "clock",
-        "layout",
-        "device",
-        "eda"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "converters",
-        "clock",
-        "eda"
-      ],
-      "url": "https://arxiv.org/html/2610.15240v2",
-      "siteUrl": "https://analoghot.cn/items/74e57dfa15c3.html",
-      "pick": true
-    },
-    {
-      "id": "8b974ece932e",
-      "day": "2026-11-28",
-      "title": "Claude 协助修复传输线的零频仿真，作者用 ngspice 对照 .TF 结果",
-      "section": "ai",
-      "source": "kirimaspice · 作者提交",
-      "author": "kurochan001",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/kurochan001/kirimaspice/commit/10a07a968364483019289eb008dfc0b5971ed006",
-      "siteUrl": "https://analoghot.cn/items/8b974ece932e.html",
-      "pick": true
-    },
-    {
-      "id": "19bf487c2656",
-      "day": "2026-11-28",
-      "title": "22-nm CMOS SOI 中带漏电补偿伪电阻与直流失调消除的紧凑型生物电势放大器",
-      "originalTitle": "A Compact Biopotential Amplifier With a Leakage-Compensated Pseudo-Resistor and DC Offset Cancellation in 22-nm CMOS SOI",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Jiyuan Duan, Gerald Topalli, Yingying Fan, Hang Wang, Weinan Wang, Qikai Chen 等",
-      "topics": [
-        "amp",
-        "device"
-      ],
-      "directions": [
-        "sensor",
-        "analog",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3758169",
-      "siteUrl": "https://analoghot.cn/items/19bf487c2656.html",
-      "pick": true
-    },
-    {
-      "id": "892a45fac5f4",
-      "day": "2026-11-28",
-      "title": "纳瓦级2.44 GHz到达角检测接收机采用时间交错信号合成",
-      "originalTitle": "A Nanowatt 2.44-GHz Angle-of-Arrival Detection Receiver Using Time-Interleaved Signal Combining",
-      "section": "paper",
-      "source": "IEEE OJ-SSCS",
-      "author": "Yasir Al-Theyabi, David D. Wentzloff",
-      "topics": [
-        "adc",
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/ojsscs.2026.3758154",
-      "siteUrl": "https://analoghot.cn/items/892a45fac5f4.html",
-      "pick": true
-    },
-    {
-      "id": "dd2ad624e422",
-      "day": "2026-11-27",
-      "title": "magic 8.3.709",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.709",
-      "siteUrl": "https://analoghot.cn/items/dd2ad624e422.html",
-      "pick": false
-    },
-    {
-      "id": "94396ea386a2",
-      "day": "2026-11-27",
-      "title": "用 Claude Code 写电压检查脚本：10 个告警中 7 个仅在启动阶段出现",
-      "section": "ai",
-      "source": "个人工程记录",
-      "author": "Ananth Chellappa",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "test",
-        "eda",
-        "device"
-      ],
-      "url": "https://xschem.blogspot.com/2026/11/safe-operating-area-soa-checks-in.html",
-      "siteUrl": "https://analoghot.cn/items/94396ea386a2.html",
-      "pick": true
-    },
-    {
-      "id": "f2008693cdd7",
-      "day": "2026-11-27",
-      "title": "24×24元X频段可重构智能表面集成13波束射频相机用于到达角估计",
-      "originalTitle": "A 24 × 24 X-Band Reconfigurable Intelligent Surface With Integrated 13-Beam Radio Frequency Camera for Angle-of-Arrival Estimation",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Tyler James Blundo, Alexander Stepko, Zijian Shao, Emir Ali Karahan, Juho Park, Kaushik Sengupta",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3748053",
-      "siteUrl": "https://analoghot.cn/items/f2008693cdd7.html",
-      "pick": false
-    },
-    {
-      "id": "437d250965f1",
-      "day": "2026-11-27",
-      "title": "CMOS串联Doherty功率放大器采用解析合成合路器提升效率",
-      "originalTitle": "A CMOS Series Doherty Power Amplifier with an Analytically Synthesized Combiner for Enhanced Efficiency",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Zicheng Gao, Yongqiang Wang, Zonglin Ma, Kaixue Ma",
-      "topics": [
-        "amp",
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3757969",
-      "siteUrl": "https://analoghot.cn/items/437d250965f1.html",
-      "pick": true
-    },
-    {
-      "id": "0b4219460968",
-      "day": "2026-11-26",
-      "title": "澳门大学杰出讲座：KU Leuven 压电 MEMS 器件研究",
-      "originalTitle": "Piezoelectric MEMS Devices at KU Leuven ESAT-MNS",
-      "section": "learn",
-      "source": "澳门大学 IME",
-      "author": "nikipun Pun Ian Kei",
-      "topics": [
-        "sensor"
-      ],
-      "directions": [
-        "analog",
-        "sensor"
-      ],
-      "url": "https://ime.um.edu.mo/news_events/state-key-laboratory-of-analog-and-mixed-signal-vlsi-institute-of-microelectronics-university-of-macau-distinguished-lecture-piezoelectric-mems-devices-at-ku-leuven-esat-mns/",
-      "siteUrl": "https://analoghot.cn/items/0b4219460968.html",
-      "pick": false
-    },
-    {
-      "id": "057000d26008",
-      "day": "2026-11-26",
-      "title": "magic 8.3.708 版图工具版本发布",
-      "originalTitle": "magic 8.3.708",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.708",
-      "siteUrl": "https://analoghot.cn/items/057000d26008.html",
-      "pick": false
-    },
-    {
-      "id": "36a576e29318",
-      "day": "2026-11-26",
-      "title": "SKY130 电压跌落检测器的失配仿真超差，改尺寸后的网表要重跑",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "sim",
-        "amp",
-        "layout"
-      ],
-      "directions": [
-        "device",
-        "eda",
-        "analog"
-      ],
-      "url": "https://github.com/2AMLogic/sky130-droop-detector/blob/c4979019c6f60a661e406b47484b3f6162b63101/README.md",
-      "siteUrl": "https://analoghot.cn/items/36a576e29318.html",
-      "pick": false
-    },
-    {
-      "id": "5196328be0b9",
-      "day": "2026-11-26",
-      "title": "用于五重螺旋波纹波导回旋行波放大器的紧凑集成输入耦合器与圆极化器",
-      "originalTitle": "A Compact Integrated Input Coupler and Circular Polarizer for a Fivefold Helically Corrugated Waveguide Gyro-TWA",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Qixiang Zhao, Yinan Wu, Xue Yang, You Lv, E’feng Wang, Chaojun Lei 等",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3755742",
-      "siteUrl": "https://analoghot.cn/items/5196328be0b9.html",
-      "pick": false
-    },
-    {
-      "id": "f8194a670ca9",
-      "day": "2026-11-26",
-      "title": "180 nm CMOS 中 10 MHz 内 IM3 超 75 dB 的 12 位电阻型 DAC",
-      "originalTitle": "A 12-bit Resistive Digital-to-Analog Converter with IM3 \u003e 75 dB up to 10 MHz in 180 nm CMOS",
-      "section": "paper",
-      "source": "IEEE TCAS-II",
-      "author": "Maciej Nawrocki, Burak Gönen, Klaas Bult",
-      "topics": [
-        "adc",
-        "device"
-      ],
-      "directions": [
-        "converters",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/tcsii.2026.3757533",
-      "siteUrl": "https://analoghot.cn/items/f8194a670ca9.html",
-      "pick": false
-    },
-    {
-      "id": "923ca9bb3a57",
-      "day": "2026-11-26",
-      "title": "采用电荷共享消除 CLS 的 100.8-dB-SNDR 8.17-μW MASH 2-1 ΔΣ 调制器",
-      "originalTitle": "A 100.8-dB-SNDR 8.17- μ W MASH 2-1 Delta–Sigma Modulator With Charge-Sharing-Canceling CLS",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Ruiwen Liu, Yuhua Liang, Zhichao Tan, Zhangming Zhu",
-      "topics": [],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3753291",
-      "siteUrl": "https://analoghot.cn/items/923ca9bb3a57.html",
-      "pick": false
-    },
-    {
-      "id": "0f1adfa04be5",
-      "day": "2026-11-25",
-      "title": "magic 8.3.707 版本",
-      "originalTitle": "magic 8.3.707",
-      "section": "learn",
-      "source": "magic",
-      "author": "github-actions[bot]",
-      "topics": [],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.707",
-      "siteUrl": "https://analoghot.cn/items/0f1adfa04be5.html",
-      "pick": false
-    },
-    {
-      "id": "6e49c69aa3fb",
-      "day": "2026-11-25",
-      "title": "修好 SKY130 带隙的电源主干，15 个后仿角输出仍低于目标",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "ref",
-        "layout"
-      ],
-      "directions": [
-        "analog",
-        "device"
-      ],
-      "url": "https://github.com/2AMLogic/sky130-bandgap/blob/a4fe2405f37e785c80b6a56a9cc478db046a82f8/README.md",
-      "siteUrl": "https://analoghot.cn/items/6e49c69aa3fb.html",
-      "pick": false
-    },
-    {
-      "id": "b8227975e561",
-      "day": "2026-11-25",
-      "title": "sg13g2-pa：AI 智能体基于 IHP SG13G2 的 SiGe HBT 功放工程记录",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "device",
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/sg13g2-pa/blob/ddbfdc75fd64161edd620671899134eb59d7702b/README.md",
-      "siteUrl": "https://analoghot.cn/items/b8227975e561.html",
-      "pick": false
-    },
-    {
-      "id": "e1d1b79766f9",
-      "day": "2026-11-25",
-      "title": "IC-Atlas 跑了 108 次模拟设计，35.2% 的最终版通过全部检查",
-      "section": "ai",
-      "source": "IC-Atlas 作者预印本",
-      "author": "Qingyao Yang 等",
-      "topics": [
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "analog",
-        "device",
-        "eda"
-      ],
-      "url": "https://arxiv.org/abs/2612.04375",
-      "siteUrl": "https://analoghot.cn/items/e1d1b79766f9.html",
-      "pick": false
-    },
-    {
-      "id": "4d2f26cc7b44",
-      "day": "2026-11-25",
-      "title": "通用大模型智能体按 DRC/LVS 反馈改版图，660 次试验全通过检查",
-      "section": "ai",
-      "source": "IEICE 技术报告 VLD2026-81 · 作者公开摘要",
-      "author": "Hiroto Tagata 等（京都大学、名古屋大学）",
-      "topics": [
-        "layout",
-        "amp",
-        "sim"
-      ],
-      "directions": [
-        "device",
-        "analog",
-        "eda"
-      ],
-      "url": "https://ken.ieice.org/ken/paper/20261204KcyS/eng/",
-      "siteUrl": "https://analoghot.cn/items/4d2f26cc7b44.html",
-      "pick": false
-    },
-    {
-      "id": "f6ffefc3832d",
-      "day": "2026-11-25",
-      "title": "KLayout v0.30.14-1 版",
-      "originalTitle": "klayout v0.30.14-1",
-      "section": "learn",
-      "source": "klayout",
-      "author": "klayoutmatthias",
-      "topics": [
-        "eda"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://github.com/KLayout/klayout/releases/tag/v0.30.14-1",
-      "siteUrl": "https://analoghot.cn/items/f6ffefc3832d.html",
-      "pick": false
-    },
-    {
-      "id": "cc579f4193f2",
-      "day": "2026-11-25",
-      "title": "1-kHz带宽66.4 μW免校准噪声整形SAR ADC实现113.4-dB SNDR与185.2-dB FoM S",
-      "originalTitle": "A 1-kHz-Bandwidth 66.4- μ W Calibration-Free Noise-Shaping SAR ADC Achieving 113.4-dB SNDR and 185.2-dB FoM S",
-      "section": "paper",
-      "source": "IEEE TVLSI",
-      "author": "Zhenbing Li, Qijin Deng, Xingshuai Zou, Jialin Hu, Xuanhao Zhang, Jiaxin Liu",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/tvlsi.2026.3753081",
-      "siteUrl": "https://analoghot.cn/items/cc579f4193f2.html",
-      "pick": false
-    },
-    {
-      "id": "287a78d04a70",
-      "day": "2026-11-25",
-      "title": "PipeDCIM：面向高性能AI场景的流水线数字存内计算宏及设计优化框架",
-      "originalTitle": "PipeDCIM: Pipelined Digital CIM Macro With a Design Optimization Framework for High-Performance AI Scenarios",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Jia Chen, Jiancong Li, Tin-Chak Pang, Yat-Fong Yung, Yi Deng, Anqi Yin 等",
-      "topics": [],
-      "directions": [
-        "cim"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3754030",
-      "siteUrl": "https://analoghot.cn/items/287a78d04a70.html",
-      "pick": false
-    },
-    {
-      "id": "80b064b44a08",
-      "day": "2026-11-25",
-      "title": "多频段反向散射系统：PVT鲁棒可重构64-QAM调制器实现高能效无线通信",
-      "originalTitle": "A Multi-Band Backscatter System With a PVT-Robust Reconfigurable 64-QAM Modulator for Energy-Efficient Wireless Communication",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Yongling Zhang, Zheng Qin, Lei Qiu, Patrick P. Mercier, Miao Meng",
-      "topics": [
-        "sim"
-      ],
-      "directions": [
-        "rf",
-        "eda"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3755244",
-      "siteUrl": "https://analoghot.cn/items/80b064b44a08.html",
-      "pick": false
-    },
-    {
-      "id": "296b33d30f23",
-      "day": "2026-11-25",
-      "title": "面向芯片到板级电磁敏感度传递建模的线性小信号与非线性大信号微波网络表征",
-      "originalTitle": "Linearized Small-Signal and Nonlinear Large-Signal Microwave Network Characterization for Chip-to-Board Electromagnetic Susceptibility Transfer Modeling",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Jingxuan Chen, Guangzhi Chen, Xuanyang Wu, Youlong Weng, Hongzhan Song, Donglin Su",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3754888",
-      "siteUrl": "https://analoghot.cn/items/296b33d30f23.html",
-      "pick": false
-    },
-    {
-      "id": "c4df7e6e2638",
-      "day": "2026-11-25",
-      "title": "用于座舱生命体征传感的 2×4 自注入锁定雷达芯片，采用相域波束成形与 PMCW 呼吸抑制",
-      "originalTitle": "A 2×4 Self-Injection-Locked Radar-on-Chip With Phase-Domain Beamforming and PMCW Respiration Suppression Technique for In-Cabin Vital-Sign Sensing",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Liheng Lou, Zeyu Zhou, Han Cui, Ji Peng, Luyao Yuan, Shaoqi Yang 等",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3747559",
-      "siteUrl": "https://analoghot.cn/items/c4df7e6e2638.html",
-      "pick": false
-    },
-    {
-      "id": "c0cef60e6002",
-      "day": "2026-11-24",
-      "title": "[Other] 本网站现已隆重推出模拟电路小工具功能",
-      "section": "learn",
-      "source": "Analog-Life",
-      "author": "干饭睡觉真君",
-      "topics": [],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://www.analog-life.com/2026/11/now-launched-analog-circuit-tools-on-analog-life-website/",
-      "siteUrl": "https://analoghot.cn/items/c0cef60e6002.html",
-      "pick": false
-    },
-    {
-      "id": "a2c57dea8e6b",
-      "day": "2026-11-24",
-      "title": "SKY130 LDO 的历史仿真已过期，PSRR 和稳定性仍需改拓扑",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "power",
-        "sim",
-        "layout"
-      ],
-      "directions": [
-        "power",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/sky130-ldo/blob/c1257ed49ca963b274fe69e43f9f944988714235/README.md",
-      "siteUrl": "https://analoghot.cn/items/a2c57dea8e6b.html",
-      "pick": false
-    },
-    {
-      "id": "cc1b3e8a89fc",
-      "day": "2026-11-24",
-      "title": "基于电荷俘获晶体管与异步循环闭环的非易失片上调失调校准技术",
-      "originalTitle": "A Nonvolatile On-Chip Offset Calibration Technique Using Charge-Trapping Transistors (CTTs) and Asynchronous Cyclic Closed-Loop System",
-      "section": "paper",
-      "source": "IEEE SSC-L",
-      "author": "Ye Lin, Ganlu Feng, Boheng Jiang, Jingjing Lv, Dawei Li, Yuan Du 等",
-      "topics": [],
-      "directions": [
-        "analog"
-      ],
-      "url": "https://doi.org/10.1109/lssc.2026.3756808",
-      "siteUrl": "https://analoghot.cn/items/cc1b3e8a89fc.html",
-      "pick": false
-    },
-    {
-      "id": "4370e4a78052",
-      "day": "2026-11-24",
-      "title": "36-GB 3.3-TB/s HBM4 DRAM：每通道 TSV RDQS 自动校准与全可编程 MBIST",
-      "originalTitle": "A 36-GB 3.3-TB/s HBM4DRAM With Per-Channel TSV RDQS Auto Calibration and Fully Programmable MBIST",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Sunghwan Joo, Yongsun Lee, Youngsik Lee, Yong-Min Kim, ChiSung Oh, Kyu-Ha Shim 等",
-      "topics": [],
-      "directions": [
-        "test"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3750426",
-      "siteUrl": "https://analoghot.cn/items/4370e4a78052.html",
-      "pick": false
-    },
-    {
-      "id": "74fde054304d",
-      "day": "2026-11-24",
-      "title": "65-nm 1191-TOPS/W 驱动强度型 SRAM 存内计算宏：面向边缘 AI 的自适应动态范围",
-      "originalTitle": "A 65-nm, 1191-TOPS/W Drive-Strength-Based SRAM Compute-in-Memory With Adaptive Dynamic Range for Edge AI Applications",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Dong-Gu Choi, Jaehyun Lee, Jahyun Koo, Woo Kyoung Han, Dahoon Park, Jaeha Kung 等",
-      "topics": [],
-      "directions": [
-        "cim"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3751307",
-      "siteUrl": "https://analoghot.cn/items/74fde054304d.html",
-      "pick": false
-    },
-    {
-      "id": "32a9c5a11885",
-      "day": "2026-11-24",
-      "title": "面向 CMOS 图像传感器低功耗列并行单斜坡 ADC 的双时钟状态判决计数器",
-      "originalTitle": "A Two-Clock State-Decision Counter for Low-Power Column-Parallel Single-Slope ADCs in CMOS Image Sensors",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Sang-Hyeon Kim, Hyeon-June Kim",
-      "topics": [
-        "adc",
-        "sensor"
-      ],
-      "directions": [
-        "converters",
-        "sensor"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3753605",
-      "siteUrl": "https://analoghot.cn/items/32a9c5a11885.html",
-      "pick": false
-    },
-    {
-      "id": "e2baa1f2b802",
-      "day": "2026-11-24",
-      "title": "开源模拟 IC 设计容器 IIC-OSIC-TOOLS 2026.11 更新",
-      "originalTitle": "IIC-OSIC-TOOLS 2026.11",
-      "section": "learn",
-      "source": "IIC-OSIC-TOOLS",
-      "author": "hpretl",
-      "topics": [
-        "layout",
-        "eda"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/releases/tag/2026.11",
-      "siteUrl": "https://analoghot.cn/items/e2baa1f2b802.html",
-      "pick": false
     }
   ],
   "sourceGroups": [
