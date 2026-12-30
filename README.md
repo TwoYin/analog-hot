@@ -13,6 +13,10 @@
 ## 最近精选
 
 <!-- picks:start -->
+- **Claude Code 画的串联电阻阵列，末端到底接上了吗？** · 2026-12-30 · AI×模拟实践 · Ananth Chellappa · [本站](<https://analoghot.cn/items/3195796ffc9e.html>) · [原文](<https://xschem.blogspot.com/2026/12/nb1-is-not-nb1-how-bussed-instance.html>)
+
+  作者检查 SKY130 电流基准中的串联电阻。
+
 - **从电容阵列到比较器回踢，开源手册拆解 ADC 版图检查** · 2026-12-29 · AI×模拟实践 · GitHub 主题检索 · [本站](<https://analoghot.cn/items/73feaec1b20a.html>) · [原文](<https://github.com/ai4icer/ic-agent-skills>)
 
   ai4icer 为设计助手整理了模拟、射频和版图检查步骤。
@@ -24,6 +28,10 @@
 - **让智能体多试几轮，芯片设计就更可靠吗？** · 2026-12-28 · 论文前沿 · arXiv 主题检索 · [本站](<https://analoghot.cn/items/76625d8b51f9.html>) · [原文](<https://arxiv.org/abs/2612.44367>)
 
   这篇综述比较了智能体在硬件代码生成、验证和物理设计等环节的用法。
+
+- **StrongARM 比较器换成镜像布局，仿真失调从 32 mV 降到 0.5 mV 以下** · 2026-12-27 · 学习 · Ananth Chellappa · [本站](<https://analoghot.cn/items/b4e43cf40eae.html>) · [原文](<https://xschem.blogspot.com/2026/12/comparator-offset-can-depend-on-layout.html>)
+
+  作者对提取后的版图做仿真，发现锁存器两侧节点电容不对称会改变判决时刻。
 
 - **scitex-eda 用四种模拟电路测试从规格到版图的流程** · 2026-12-25 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/a3d632b4cb7b.html>) · [原文](<https://github.com/scitex-ai/scitex-eda/pull/1>)
 
@@ -52,18 +60,10 @@
 - **Magic 扩展 KLayout 参数化单元导入与提取，Claude 排查参数丢失误报** · 2026-12-24 · AI×模拟实践 · Magic · 版本变更日志 · [本站](<https://analoghot.cn/items/326b1d5c6aad.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.720>)
 
   Magic 8.3.720 提供按器件编写的导入与提取过程，允许在从 GDS 导入 KLayout 参数化单元时调整属性，并通过 Tcl 和 Magic 命令定制提取记录。
-
-- **智能体设计全差分 OTA，作者公开寄生提取前后的仿真对照** · 2026-12-24 · AI×模拟实践 · GitHub 主题检索 · [本站](<https://analoghot.cn/items/da2225716dc2.html>) · [原文](<https://github.com/AuroralDiffraction/IIC-OSIC-MCP>)
-
-  作者在 SKY130A 工艺上设计带共模反馈的套筒式共源共栅 OTA，逐步记录了智能体调用的工具。
-
-- **共质心约束能否排得下？Clay 在画图前识别两组冲突** · 2026-12-24 · AI×模拟实践 · GitHub · 作者复现实验记录 · [本站](<https://analoghot.cn/items/454fe0997e9c.html>) · [原文](<https://github.com/bzr2915/clay/pull/10>)
-
-  luzhoushu 对 SKY130 输入管排布进行穷举对照，先按共质心硬约束或最小间距请求筛选 AA 和 BB 分组，再验证指序、尺寸、质心、DRC 和局部 LVS。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 19 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 17 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。

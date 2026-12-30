@@ -1,6 +1,26 @@
 {
-  "generatedAt": "2026-12-29T15:17:29.898Z",
+  "generatedAt": "2026-12-30T06:09:45.962Z",
   "picks": [
+    {
+      "id": "3195796ffc9e",
+      "day": "2026-12-30",
+      "title": "Claude Code 画的串联电阻阵列，末端到底接上了吗？",
+      "originalTitle": "nb1 is Not nb[1]: How a Bussed Instance Connects by Name in Xschem",
+      "section": "ai",
+      "source": "Ananth Chellappa",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/nb1-is-not-nb1-how-bussed-instance.html",
+      "siteUrl": "https://analoghot.cn/items/3195796ffc9e.html",
+      "pick": true,
+      "guide": "作者检查 SKY130 电流基准中的串联电阻。Xschem 的双点范围会展开为不带方括号的网名。作者导出 SPICE 网表，对照阵列末端和独立电阻的端子，确认两者共用同一节点。"
+    },
     {
       "id": "73feaec1b20a",
       "day": "2026-12-29",
@@ -65,6 +85,27 @@
       "siteUrl": "https://analoghot.cn/items/76625d8b51f9.html",
       "pick": true,
       "guide": "这篇综述比较了智能体在硬件代码生成、验证和物理设计等环节的用法。作者用概率模型区分了两件事：多次尝试能提高给出答案的机会，改进判分机制才有助于提高答案的正确率。"
+    },
+    {
+      "id": "b4e43cf40eae",
+      "day": "2026-12-27",
+      "title": "StrongARM 比较器换成镜像布局，仿真失调从 32 mV 降到 0.5 mV 以下",
+      "originalTitle": "Comparator Offset Can Depend on Layout?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/comparator-offset-can-depend-on-layout.html",
+      "siteUrl": "https://analoghot.cn/items/b4e43cf40eae.html",
+      "pick": true,
+      "guide": "作者对提取后的版图做仿真，发现锁存器两侧节点电容不对称会改变判决时刻。镜像布局减小了系统性失调。该结果没有计入走线电阻，也没有硅片实测。"
     },
     {
       "id": "a3d632b4cb7b",
@@ -678,6 +719,231 @@
   ],
   "items": [
     {
+      "id": "329c84f10542",
+      "day": "2026-12-30",
+      "title": "16 相分数分频环形 PLL 省去 DTC，在 14 GHz 下实现 118 fs 抖动",
+      "originalTitle": "A 16-Phase DTC-Free Fractional-N Ring-PLL Achieving 118-fs Jitter at 14 GHz Using Phase- and Voltage-Domain Quantization Error Cancellation",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Mahmoud A. Khalil, Mohamed Badr Younis, Mohamed Osama Selim, Mohamed Saad Aly, Ruhao Xia, Ahmed E. Abdelrahman 等",
+      "topics": [
+        "clock",
+        "rf"
+      ],
+      "directions": [
+        "clock",
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3765868",
+      "siteUrl": "https://analoghot.cn/items/329c84f10542.html",
+      "pick": false
+    },
+    {
+      "id": "796371eec597",
+      "day": "2026-12-30",
+      "title": "论文评论：45 nm CMOS SOI 宽带高增益放大器的反向反馈分析",
+      "originalTitle": "Comments on “Wideband High-Gain Amplifiers in 45-nm CMOS SOI Operating at 0.56 f max : An Analytical Approach on Reversed Feedback Amplifiers”",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Saleh Hassanzadehyamchi, Amirreza Alizadeh, Omeed Momeni, Ali M. Niknejad",
+      "topics": [
+        "amp",
+        "device"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3749494",
+      "siteUrl": "https://analoghot.cn/items/796371eec597.html",
+      "pick": false
+    },
+    {
+      "id": "bedba9345e4e",
+      "day": "2026-12-30",
+      "title": "4.8 V 可堆叠混合稳压器借助封装内磁性电感实现自动均压与均流",
+      "originalTitle": "A 4.8-V 16-nm Stackable Hybrid Fully Integrated Voltage Regulator With In-Package Magnetic Inductors Featuring Automatic Voltage and Current Sharing Between Stacks",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Jingshu Yu, Suhwan Kim, Harish K. Krishnamurthy, Minxiang Gong, Zakir K. Ahmed, Sheldon Weng 等",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3764291",
+      "siteUrl": "https://analoghot.cn/items/bedba9345e4e.html",
+      "pick": false
+    },
+    {
+      "id": "7fe342c1b860",
+      "day": "2026-12-30",
+      "title": "无外接电容 FVF LDO 用闭环抵消电源纹波，兼顾宽带抑制与瞬态响应",
+      "originalTitle": "An External-Capacitorless FVF LDO With Closed-Loop-Based Supply-Ripple Cancellation for Wideband PSR and Fast Transient Response",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Sunhaeng Heo, Seongwoo Han, Taehyub Kim, Youngjun Kim, Younghyun Lim",
+      "topics": [
+        "power"
+      ],
+      "directions": [
+        "power"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3766561",
+      "siteUrl": "https://analoghot.cn/items/7fe342c1b860.html",
+      "pick": false
+    },
+    {
+      "id": "13d7c10b5930",
+      "day": "2026-12-30",
+      "title": "可穿戴超声的单电感高压发射波束形成器，fCV² 功耗降低 88%",
+      "originalTitle": "A Single-Inductor-Based High-Voltage Transmit Beamformer With 88% fCV 2 Power Reduction for Wearable Ultrasound Applications",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Peng Guo, Zu-Yao Chang, Michiel A. P. Pertijs, Tiago L. Costa",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3766796",
+      "siteUrl": "https://analoghot.cn/items/13d7c10b5930.html",
+      "pick": false
+    },
+    {
+      "id": "71475d76c86f",
+      "day": "2026-12-30",
+      "title": "面向高能效射频信号特征提取的模拟计算方法",
+      "originalTitle": "Analog Computing for Energy-Efficient RF-to-Feature Conversion",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Kareem Rashed, Aswin Undavalli, Shantanu Chakrabartty, Aravind Nagulu, Arun Natarajan",
+      "topics": [],
+      "directions": [
+        "cim"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3767419",
+      "siteUrl": "https://analoghot.cn/items/71475d76c86f.html",
+      "pick": false
+    },
+    {
+      "id": "3195796ffc9e",
+      "day": "2026-12-30",
+      "title": "Claude Code 画的串联电阻阵列，末端到底接上了吗？",
+      "originalTitle": "nb1 is Not nb[1]: How a Bussed Instance Connects by Name in Xschem",
+      "section": "ai",
+      "source": "Ananth Chellappa",
+      "author": "Ananth Chellappa",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/nb1-is-not-nb1-how-bussed-instance.html",
+      "siteUrl": "https://analoghot.cn/items/3195796ffc9e.html",
+      "pick": true
+    },
+    {
+      "id": "a4d2da95652a",
+      "day": "2026-12-30",
+      "title": "面向多通道 ExG 记录的人体通信收发器，集成接触漏电保护和双观测量检测",
+      "originalTitle": "A Contact-Leakage-Protected HBC TRX System With Dual-Observable Detection for Multi-Channel ExG Recording",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Dong-Hwi Choi, Song-I Cheon, Christopher Santos, Gichan Yun, Dongyoon Lee, Woongro Youn 等",
+      "topics": [],
+      "directions": [],
+      "url": "https://doi.org/10.1109/jssc.2026.3748307",
+      "siteUrl": "https://analoghot.cn/items/a4d2da95652a.html",
+      "pick": false
+    },
+    {
+      "id": "cde931fcca0b",
+      "day": "2026-12-30",
+      "title": "Xschem 总线旁的方括号，什么时候会变成一个网名？",
+      "originalTitle": "Xschem's wire-labels and bus-taps. Do You Know the Difference?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/xschems-wire-labels-and-bus-taps-do-you.html",
+      "siteUrl": "https://analoghot.cn/items/cde931fcca0b.html",
+      "pick": false
+    },
+    {
+      "id": "860b242295c6",
+      "day": "2026-12-30",
+      "title": "2 kHz 电阻式锁频振荡器采用基于动态元件匹配的电流比偏置",
+      "originalTitle": "A 0.116-mm 2 2-kHz Resistive Frequency-Locked Oscillator Using DEM-Based Current Ratiometric Biasing",
+      "section": "paper",
+      "source": "IEEE SSC-L",
+      "author": "Zipeng Cheng, Changgui Yang, Jiahuai Fan, Yonghong Kuang, Jiaqi Dong, Zhenbang Chen 等",
+      "topics": [],
+      "directions": [
+        "clock"
+      ],
+      "url": "https://doi.org/10.1109/lssc.2026.3769139",
+      "siteUrl": "https://analoghot.cn/items/860b242295c6.html",
+      "pick": false
+    },
+    {
+      "id": "a8c94c2c7b32",
+      "day": "2026-12-30",
+      "title": "从芯片显微图重建网表，哪些连线还得人工确认？",
+      "originalTitle": "mmo-chip-a · Open-source software for analog and mixed-signal IC reverse engineering. Multilayer die inspection, CMOS and bipolar device extraction, hierarchical netlist reconstruction and automatic schematic generation.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "analog"
+      ],
+      "url": "https://github.com/flxkrlv/mmo-chip-a",
+      "siteUrl": "https://analoghot.cn/items/a8c94c2c7b32.html",
+      "pick": false
+    },
+    {
+      "id": "91f79f22d86f",
+      "day": "2026-12-30",
+      "title": "SKY130 同一只多晶硅电阻，换模型库后阻值相差近三成",
+      "originalTitle": "Warning: sky130's Two Model Libraries Disagree on Poly Resistors by up to 28 %",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/warning-sky130s-two-model-libraries.html",
+      "siteUrl": "https://analoghot.cn/items/91f79f22d86f.html",
+      "pick": false
+    },
+    {
+      "id": "c918d8abe417",
+      "day": "2026-12-30",
+      "title": "28 nm 体硅 CMOS 片上耦合器在 25–80 GHz 兼顾低损耗与正交精度",
+      "originalTitle": "A 25–80-GHz On-Chip Coupler With Low Loss and High Quadrature Accuracy in 28-nm Bulk CMOS",
+      "section": "paper",
+      "source": "IEEE TMTT",
+      "author": "Cheng Cheng An, Li Gao, Min Lu, Zhilin Chen, Xiu Yin Zhang",
+      "topics": [],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/tmtt.2026.3766181",
+      "siteUrl": "https://analoghot.cn/items/c918d8abe417.html",
+      "pick": false
+    },
+    {
       "id": "73feaec1b20a",
       "day": "2026-12-29",
       "title": "从电容阵列到比较器回踢，开源手册拆解 ADC 版图检查",
@@ -721,6 +987,45 @@
       "pick": true
     },
     {
+      "id": "2ff81164498a",
+      "day": "2026-12-29",
+      "title": "让 AI 调用 KLayout，版图检查结果用 JSON 返回",
+      "originalTitle": "klayout-tools · Tools for AI agents to work with IC layout (GDSII/OASIS via KLayout)",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "layout",
+        "eda"
+      ],
+      "directions": [
+        "eda",
+        "device"
+      ],
+      "url": "https://github.com/2AMLogic/klayout-tools",
+      "siteUrl": "https://analoghot.cn/items/2ff81164498a.html",
+      "pick": false
+    },
+    {
+      "id": "31b167dd6918",
+      "day": "2026-12-29",
+      "title": "AI 做的 GF180 比较器，版图后怎么验？",
+      "originalTitle": "gf180-comparator · Dynamic latched comparator on GF180MCU — agent-built, open-tool verified",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "amp"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://github.com/2AMLogic/gf180-comparator",
+      "siteUrl": "https://analoghot.cn/items/31b167dd6918.html",
+      "pick": false
+    },
+    {
       "id": "4bfa563ec4fb",
       "day": "2026-12-29",
       "title": "schematic-ai 从原理图导回 SPICE，逐脚核对连线",
@@ -758,6 +1063,42 @@
       "pick": false
     },
     {
+      "id": "aab8c7ad0b34",
+      "day": "2026-12-29",
+      "title": "模型能读懂电路图，能把电路画对吗？",
+      "originalTitle": "Circuitsight · Python and ngspice benchmark with 636 solver-verified circuit tasks for testing whether AI vision models can read schematics.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://github.com/Sandeep-loganathan/Circuitsight",
+      "siteUrl": "https://analoghot.cn/items/aab8c7ad0b34.html",
+      "pick": false
+    },
+    {
+      "id": "115bc90cb103",
+      "day": "2026-12-29",
+      "title": "从 Virtuoso 换到 KLayout，怎样只选中正在布线的那一层？",
+      "originalTitle": "KLayout's layer panel next to Virtuoso's LSW: how big is the gap?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/klayouts-layer-panel-next-to-virtuosos.html",
+      "siteUrl": "https://analoghot.cn/items/115bc90cb103.html",
+      "pick": false
+    },
+    {
       "id": "92593d33898c",
       "day": "2026-12-29",
       "title": "SA-LUT：22-nm 190-TOPS/W 自同步全数字 8-bit DNN 加速器，用 LUT 实现免乘法推理",
@@ -769,6 +1110,40 @@
       "directions": [],
       "url": "https://doi.org/10.1109/ojsscs.2026.3768979",
       "siteUrl": "https://analoghot.cn/items/92593d33898c.html",
+      "pick": false
+    },
+    {
+      "id": "82e20eab64f7",
+      "day": "2026-12-29",
+      "title": "ngspice 瞬态分析卡住，换矩阵求解器能定位问题吗？",
+      "originalTitle": "NGspice's KLU Solver Loses Out to Sparse (till we fix it)",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/ngspices-klu-solver-loses-out-to-sparse.html",
+      "siteUrl": "https://analoghot.cn/items/82e20eab64f7.html",
+      "pick": false
+    },
+    {
+      "id": "b195fddb2ce9",
+      "day": "2026-12-29",
+      "title": "电路验收通过仍会违背规格，怎样找出漏测项？",
+      "originalTitle": "Nullbench · Find analog circuits that pass acceptance tests but violate their specifications. Turn low-cost measurements into repeatable regression tests.",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "analog"
+      ],
+      "url": "https://github.com/nazeeh111/Nullbench",
+      "siteUrl": "https://analoghot.cn/items/b195fddb2ce9.html",
       "pick": false
     },
     {
@@ -805,6 +1180,24 @@
       "pick": true
     },
     {
+      "id": "27afa2ed3e7e",
+      "day": "2026-12-28",
+      "title": "ngspice 子电路嵌套后，外层倍乘参数传到哪一层？",
+      "originalTitle": "If You're On ngspice ver_55: the m on a Block Now Reaches Every Subcircuit Below it",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/if-youre-on-ngspice-ver55-m-on-block.html",
+      "siteUrl": "https://analoghot.cn/items/27afa2ed3e7e.html",
+      "pick": false
+    },
+    {
       "id": "e61a3c72b2d4",
       "day": "2026-12-28",
       "title": "magic 版图工具标记 8.3.722 版本",
@@ -819,6 +1212,40 @@
       "url": "https://github.com/RTimothyEdwards/magic/releases/tag/8.3.722",
       "siteUrl": "https://analoghot.cn/items/e61a3c72b2d4.html",
       "pick": false
+    },
+    {
+      "id": "a64fd9241124",
+      "day": "2026-12-28",
+      "title": "Claude Code 协助修复 OpenVAF，长 Verilog-A 模型不再一编译就栈溢出",
+      "originalTitle": "Value-Adding OpenVAF-Reloaded Hacks Courtesy of Claude Code",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [],
+      "directions": [],
+      "url": "https://xschem.blogspot.com/2026/12/value-adding-openvaf-reloaded-hacks.html",
+      "siteUrl": "https://analoghot.cn/items/a64fd9241124.html",
+      "pick": false
+    },
+    {
+      "id": "b4e43cf40eae",
+      "day": "2026-12-27",
+      "title": "StrongARM 比较器换成镜像布局，仿真失调从 32 mV 降到 0.5 mV 以下",
+      "originalTitle": "Comparator Offset Can Depend on Layout?",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "amp",
+        "layout"
+      ],
+      "directions": [
+        "analog",
+        "device"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/comparator-offset-can-depend-on-layout.html",
+      "siteUrl": "https://analoghot.cn/items/b4e43cf40eae.html",
+      "pick": true
     },
     {
       "id": "69d92a76920e",
@@ -1345,6 +1772,22 @@
       "directions": [],
       "url": "https://doi.org/10.1109/jssc.2026.3764393",
       "siteUrl": "https://analoghot.cn/items/a6fb763ad2ce.html",
+      "pick": false
+    },
+    {
+      "id": "f576e3dff89f",
+      "day": "2026-12-24",
+      "title": "从引脚顺序到 HSPICE 网表，KetupaMK 怎样批量搭建仿真",
+      "originalTitle": "KetupaMK-AI-Fabric · KetupaMK: CIR-driven engineering workflows for analog IC, channel algorithms, advanced packaging, Interposer and SI/PI; AI-assisted inputs and Windows/Linux distributions. / 面向模拟 IC、信道算法、先进封装、Interposer 与 SI/PI 的 CIR 工程自动化平台。",
+      "section": "ai",
+      "source": "GitHub 主题检索",
+      "author": "",
+      "topics": [],
+      "directions": [
+        "analog"
+      ],
+      "url": "https://github.com/Shallot-2009/KetupaMK-AI-Fabric",
+      "siteUrl": "https://analoghot.cn/items/f576e3dff89f.html",
       "pick": false
     },
     {
@@ -2495,86 +2938,6 @@
       "pick": false
     },
     {
-      "id": "007cebeea1b4",
-      "day": "2026-12-16",
-      "title": "免校准小数分频锁相环将 FIR 滤波嵌入谐波混频器",
-      "originalTitle": "Calibration-Free Inductorless FIR-Embedded Harmonic-Mixer-Based Fractional-N PLL With Wide-Bandwidth Low-Spur Auxiliary Loop",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Yuyang Zhu, Haoming Zhang, Yongjun He, Huanyu Ren, Zunsong Yang, Fumiya Sakuma 等",
-      "topics": [
-        "clock",
-        "rf"
-      ],
-      "directions": [
-        "rf",
-        "clock"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3755699",
-      "siteUrl": "https://analoghot.cn/items/007cebeea1b4.html",
-      "pick": false
-    },
-    {
-      "id": "b82d6b032346",
-      "day": "2026-12-16",
-      "title": "65 nm CMOS 的 180–240 Gb/s PAM-4 发射机用变压器分配时钟",
-      "originalTitle": "A 180-to-240 Gb/s Analog-Intensive PAM-4 Transmitter With Transformer-Based Clock Network in 65-nm CMOS",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Ziyi Lin, Haikun Jia, Wei Deng, Shitu He, Aozhe Bai, Chang Liu 等",
-      "topics": [
-        "rf",
-        "wireline"
-      ],
-      "directions": [
-        "wireline",
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3760940",
-      "siteUrl": "https://analoghot.cn/items/b82d6b032346.html",
-      "pick": false
-    },
-    {
-      "id": "dd1b75904737",
-      "day": "2026-12-16",
-      "title": "45 nm SOI CMOS 实现 0.5 W、24–28 GHz 功率放大器",
-      "originalTitle": "A 0.5-W 24–28-GHz Power Amplifier in 45-nm SOI CMOS",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Zhize Ma, Yufei Liu, Saeed Mohammadi",
-      "topics": [
-        "amp",
-        "rf",
-        "device"
-      ],
-      "directions": [
-        "rf",
-        "analog",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3757980",
-      "siteUrl": "https://analoghot.cn/items/dd1b75904737.html",
-      "pick": false
-    },
-    {
-      "id": "1a0058ba7b01",
-      "day": "2026-12-16",
-      "title": "6.5 nW 体域网唤醒接收机用空间折叠包络检波覆盖多个频段",
-      "originalTitle": "A 6.5-nW WBAN Wake-Up Receiver Featuring a Spatial-Folding Envelope Detector Achieving −73/−69.7/−67.4-dBm Sensitivity for 433/910/2410-MHz ISM Bands",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Yuxiang Zhu, Haijun Shao, Rui P. Martins, Pui-In Mak",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3760239",
-      "siteUrl": "https://analoghot.cn/items/1a0058ba7b01.html",
-      "pick": false
-    },
-    {
       "id": "eabeb2c9d3d7",
       "day": "2026-12-16",
       "title": "ngspice 支持在瞬态仿真过程中改变环境温度",
@@ -2608,6 +2971,86 @@
       ],
       "url": "https://github.com/gdsfactory/gdsfactory/releases/tag/v10.0.0rc2",
       "siteUrl": "https://analoghot.cn/items/fe6a5137ef74.html",
+      "pick": false
+    },
+    {
+      "id": "007cebeea1b4",
+      "day": "2026-12-16",
+      "title": "免校准小数分频锁相环将 FIR 滤波嵌入谐波混频器",
+      "originalTitle": "Calibration-Free Inductorless FIR-Embedded Harmonic-Mixer-Based Fractional-N PLL With Wide-Bandwidth Low-Spur Auxiliary Loop",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Yuyang Zhu, Haoming Zhang, Yongjun He, Huanyu Ren, Zunsong Yang, Fumiya Sakuma 等",
+      "topics": [
+        "clock",
+        "rf"
+      ],
+      "directions": [
+        "rf",
+        "clock"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3755699",
+      "siteUrl": "https://analoghot.cn/items/007cebeea1b4.html",
+      "pick": false
+    },
+    {
+      "id": "1a0058ba7b01",
+      "day": "2026-12-16",
+      "title": "6.5 nW 体域网唤醒接收机用空间折叠包络检波覆盖多个频段",
+      "originalTitle": "A 6.5-nW WBAN Wake-Up Receiver Featuring a Spatial-Folding Envelope Detector Achieving −73/−69.7/−67.4-dBm Sensitivity for 433/910/2410-MHz ISM Bands",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Yuxiang Zhu, Haijun Shao, Rui P. Martins, Pui-In Mak",
+      "topics": [
+        "rf"
+      ],
+      "directions": [
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3760239",
+      "siteUrl": "https://analoghot.cn/items/1a0058ba7b01.html",
+      "pick": false
+    },
+    {
+      "id": "dd1b75904737",
+      "day": "2026-12-16",
+      "title": "45 nm SOI CMOS 实现 0.5 W、24–28 GHz 功率放大器",
+      "originalTitle": "A 0.5-W 24–28-GHz Power Amplifier in 45-nm SOI CMOS",
+      "section": "paper",
+      "source": "IEEE TMTT",
+      "author": "Zhize Ma, Yufei Liu, Saeed Mohammadi",
+      "topics": [
+        "amp",
+        "rf",
+        "device"
+      ],
+      "directions": [
+        "rf",
+        "analog",
+        "device"
+      ],
+      "url": "https://doi.org/10.1109/tmtt.2026.3757980",
+      "siteUrl": "https://analoghot.cn/items/dd1b75904737.html",
+      "pick": false
+    },
+    {
+      "id": "b82d6b032346",
+      "day": "2026-12-16",
+      "title": "65 nm CMOS 的 180–240 Gb/s PAM-4 发射机用变压器分配时钟",
+      "originalTitle": "A 180-to-240 Gb/s Analog-Intensive PAM-4 Transmitter With Transformer-Based Clock Network in 65-nm CMOS",
+      "section": "paper",
+      "source": "IEEE JSSC",
+      "author": "Ziyi Lin, Haikun Jia, Wei Deng, Shitu He, Aozhe Bai, Chang Liu 等",
+      "topics": [
+        "rf",
+        "wireline"
+      ],
+      "directions": [
+        "wireline",
+        "rf"
+      ],
+      "url": "https://doi.org/10.1109/jssc.2026.3760940",
+      "siteUrl": "https://analoghot.cn/items/b82d6b032346.html",
       "pick": false
     },
     {
@@ -4139,7 +4582,7 @@
     {
       "id": "0fe5e052319b",
       "day": "2026-12-10",
-      "title": "用模拟电路设计题评估编程代理",
+      "title": "Analog Design Bench V2.1：7 个配置跑 50 道模拟电路设计题",
       "originalTitle": "Analog Design Bench v2 用 ngspice 检查 50 道晶体管级设计任务",
       "section": "ai",
       "source": "Analog Design Bench 作者榜单",
@@ -6556,41 +6999,6 @@
       "url": "https://doi.org/10.1109/ojsscs.2026.3758501",
       "siteUrl": "https://analoghot.cn/items/b5606a8acebf.html",
       "pick": false
-    },
-    {
-      "id": "004abd633ab7",
-      "day": "2026-11-30",
-      "title": "网表加一层子电路，直流通路判断更依赖器件提示",
-      "originalTitle": "同一份 LTspice 网表多一层子电路，本地模型更容易判断错直流通路",
-      "section": "ai",
-      "source": "Ahmet Efe · 作者报告",
-      "author": "Ahmet Efe",
-      "topics": [],
-      "directions": [],
-      "url": "https://arxiv.org/abs/2612.02497",
-      "siteUrl": "https://analoghot.cn/items/004abd633ab7.html",
-      "pick": true
-    },
-    {
-      "id": "c4faca6b3d76",
-      "day": "2026-11-30",
-      "title": "ICagent 把 Virtuoso 的寄生网表接入后仿",
-      "originalTitle": "ICagent 演示如何把 Virtuoso 的 DSPF 寄生网表接进后仿",
-      "section": "ai",
-      "source": "ICdesign 官方 B 站实操",
-      "author": "ICagent 团队",
-      "topics": [
-        "layout",
-        "eda",
-        "sim"
-      ],
-      "directions": [
-        "eda",
-        "device"
-      ],
-      "url": "https://www.bilibili.com/video/BV1611DzCEYU/?t=41",
-      "siteUrl": "https://analoghot.cn/items/c4faca6b3d76.html",
-      "pick": true
     }
   ],
   "sourceGroups": [
