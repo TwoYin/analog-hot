@@ -13,6 +13,10 @@
 ## 最近精选
 
 <!-- picks:start -->
+- **Circuito 新版扩展厂商 SPICE 模型支持并补上 MOSFET 体二极管** · 2026-12-30 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/1a2264288118.html>) · [原文](<https://github.com/getnodalia/circuito/pull/96>)
+
+  电路仿真工具 Circuito 的下一版本汇总 PR，此前无法读取多种厂商 SPICE 模型且 MOSFET 缺少体二极管建模。
+
 - **Claude Code 画的串联电阻阵列，末端到底接上了吗？** · 2026-12-30 · AI×模拟实践 · Ananth Chellappa · [本站](<https://analoghot.cn/items/3195796ffc9e.html>) · [原文](<https://xschem.blogspot.com/2026/12/nb1-is-not-nb1-how-bussed-instance.html>)
 
   作者检查 SKY130 电流基准中的串联电阻。
@@ -48,22 +52,10 @@
 - **用静电能训练神经算子，自动调整 ADC 电容阵列布线** · 2026-12-25 · 论文前沿 · arXiv 主题检索 · [本站](<https://analoghot.cn/items/29c46f258c8a.html>) · [原文](<https://arxiv.org/abs/2612.41230>)
 
   作者以静电能为训练目标，无需预先标注电容值。
-
-- **LLM 编码代理在 Cadence Virtuoso 完成 SKY130 全定制 SRAM 设计** · 2026-12-24 · AI×模拟实践 · GitHub repository README · [本站](<https://analoghot.cn/items/41fe26a99a05.html>) · [原文](<https://github.com/krishmehtagit/llm-agent-sram-sky130>)
-
-  这是一个研究工件：让 OpenAI Codex 编码代理在 Cadence Virtuoso/Spectre/PVS/Quantus 商用流程中仅靠脚本操作，完成 SKY130 工…
-
-- **用 Astra 和 Claude Code 复现 65 nm 噪声整形 SAR ADC，打开瞬态噪声后只比目标多 0.01 位** · 2026-12-24 · AI×模拟实践 · GitHub · 作者工程记录与仿真结果 · [本站](<https://analoghot.cn/items/3af052c44fae.html>) · [原文](<https://github.com/why250/JSSC2021-AI-Driven-NS-SAR-ADC-Reproduction>)
-
-  why250 记录用 GPT-6.3 Astra 和 Claude Code 从原理图到版图、后仿复现 JSSC 2021 噪声整形 SAR ADC 的过程，未单列两个模型的贡献。
-
-- **Magic 扩展 KLayout 参数化单元导入与提取，Claude 排查参数丢失误报** · 2026-12-24 · AI×模拟实践 · Magic · 版本变更日志 · [本站](<https://analoghot.cn/items/326b1d5c6aad.html>) · [原文](<https://github.com/RTimothyEdwards/magic/releases/tag/8.3.720>)
-
-  Magic 8.3.720 提供按器件编写的导入与提取过程，允许在从 GDS 导入 KLayout 参数化单元时调整属性，并通过 Tcl 和 Magic 命令定制提取记录。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 17 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 10 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
