@@ -13,6 +13,18 @@
 ## 最近精选
 
 <!-- picks:start -->
+- **版图提取后三个角都能锁，为什么还要再看载波相位？** · 2026-12-30 · AI×模拟实践 · GitHub · 作者仿真记录 · [本站](<https://analoghot.cn/items/1736f5a946b7.html>) · [原文](<https://github.com/mattvenn/ihp-433-qpsk/blob/363e5cb568ad22aa8d2081558e109a3007c2cda8/STATUS.md>)
+
+  Matt Venn 的 433.92 MHz QPSK 项目里，Claude Code 编写并运行仿真脚本。
+
+- **REY\_PLL 从 128 MHz 回到 512 MHz，版图后仿怎么验锁？** · 2026-12-30 · AI×模拟实践 · GitHub · 作者仿真记录 · [本站](<https://analoghot.cn/items/f3418780edf9.html>) · [原文](<https://github.com/wulffern/rey_pll_sky130a/blob/ad0e97b302509e8c63fc054ffa66c59f0970ec35/sim/REY_PLL/README.md>)
+
+  Wulff 的 REY\_PLL 早期由 Claude Code 画原理图、写版图脚本并跑仿真，提取后曾降到 128 MHz。
+
+- **六个模块各跑 200 次失配仿真，哪些角还没覆盖？** · 2026-12-30 · AI×模拟实践 · GitHub · 作者仿真记录 · [本站](<https://analoghot.cn/items/fcec0fc52a27.html>) · [原文](<https://github.com/Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL/blob/636b47afd6c26c59f6e1c0a0b2e293dd0a2da61e/README.md>)
+
+  Moratuwa 团队用 ngspice 对 2.4 GHz 分数 N PLL 的六个模块分别做 200 次失配仿真。
+
 - **Circuito 新版扩展厂商 SPICE 模型支持并补上 MOSFET 体二极管** · 2026-12-30 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/1a2264288118.html>) · [原文](<https://github.com/getnodalia/circuito/pull/96>)
 
   电路仿真工具 Circuito 的下一版本汇总 PR，此前无法读取多种厂商 SPICE 模型且 MOSFET 缺少体二极管建模。
@@ -36,26 +48,10 @@
 - **StrongARM 比较器换成镜像布局，仿真失调从 32 mV 降到 0.5 mV 以下** · 2026-12-27 · 学习 · Ananth Chellappa · [本站](<https://analoghot.cn/items/b4e43cf40eae.html>) · [原文](<https://xschem.blogspot.com/2026/12/comparator-offset-can-depend-on-layout.html>)
 
   作者对提取后的版图做仿真，发现锁存器两侧节点电容不对称会改变判决时刻。
-
-- **scitex-eda 用四种模拟电路测试从规格到版图的流程** · 2026-12-25 · AI×模拟实践 · GitHub PR · [本站](<https://analoghot.cn/items/a3d632b4cb7b.html>) · [原文](<https://github.com/scitex-ai/scitex-eda/pull/1>)
-
-  在 SKY130 工艺上，团队用环形振荡器、发送驱动器、时钟判决器和电荷泵测试自动设计流程。
-
-- **故意断开一根线，Undine 验证两种 LVS 都能报错** · 2026-12-25 · AI×模拟实践 · GitHub · 作者标准单元测试记录 · [本站](<https://analoghot.cn/items/0044dedb61a4.html>) · [原文](<https://github.com/kadomoto-lab/undine-eda/pull/94>)
-
-  Undine 团队用一个反相器驱动可复位触发器。
-
-- **SKY130A 上的 5 Gb/s SerDes，如何核查发射机、高速 I/O 和供电网络？** · 2026-12-25 · AI×模拟实践 · GitHub · 作者工程仓库与物理验证记录 · [本站](<https://analoghot.cn/items/c2a4d38c895f.html>) · [原文](<https://github.com/whitedeerpro-arch/serdes_sky130>)
-
-  whitedeerpro-arch 公布 SKY130A 1.8 V 双速率 SerDes。
-
-- **用静电能训练神经算子，自动调整 ADC 电容阵列布线** · 2026-12-25 · 论文前沿 · arXiv 主题检索 · [本站](<https://analoghot.cn/items/29c46f258c8a.html>) · [原文](<https://arxiv.org/abs/2612.41230>)
-
-  作者以静电能为训练目标，无需预先标注电容值。
 <!-- picks:end -->
 
 <!-- stats:start -->
-近 7 天精选 10 条，这里列最新 12 条，全部见 [往期](daily/)
+近 7 天精选 9 条，这里列最新 12 条，全部见 [往期](daily/)
 <!-- stats:end -->
 
 条目以网站为准，网站撤回后，下次同步会从本库删除。
