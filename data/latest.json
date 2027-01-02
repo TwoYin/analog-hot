@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:00:16.304Z",
+  "generatedAt": "2027-01-02T01:00:07.548Z",
   "picks": [
     {
       "id": "1736f5a946b7",
@@ -764,28 +764,6 @@
       "siteUrl": "https://analoghot.cn/items/ac7623c69976.html",
       "pick": true,
       "guide": "团队在 PLL 前仿中使用零门延迟的行为级分频器。对第三版综合网表跑 OpenSTA，2.44 GHz 下典型角的时序裕量只剩 3.2 ps，慢角 1.08 V、125°C 下为 −230 ps。关键路径是触发器输出经过反相器回到自身输入，换更强驱动仍不达标。另一次环路分析在九组工艺、温度和 RC 组合中得到最低 53° 的相位裕度，所有组合固定使用典型 VCO 增益。环路稳定性和数字时序要分开看，结果来自分析和仿真。"
-    },
-    {
-      "id": "3921a449a9c8",
-      "day": "2026-12-19",
-      "title": "版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？",
-      "section": "learn",
-      "source": "GitHub · Undine 修复及回归测试",
-      "author": "eleva4890（Undine）",
-      "topics": [
-        "layout",
-        "eda",
-        "sim",
-        "device"
-      ],
-      "directions": [
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/kadomoto-lab/undine-eda/pull/86",
-      "siteUrl": "https://analoghot.cn/items/3921a449a9c8.html",
-      "pick": true,
-      "guide": "作者发现 IHP 参数化器件对齐网格时误删了 63/0 层的识别文字，可能导致 KLayout LVS 误认 MOS 电容或漏掉衬底接触。修复后在两版 IHP PDK 上分别通过 12 和 24 次器件 LVS 比对，覆盖独立器件、旋转和镜像。旧版图不会自动更新，受影响器件需重新生成或替换。这些检查验证了器件识别，尚不能证明寄生提取精度。"
     }
   ],
   "items": [
@@ -3069,6 +3047,25 @@
       "pick": false
     },
     {
+      "id": "0d1d6d35cc46",
+      "day": "2026-12-19",
+      "title": "在 Xschem 中指定瞬态仿真时刻，让 ngspice 输出工作点",
+      "originalTitle": "Now, Get Xschem to Tell NGspice at What Points in Your Transient Sim You Want OP Info Generated",
+      "section": "learn",
+      "source": "Ananth Chellappa",
+      "author": "",
+      "topics": [
+        "sim",
+        "eda"
+      ],
+      "directions": [
+        "eda"
+      ],
+      "url": "https://xschem.blogspot.com/2026/12/now-get-xschem-to-tell-ngspice-at-what.html",
+      "siteUrl": "https://analoghot.cn/items/0d1d6d35cc46.html",
+      "pick": false
+    },
+    {
       "id": "3921a449a9c8",
       "day": "2026-12-19",
       "title": "版图几何没变，KLayout 为何把 MOS 电容识别成短接的晶体管？",
@@ -3088,25 +3085,6 @@
       "url": "https://github.com/kadomoto-lab/undine-eda/pull/86",
       "siteUrl": "https://analoghot.cn/items/3921a449a9c8.html",
       "pick": true
-    },
-    {
-      "id": "0d1d6d35cc46",
-      "day": "2026-12-19",
-      "title": "在 Xschem 中指定瞬态仿真时刻，让 ngspice 输出工作点",
-      "originalTitle": "Now, Get Xschem to Tell NGspice at What Points in Your Transient Sim You Want OP Info Generated",
-      "section": "learn",
-      "source": "Ananth Chellappa",
-      "author": "",
-      "topics": [
-        "sim",
-        "eda"
-      ],
-      "directions": [
-        "eda"
-      ],
-      "url": "https://xschem.blogspot.com/2026/12/now-get-xschem-to-tell-ngspice-at-what.html",
-      "siteUrl": "https://analoghot.cn/items/0d1d6d35cc46.html",
-      "pick": false
     },
     {
       "id": "fa1b60ca929a",
@@ -7070,172 +7048,6 @@
       ],
       "url": "https://doi.org/10.1109/tmtt.2026.3756112",
       "siteUrl": "https://analoghot.cn/items/22edcd9f0700.html",
-      "pick": false
-    },
-    {
-      "id": "ecd7cd6d2ebd",
-      "day": "2026-12-03",
-      "title": "片内升压电荷泵版图已对上原理图",
-      "originalTitle": "GF180 交叉耦合电荷泵匹配 564 个器件，提取后验收仍待完成",
-      "section": "ai",
-      "source": "GitHub · 作者工程记录",
-      "author": "2AM Logic",
-      "topics": [
-        "power",
-        "layout",
-        "sim"
-      ],
-      "directions": [
-        "power",
-        "device",
-        "eda"
-      ],
-      "url": "https://github.com/2AMLogic/gf180-charge-pump/blob/90f76eeea81c164d3a7bf26a8daa192e3e4b3e03/README.md",
-      "siteUrl": "https://analoghot.cn/items/ecd7cd6d2ebd.html",
-      "pick": true
-    },
-    {
-      "id": "0adfe8cfb0e7",
-      "day": "2026-12-03",
-      "title": "把带供电开关的正交振荡器并入转换器项目",
-      "originalTitle": "一颗tile集成8位R2R DAC与可断电正交VCO",
-      "section": "ai",
-      "source": "Tiny Tapeout · 作者工程笔记",
-      "author": "Matt Venn",
-      "topics": [
-        "adc",
-        "clock"
-      ],
-      "directions": [
-        "converters",
-        "clock"
-      ],
-      "url": "https://github.com/mattvenn/gf-r2r-dac/blob/11ff68b1e35b07f9973c568f90033922e1d35d30/docs/info.md",
-      "siteUrl": "https://analoghot.cn/items/0adfe8cfb0e7.html",
-      "pick": true
-    },
-    {
-      "id": "4628e62da564",
-      "day": "2026-12-03",
-      "title": "底电极垂直激发声波，做宽带射频滤波器",
-      "originalTitle": "Vertically Excited SH 1 Mode Devices Solidly Mounted on Silicon Carbide Substrate for 5G/6G Wideband Filter",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Jinbo Wu, Jicong Zhao, Xiaoli Fang, Liping Zhang, Mijing Sun, Shitao Lv 等",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3755605",
-      "siteUrl": "https://analoghot.cn/items/4628e62da564.html",
-      "pick": false
-    },
-    {
-      "id": "d725faa5fa45",
-      "day": "2026-12-03",
-      "title": "在打印波导内壁覆导电材料，做出弯折滤波器",
-      "originalTitle": "MXene-Coated Monolithic 3D-Printed X-Band Waveguide Filter",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Anne Lehoux, Zahra Sarpanah Sourkouhi, Jamal AlHourani, Yury Gogotsi, Mohammad H. Zarifi",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3749895",
-      "siteUrl": "https://analoghot.cn/items/d725faa5fa45.html",
-      "pick": false
-    },
-    {
-      "id": "a34d331feceb",
-      "day": "2026-12-03",
-      "title": "多相 Doherty 功放用多级供电改善回退效率",
-      "originalTitle": "A 3.6~6.6-GHz Multiphase Class-G Doherty Digital Power Amplifier Achieving 48.9% Peak Drain Efficiency in 22 nm FD-SOI CMOS",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Ye Wang, Yuyu Ma, Sai-Wang Tam, Ovidiu Carnu, Frans Widdershoven, Chun-Huat Heng",
-      "topics": [
-        "amp",
-        "rf",
-        "device"
-      ],
-      "directions": [
-        "rf",
-        "analog",
-        "device"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3753040",
-      "siteUrl": "https://analoghot.cn/items/a34d331feceb.html",
-      "pick": true
-    },
-    {
-      "id": "ca05418eb523",
-      "day": "2026-12-03",
-      "title": "精密传感读出按增益切换采样方式",
-      "originalTitle": "A 22.1-bit Energy-Efficient Read-Out IC With Multi-Mode ΔΣ Modulator Achieving 8-ppm INL, 0.11- μ V Offset, and 1.45-nV/°C Offset Drift for Precision Measurement Systems",
-      "section": "paper",
-      "source": "IEEE TCAS-I",
-      "author": "Junho Kang, Hyunsoo Chung, Sukjun Choi, Keonhee Sim, Hyunjoong Lee, Jaehoon Jun",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/tcsi.2026.3754705",
-      "siteUrl": "https://analoghot.cn/items/ca05418eb523.html",
-      "pick": false
-    },
-    {
-      "id": "3f986462b13c",
-      "day": "2026-12-03",
-      "title": "时间数字转换器把延迟线接成环来校准量程",
-      "originalTitle": "A 332.6-ps Input Range and 165.7-fJ/Step FoM Stochastic-Flash Time-to-Digital Converter With In Situ Calibration for Process Variation",
-      "section": "paper",
-      "source": "IEEE JSSC",
-      "author": "Shin-Hyun Jeong, Dongsoo Lee, Jooyeol Rhee, Han-Kyoung Lee, Jeongeun Song, Jin-Seok Heo 等",
-      "topics": [
-        "adc"
-      ],
-      "directions": [
-        "converters"
-      ],
-      "url": "https://doi.org/10.1109/jssc.2026.3757184",
-      "siteUrl": "https://analoghot.cn/items/3f986462b13c.html",
-      "pick": true
-    },
-    {
-      "id": "fb4f3568a29f",
-      "day": "2026-12-03",
-      "title": "片上双工器用不同谐振器，压低两条通带串扰",
-      "originalTitle": "Cross-Band Decoupling Method for Miniaturized On-Chip Diplexer Using Different Types of Resonators",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Guangxu Shen, Saiqiang Su, Bijing Wen, Na Ji, Wenquan Che",
-      "topics": [],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3756724",
-      "siteUrl": "https://analoghot.cn/items/fb4f3568a29f.html",
-      "pick": false
-    },
-    {
-      "id": "2fd7c398e18d",
-      "day": "2026-12-03",
-      "title": "宽带毫米波雷达把收发芯片和阵列天线集成封装",
-      "originalTitle": "A W-Band CMOS Radar Chipset With Antenna-in-Package and 30-GHz Chirp Bandwidth",
-      "section": "paper",
-      "source": "IEEE TMTT",
-      "author": "Haoran Wang, Jiaqi Xu, Zeping Jiang, Gang Zhuang, Yongbing Wang, Ruilin Liao 等",
-      "topics": [
-        "rf"
-      ],
-      "directions": [
-        "rf"
-      ],
-      "url": "https://doi.org/10.1109/tmtt.2026.3756126",
-      "siteUrl": "https://analoghot.cn/items/2fd7c398e18d.html",
       "pick": false
     }
   ],
